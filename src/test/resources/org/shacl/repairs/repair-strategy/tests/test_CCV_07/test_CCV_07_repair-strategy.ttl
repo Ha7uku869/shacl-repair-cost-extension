@@ -1,0 +1,18 @@
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shr: <http://www.w3.org/ns/shacl/repairs#> .
+@prefix : <http://org.shacl.repairs.tests/> .
+@prefix fibo-fnd-agr-ctr: <https://spec.edmcouncil.org/fibo/ontology/FND/Agreements/Contracts/> .
+
+:ViolatedContractStrategy
+    a shr:RepairStrategy;
+    shr:hasConstraint [
+        sh:path :hasObligations;
+        shr:action shr:delete
+    ];
+    shr:hasConstraint [
+        sh:path :hasState;
+        shr:action shr:delete;
+        shr:values (
+            :ViolatedState
+        )
+    ] .

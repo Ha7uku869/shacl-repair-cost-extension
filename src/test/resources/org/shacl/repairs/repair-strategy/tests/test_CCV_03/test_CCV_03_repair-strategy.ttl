@@ -1,0 +1,22 @@
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shr: <http://www.w3.org/ns/shacl/repairs#> .
+@prefix : <http://org.shacl.repairs.tests/> .
+
+:FunctionalStateStrategy
+    a shr:RepairStrategy;
+    shr:hasPreference [
+        sh:path :hasState;
+        shr:action shr:delete;
+        shr:preferenceType shr:read-only;
+        shr:values (
+            :PendingState :FulfilledState :ViolatedState
+        )
+    ];
+    shr:hasPreference [
+        sh:path :hasState;
+        shr:action shr:add;
+        shr:preferenceType shr:change;
+        shr:values (
+            :PendingState
+        )
+    ] .

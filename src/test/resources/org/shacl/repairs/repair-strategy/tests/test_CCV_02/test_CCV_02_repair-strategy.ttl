@@ -1,0 +1,22 @@
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shr: <http://www.w3.org/ns/shacl/repairs#> .
+@prefix : <http://org.shacl.repairs.tests/> .
+
+:FunctionalContractStatusStrategy
+    a shr:RepairStrategy;
+    shr:hasPreference [
+        sh:path :hasContractStatus;
+        shr:action shr:delete;
+        shr:preferenceType shr:read-only;
+        shr:values (
+            :statusPending :statusFulfilled :statusViolated
+        )
+    ];
+    shr:hasPreference [
+        sh:path :hasContractStatus;
+        shr:action shr:add;
+        shr:preferenceType shr:change;
+        shr:values (
+            :statusPending
+        )
+    ] .
