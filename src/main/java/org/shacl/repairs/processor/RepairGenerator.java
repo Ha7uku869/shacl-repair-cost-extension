@@ -39,10 +39,18 @@ public class RepairGenerator {
     static int shapeCount = 0;
     static boolean relaxed = true;
 
+    static int addCost = 1;
+    static int delCost = 1;
+
     public static void processRepairs(
             Model dataModel, Model shapesModel,
-            SHACLData parserData, RepairData repairData
+            SHACLData parserData, RepairData repairData,
+            int inputAddCost, int inputDelCost
     ) {
+
+        addCost = inputAddCost;
+        delCost = inputDelCost;
+        
         Utils.nss = dataModel.getNamespaces();
         Utils.nss.addAll(shapesModel.getNamespaces());
 
@@ -84,7 +92,8 @@ public class RepairGenerator {
 
         repairData.getChangeSetRules().add("% Get optimal models: --opt-mode=optN -n 100 --quiet=1 -t 3\n");
         repairData.getChangeSetRules().add("% Change the scores of add and del to prioritize additions or deletions\n");
-        repairData.getChangeSetRules().add("#minimize { 1@2,A: add(A); 1@2,D: del(D) } .\n");
+        //repairData.getChangeSetRules().add("#minimize { 1@2,A: add(A); 1@2,D: del(D) } .\n");
+        repairData.getChangeSetRules().add("#minimize { " + addCost + "@2,A: add(A); " + delCost + "@2,D: del(D) } .\n");
         repairData.getChangeSetRules().add("#minimize { 1@4,X,S: skipTarget(X,S) } .\n");
 
         if (relaxed) {

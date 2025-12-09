@@ -68,16 +68,16 @@ d_ContractStatusShape_("d_contb2b_bfcff2dc-2ed3-11ed-be7d-3f8589292a29","t*"):-a
 
 d_hasContractStatus_(X,Y,"t*"):-d_hasContractStatus(X,Y) .
 d_hasContractStatus_(X,Y,"t*"):-d_hasContractStatus_(X,Y,"t") .
-bnode_d9e3c5d1a4b64abebc3b26bc7be0b3b217_st_(X,Y,"t*"):-bnode_d9e3c5d1a4b64abebc3b26bc7be0b3b217_(X,_),d_hasContractStatus_(X,Y,"t*") .
+bnode_d7d102ebfb4947be991893118bc79ce117_st_(X,Y,"t*"):-bnode_d7d102ebfb4947be991893118bc79ce117_(X,_),d_hasContractStatus_(X,Y,"t*") .
 
 % Repair Rules
 
 s0_(X,"t*"):-d_ContractStatusShape_(X,"t*") .
-bnode_d9e3c5d1a4b64abebc3b26bc7be0b3b217_(X,"t*"):-s0_(X,"t*") .
-bnode_d9e3c5d1a4b64abebc3b26bc7be0b3b217_(X,"f"):-s0_(X,"f") .
+bnode_d7d102ebfb4947be991893118bc79ce117_(X,"t*"):-s0_(X,"t*") .
+bnode_d7d102ebfb4947be991893118bc79ce117_(X,"f"):-s0_(X,"f") .
 
-% sh:minCount 1 for bnode_d9e3c5d1a4b64abebc3b26bc7be0b3b217
-s1_(X,"t*"):-bnode_d9e3c5d1a4b64abebc3b26bc7be0b3b217_(X,"t*") .
+% sh:minCount 1 for bnode_d7d102ebfb4947be991893118bc79ce117
+s1_(X,"t*"):-bnode_d7d102ebfb4947be991893118bc79ce117_(X,"t*") .
 d_hasContractStatus_(X,@new(s1,X,d_hasContractStatus,1..1),"t"):-choose(s1,X,d_hasContractStatus,1) .
 choose(s1,X,d_hasContractStatus,1);choose(s1,X,d_hasContractStatus,0):-s1_(X,"t*") .
 0 {d_hasContractStatus_(X,Y,"t"):const(Y)} 3:-s1_(X,"t*") .
@@ -86,8 +86,8 @@ d_hasContractStatus_(X,Y,"f"):-d_hasContractStatus_(X,Y,"t*"),d_hasContractStatu
 1 {s2_(Y,"t*"):d_hasContractStatus_(X,Y,"t**")} 3:-s1_(X,"t*") .
 
 
-% universal for bnode_d9e3c5d1a4b64abebc3b26bc7be0b3b217
-s3_(X,"t*"):-bnode_d9e3c5d1a4b64abebc3b26bc7be0b3b217_(X,"t*") .
+% universal for bnode_d7d102ebfb4947be991893118bc79ce117
+s3_(X,"t*"):-bnode_d7d102ebfb4947be991893118bc79ce117_(X,"t*") .
 s4_(X,"f"):-s3_(X,"t*") .
 s4_(X,"t*"):-s3_(X,"f") .
 d_hasContractStatus_(X,@new(s4,X,d_hasContractStatus,1..1),"t"):-choose(s4,X,d_hasContractStatus,1) .
@@ -99,13 +99,13 @@ s6_(X,"f"):-s5_(X,"t*") .
 s6_(X,"t*"):-s5_(X,"f") .
 
 
-s1_(X,"f");s3_(X,"f"):-bnode_d9e3c5d1a4b64abebc3b26bc7be0b3b217_(X,"f") .
+s1_(X,"f");s3_(X,"f"):-bnode_d7d102ebfb4947be991893118bc79ce117_(X,"f") .
 s7_(X,"t*"):-d_ContractStatusShape_(X,"t*") .
-bnode_d9e3c5d1a4b64abebc3b26bc7be0b3b217_(X,"t*"):-s7_(X,"t*") .
-bnode_d9e3c5d1a4b64abebc3b26bc7be0b3b217_(X,"f"):-s7_(X,"f") .
+bnode_d7d102ebfb4947be991893118bc79ce117_(X,"t*"):-s7_(X,"t*") .
+bnode_d7d102ebfb4947be991893118bc79ce117_(X,"f"):-s7_(X,"f") .
 
-% sh:minCount 0 for bnode_d9e3c5d1a4b64abebc3b26bc7be0b3b217
-s8_(X,"t*"):-bnode_d9e3c5d1a4b64abebc3b26bc7be0b3b217_(X,"t*") .
+% sh:minCount 0 for bnode_d7d102ebfb4947be991893118bc79ce117
+s8_(X,"t*"):-bnode_d7d102ebfb4947be991893118bc79ce117_(X,"t*") .
 0 {d_hasContractStatus_(X,Y,"t"):const(Y)} 3:-s8_(X,"t*") .
 (C-0) {d_hasContractStatus_(X,Y,"f"):d_hasContractStatus_(X,Y,"t*");s9_(Y,"f"):d_hasContractStatus_(X,Y,"t*"),not d_hasContractStatus_(X,Y,"f")} (C-0):-s8_(X,"f"),#count {Y:d_hasContractStatus_(X,Y,"t*")}=C,C>0 .
 0 {s9_(Y,"t*"):d_hasContractStatus_(X,Y,"t**")} 3:-s8_(X,"t*") .
@@ -123,7 +123,7 @@ s16_(X,"f"):-s15_(X,"t*") .
 s16_(X,"t*"):-s15_(X,"f") .
 s11_(X,"f");s13_(X,"f");s15_(X,"f"):-s10_(X,"f") .
 
-s17_(X,"t*"):-bnode_d9e3c5d1a4b64abebc3b26bc7be0b3b217_(X,"t*") .
+s17_(X,"t*"):-bnode_d7d102ebfb4947be991893118bc79ce117_(X,"t*") .
 s18_(X,"f"):-s17_(X,"t*") .
 s18_(X,"t*"):-s17_(X,"f") .
 d_hasContractStatus_(X,@new(s18,X,d_hasContractStatus,1..1),"t"):-choose(s18,X,d_hasContractStatus,1) .
@@ -147,13 +147,13 @@ s27_(X,"f"):-s26_(X,"t*") .
 s27_(X,"t*"):-s26_(X,"f") .
 s22_(X,"f");s24_(X,"f");s26_(X,"f"):-s21_(X,"f") .
 
-s8_(X,"f");s17_(X,"f"):-bnode_d9e3c5d1a4b64abebc3b26bc7be0b3b217_(X,"f") .
+s8_(X,"f");s17_(X,"f"):-bnode_d7d102ebfb4947be991893118bc79ce117_(X,"f") .
 s28_(X,"t*"):-d_ContractStatusShape_(X,"t*") .
-bnode_d9e3c5d1a4b64abebc3b26bc7be0b3b217_(X,"t*"):-s28_(X,"t*") .
-bnode_d9e3c5d1a4b64abebc3b26bc7be0b3b217_(X,"f"):-s28_(X,"f") .
+bnode_d7d102ebfb4947be991893118bc79ce117_(X,"t*"):-s28_(X,"t*") .
+bnode_d7d102ebfb4947be991893118bc79ce117_(X,"f"):-s28_(X,"f") .
 
-% sh:maxCount 1 for bnode_d9e3c5d1a4b64abebc3b26bc7be0b3b217
-s29_(X,"t*"):-bnode_d9e3c5d1a4b64abebc3b26bc7be0b3b217_(X,"t*") .
+% sh:maxCount 1 for bnode_d7d102ebfb4947be991893118bc79ce117
+s29_(X,"t*"):-bnode_d7d102ebfb4947be991893118bc79ce117_(X,"t*") .
 s30_(X,"f"):-s29_(X,"t*") .
 s30_(X,"t*"):-s29_(X,"f") .
 d_hasContractStatus_(X,@new(s30,X,d_hasContractStatus,1..1),"t"):-choose(s30,X,d_hasContractStatus,1) .
@@ -164,13 +164,13 @@ choose(s30,X,d_hasContractStatus,2);choose(s30,X,d_hasContractStatus,1);choose(s
 2 {s31_(Y,"t*"):d_hasContractStatus_(X,Y,"t**")} 3:-s30_(X,"t*") .
 
 
-s32_(X,"t*"):-bnode_d9e3c5d1a4b64abebc3b26bc7be0b3b217_(X,"t*") .
+s32_(X,"t*"):-bnode_d7d102ebfb4947be991893118bc79ce117_(X,"t*") .
 0 {d_hasContractStatus_(X,Y,"t"):const(Y)} 3:-s32_(X,"t*") .
 (C-0) {d_hasContractStatus_(X,Y,"f"):d_hasContractStatus_(X,Y,"t*");s33_(Y,"f"):d_hasContractStatus_(X,Y,"t*"),not d_hasContractStatus_(X,Y,"f")} (C-0):-s32_(X,"f"),#count {Y:d_hasContractStatus_(X,Y,"t*")}=C,C>0 .
 0 {s33_(Y,"t*"):d_hasContractStatus_(X,Y,"t**")} 3:-s32_(X,"t*") .
 
 
-s34_(X,"t*"):-bnode_d9e3c5d1a4b64abebc3b26bc7be0b3b217_(X,"t*") .
+s34_(X,"t*"):-bnode_d7d102ebfb4947be991893118bc79ce117_(X,"t*") .
 s35_(X,"f"):-s34_(X,"t*") .
 s35_(X,"t*"):-s34_(X,"f") .
 d_hasContractStatus_(X,@new(s35,X,d_hasContractStatus,1..1),"t"):-choose(s35,X,d_hasContractStatus,1) .
@@ -182,13 +182,13 @@ s37_(X,"f"):-s36_(X,"t*") .
 s37_(X,"t*"):-s36_(X,"f") .
 
 
-s29_(X,"f");s32_(X,"f");s34_(X,"f"):-bnode_d9e3c5d1a4b64abebc3b26bc7be0b3b217_(X,"f") .
+s29_(X,"f");s32_(X,"f");s34_(X,"f"):-bnode_d7d102ebfb4947be991893118bc79ce117_(X,"f") .
 s0_(X,"f");s7_(X,"f");s28_(X,"f"):-d_ContractStatusShape_(X,"f") .
 
 % Interpretation Rules
 
 d_hasContractStatus_(X,Y,"t**"):-d_hasContractStatus_(X,Y,"t*"),not d_hasContractStatus_(X,Y,"f") .
-bnode_d9e3c5d1a4b64abebc3b26bc7be0b3b217_st_(X,Y,"t**"):-d_hasContractStatus_(X,Y,"t**"),bnode_d9e3c5d1a4b64abebc3b26bc7be0b3b217_st_(X,Y,"t*"),not bnode_d9e3c5d1a4b64abebc3b26bc7be0b3b217_st_(X,Y,"f") .
+bnode_d7d102ebfb4947be991893118bc79ce117_st_(X,Y,"t**"):-d_hasContractStatus_(X,Y,"t**"),bnode_d7d102ebfb4947be991893118bc79ce117_st_(X,Y,"t*"),not bnode_d7d102ebfb4947be991893118bc79ce117_st_(X,Y,"f") .
 
 % Program Constraints
 
