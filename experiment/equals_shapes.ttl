@@ -1,0 +1,19 @@
+@prefix : <http://example.org/> .
+
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+
+
+
+# 「ID1」と「ID2」は同じ値でなければならない
+
+:IdentityShape a sh:NodeShape ;
+
+    sh:targetClass :User ;
+
+    sh:property [
+
+        sh:path :hasID1 ;
+
+        sh:equals :hasID2 ;
+
+    ] .

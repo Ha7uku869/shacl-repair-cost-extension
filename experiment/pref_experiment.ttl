@@ -1,0 +1,43 @@
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+
+@prefix shr: <http://www.w3.org/ns/shacl/repairs#> .
+
+@prefix : <http://org.shacl.repairs.tests/> .
+
+
+
+:PreferenceTestStrategy
+
+    a shr:RepairStrategy;
+
+    
+
+    # 【設定A】Pendingは「積極的に削除したい (Change)」
+
+    shr:hasPreference [
+
+        sh:path :hasContractStatus;
+
+        shr:action shr:delete;
+
+        shr:preferenceType shr:change;  # ここがポイント
+
+        shr:values ( :statusPending )
+
+    ];
+
+    
+
+    # 【設定B】Violatedは「削除したくない (Read-only)」
+
+    shr:hasPreference [
+
+        sh:path :hasContractStatus;
+
+        shr:action shr:delete;
+
+        shr:preferenceType shr:read-only;
+
+        shr:values ( :statusViolated )
+
+    ] .

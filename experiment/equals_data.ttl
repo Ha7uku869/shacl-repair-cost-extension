@@ -1,0 +1,9 @@
+@prefix : <http://example.org/> .
+
+
+
+# AliceはID1を持っているが、ID2を持っていない（違反）
+
+:Alice a :User ;
+
+       :hasID1 "12345" .

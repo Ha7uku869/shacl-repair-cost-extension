@@ -1,0 +1,5 @@
+@prefix : <http://example.org/> .
+
+:Alice a :User;
+  :hasID1 "12345";
+  :hasID2 "12345" .
