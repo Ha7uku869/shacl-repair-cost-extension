@@ -1,0 +1,7 @@
+@prefix shr: <http://www.w3.org/ns/shacl/repairs#> .
+@prefix : <http://example.org/> .
+
+:GlobalSettings
+    a shr:RepairStrategy ;
+    shr:globalAddCost 1 ;    # ここで設定！
+    shr:globalDelCost 1000 .  # ここで設定！

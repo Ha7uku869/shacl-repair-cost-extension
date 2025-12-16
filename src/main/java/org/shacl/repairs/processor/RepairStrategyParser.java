@@ -48,6 +48,21 @@ public class RepairStrategyParser {
 
                     repairStrategies.get(iri).preference.add(new Repair((Resource) statement.getObject()));
 
+                // 【追加】ここから: globalAddCost の読み取り
+                } else if (statement.getPredicate().toString().equals("http://www.w3.org/ns/shacl/repairs#globalAddCost")) {
+                    if (statement.getObject() instanceof Literal) {
+                        int cost = ((Literal) statement.getObject()).intValue();
+                        repairData.setGlobalAddCost(cost);
+                    }
+
+                // 【追加】globalDelCost の読み取り
+                } else if (statement.getPredicate().toString().equals("http://www.w3.org/ns/shacl/repairs#globalDelCost")) {
+                    if (statement.getObject() instanceof Literal) {
+                        int cost = ((Literal) statement.getObject()).intValue();
+                        repairData.setGlobalDelCost(cost);
+                    }
+                // 【追加】ここまで
+
                 } else if (statement.getPredicate().equals(RDF.TYPE)) {
                     // do nothing
                 } else {

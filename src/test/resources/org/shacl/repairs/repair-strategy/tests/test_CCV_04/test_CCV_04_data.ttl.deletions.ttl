@@ -1,0 +1,3 @@
+
+<http://ontologies.atb-bremen.de/smashHitCore#ob_9e2bb1ce-2ed4-11ed-be7d-3f8589292a29>
+  <http://ontologies.atb-bremen.de/smashHitCore#hasState> <http://ontologies.atb-bremen.de/smashHitCore#UnknownState> .

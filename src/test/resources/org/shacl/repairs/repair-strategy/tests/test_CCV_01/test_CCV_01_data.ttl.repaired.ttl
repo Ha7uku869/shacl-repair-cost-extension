@@ -7,7 +7,7 @@
   :contractType :Written;
   :forPurpose "data sharing between Tim and Alice";
   :hasContractCategory :categoryBusinessToBusiness;
-  :hasContractStatus :statusViolated;
+  :hasContractStatus :statusPending;
   :hasEndDate "2022-09-07 17:14:32.687000+00:00"^^xsd:dateTime;
   fibo-fnd-agr-ctr:hasEffectiveDate "2022-09-07 17:14:32.687000+00:00"^^xsd:dateTime;
   fibo-fnd-agr-ctr:hasExecutionDate "2022-09-07 17:14:32.687000+00:00"^^xsd:dateTime;

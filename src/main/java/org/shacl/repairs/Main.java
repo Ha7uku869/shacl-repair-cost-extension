@@ -10,61 +10,41 @@ public class Main {
 
     public static void main(String[] args) throws IOException {
 
-        int addCost = 1;
-        int delCost = 1;
+        // 【削除】コスト変数や引数解析ロジックは全て消去しました
+        // cleanArgs も作らず、そのまま args を使います
 
-        java.util.List<String> argList = new java.util.ArrayList<>(java.util.Arrays.asList(args));
-        
-        // -addCost の解析と除去
-        int addIndex = argList.indexOf("-addCost");
-        if (addIndex != -1 && addIndex + 1 < argList.size()) {
-            addCost = Integer.parseInt(argList.get(addIndex + 1));
-            argList.remove(addIndex + 1);
-            argList.remove(addIndex);
-        }
+        // 引数の数チェック (ダミー引数を含めて 4個 または 5個)
+        if (args.length == 1) {
+            System.out.println("Usage: java -jar ...jar org.shacl.repairs.Main <dataFile.ttl> <shapesFile.ttl> [repairStrategiesFile.ttl] <clingoFile.pl>");
+            System.out.println("Options: Global costs (add/del) can now be defined inside the strategy file.");
 
-        // -delCost の解析と除去
-        int delIndex = argList.indexOf("-delCost");
-        if (delIndex != -1 && delIndex + 1 < argList.size()) {
-            delCost = Integer.parseInt(argList.get(delIndex + 1));
-            argList.remove(delIndex + 1);
-            argList.remove(delIndex);
-        }
-
-        // リストを配列に戻す（これで args[1] などが元のロジック通り使える）
-        String[] cleanArgs = argList.toArray(new String[0]);
-
-        if (cleanArgs.length == 1) {
-            System.out.println("Usage: java -jar ./shacl-repairs-1.2.0-SNAPSHOT.jar org.shacl.repairs.Main <dataFile.ttl> <shapesFile.ttl> [repairStrategiesFile.ttl] <clingoFile.pl>");
-            System.out.println("The program will read <dataFile.ttl> and <shapesFile.ttl>, create the Clingo repair program from the RDF and write it to <clingoFile.pl>. Optionally, a [repairStrategiesFile.ttl] can be provided.");
-            System.out.println("Options: -addCost <int> -delCost <int>");
-
-        } else if (cleanArgs.length != 4 && cleanArgs.length != 5) {
-                System.out.println("The number of provided files is " + (cleanArgs.length-1) + ", but should be 3 or 4 (repair strategies).");
+        } else if (args.length != 4 && args.length != 5) {
+            System.out.println("The number of provided files is " + (args.length - 1) + ", but should be 3 or 4.");
 
         } else {
-            String dataFile = cleanArgs[1];
-            String shapesFile = cleanArgs[2];
+            // args[0] はダミー(Mainクラス名など)として無視し、[1]から読み取る
+            String dataFile = args[1];
+            String shapesFile = args[2];
 
             if (!new File(dataFile).exists()) {
                 System.out.println("Could not find data file " + dataFile);
             }
             if (!new File(shapesFile).exists()) {
-                System.out.println("Could not find shapes file " + dataFile);
+                System.out.println("Could not find shapes file " + shapesFile);
             }
 
-            if (cleanArgs.length == 4) {
-                String clingoFile = cleanArgs[3];
+            // ケースA: 戦略ファイルなし (引数4つ)
+            if (args.length == 4) {
+                String clingoFile = args[3];
 
+                // コスト引数なしで呼び出す
                 new RepairProgram().createRepairProgram(
                         dataFile,
                         shapesFile,
                         clingoFile,
-                        null,   //repairStrategyなし
-                        true,   //xsdデフォルト
-                        addCost,
-                        delCost
-                    );
+                        null,   // repairStrategyなし
+                        true    // xsdデフォルト
+                );
 
                 System.out.println("Clingo program created: " + clingoFile);
 
@@ -80,23 +60,23 @@ public class Main {
                         dataFile + ".deletions.ttl",
                         dataFile + ".repaired.ttl");
 
-            } else if (cleanArgs.length == 5) {
-                String repairStrategiesFile = cleanArgs[3];
-                String clingoFile = cleanArgs[4];
+            // ケースB: 戦略ファイルあり (引数5つ)
+            } else if (args.length == 5) {
+                String repairStrategiesFile = args[3];
+                String clingoFile = args[4];
 
+                if (!new File(repairStrategiesFile).exists()) {
+                    System.out.println("Could not find repair strategies file " + repairStrategiesFile);
+                }
+
+                // コスト引数なしで呼び出す
                 new RepairProgram().createRepairProgram(
                         dataFile,
                         shapesFile,
                         clingoFile,
                         repairStrategiesFile,
-                        true,   //xsdデフォルト
-                        addCost,
-                        delCost
-                );  
-
-                if (!new File(repairStrategiesFile).exists()) {
-                    System.out.println("Could not find repair strategies file " + dataFile);
-                }
+                        true
+                );
 
                 System.out.println("Clingo program with repair strategies created: " + clingoFile);
 

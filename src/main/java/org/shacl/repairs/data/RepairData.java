@@ -9,6 +9,9 @@ public class RepairData {
 
     private static RepairData singleton;
 
+    private int globalAddCost = 1;
+    private int globalDelCost = 1;
+
     private RepairData() {
     }
 
@@ -74,5 +77,21 @@ public class RepairData {
 
     public Map<String, String> getNewDatatypes() {
         return newDatatypes;
+    }
+
+    public int getGlobalAddCost() {
+        return globalAddCost;
+    }
+
+    public void setGlobalAddCost(int globalAddCost) {
+        this.globalAddCost = globalAddCost;
+    }
+
+    public int getGlobalDelCost() {
+        return globalDelCost;
+    }
+
+    public void setGlobalDelCost(int globalDelCost) {
+        this.globalDelCost = globalDelCost;
     }
 }
