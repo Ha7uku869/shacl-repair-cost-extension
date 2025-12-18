@@ -1,0 +1,10 @@
+
+@prefix : <http://ontologies.atb-bremen.de/smashHitCore#> .
+@prefix fibo-fnd-agr-ctr: <https://spec.edmcouncil.org/fibo/ontology/FND/Agreements/Contracts/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# Scenario: Inconsistent dates.
+# StartDate is Jan 1st, EffectiveDate is April 1st.
+:Contract_Tradeoff_01 a fibo-fnd-agr-ctr:Contract;
+    :hasStartDate "2025-01-01"^^xsd:date ;
+    fibo-fnd-agr-ctr:hasEffectiveDate "2025-04-01"^^xsd:date .

@@ -3,6 +3,7 @@
 @prefix : <http://org.shacl.repairs.tests/> .
 
 :FunctionalContractStatusStrategy
+    #契約ステータスが重複している場合はどれを残すか
     a shr:RepairStrategy;
     shr:hasPreference [
         sh:path :hasContractStatus;
@@ -12,6 +13,7 @@
             :statusPending :statusFulfilled :statusViolated
         )
     ];
+    #契約ステータスが欠落している場合は何を追加するか
     shr:hasPreference [
         sh:path :hasContractStatus;
         shr:action shr:add;

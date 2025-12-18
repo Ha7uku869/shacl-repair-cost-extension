@@ -647,7 +647,7 @@ public class RepairGenerator {
                 RepairData.get().getRepairRules().add(s + "_(X,\"t*\"):-" + shapeName + "_(X,\"t*\") .\n");
                 notRepair += s + "_(X,\"f\");";
 
-                String equalsName = ns(nss, ((EqualsConstraintComponent) constraintComponent).getPredicate());
+                String equalsName = ns(nss, ((EqualsConstraintComponent) constraintComponent).getPredicate()).replace("-", "__");
                 getEqualsRules(s, st, path, equalsName);
 
             } else if (constraintComponent instanceof LessThanConstraintComponent) {
@@ -661,7 +661,7 @@ public class RepairGenerator {
                 RepairData.get().getRepairRules().add(s + "_(X,\"t*\"):-" + shapeName + "_(X,\"t*\") .\n");
                 notRepair += s + "_(X,\"f\");";
 
-                String lessThanOrEqualsName = ns(nss, ((LessThanOrEqualsConstraintComponent) constraintComponent).getPredicate());
+                String lessThanOrEqualsName = ns(nss, ((LessThanOrEqualsConstraintComponent) constraintComponent).getPredicate()).replace("-", "__");
                 getLessThanOrEqualsRules(shapeName, st, path, lessThanOrEqualsName);
 
             } else if (constraintComponent instanceof MinInclusiveConstraintComponent ||
@@ -761,11 +761,11 @@ public class RepairGenerator {
 
     private static String getPathName(Path path) {
         if (path instanceof SimplePath) {
-            return ns(nss, path.getId());
+            return ns(nss, path.getId()).replace("-", "__");
         } else if (path instanceof InversePath) {
-            return ns(nss, ((InversePath) path).getInversePath().getId());
+            return ns(nss, ((InversePath) path).getInversePath().getId()).replace("-", "__");
         } else if (path instanceof ZeroOrMorePath) {
-            return ns(nss, ((ZeroOrMorePath) path).getPath().getId());
+            return ns(nss, ((ZeroOrMorePath) path).getPath().getId()).replace("-", "__");
         } else {
             throw new RuntimeException("path represents not supported element " + path.getClass().getSimpleName());
         }

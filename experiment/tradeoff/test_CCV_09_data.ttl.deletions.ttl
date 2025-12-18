@@ -1,0 +1,5 @@
+
+<http://ontologies.atb-bremen.de/smashHitCore#Contract_Tradeoff_01> <http://ontologies.atb-bremen.de/smashHitCore#hasStartDate>
+    "2025-01-01"^^<http://www.w3.org/2001/XMLSchema#date>;
+  <https://spec.edmcouncil.org/fibo/ontology/FND/Agreements/Contracts/hasEffectiveDate>
+    "2025-04-01"^^<http://www.w3.org/2001/XMLSchema#date> .

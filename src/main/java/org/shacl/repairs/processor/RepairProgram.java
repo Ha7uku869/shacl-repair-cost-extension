@@ -1,6 +1,7 @@
 package org.shacl.repairs.processor;
 
 import org.eclipse.rdf4j.model.Model;
+import org.eclipse.rdf4j.model.Namespace;
 import org.eclipse.rdf4j.model.impl.LinkedHashModel;
 import org.eclipse.rdf4j.rio.RDFFormat;
 import org.eclipse.rdf4j.rio.RDFParser;
@@ -18,35 +19,37 @@ import java.util.Set;
 
 public class RepairProgram {
 
-    // 1. 最もシンプルな呼び出し（テストコード互換用）
     public void createRepairProgram(String dataFile, String shapesFile, String rulesFile) throws IOException {
         createRepairProgram(dataFile, shapesFile, rulesFile, null, true);
     }
 
-    // 2. XSDフラグを指定する呼び出し
     public void createRepairProgram(String dataFile, String shapesFile, String rulesFile, boolean xsd) throws IOException {
         createRepairProgram(dataFile, shapesFile, rulesFile, null, xsd);
     }
 
-    // 3. 戦略ファイルを指定する呼び出し
     public void createRepairProgram(String dataFile, String shapesFile, String rulesFile, String repairStrategiesFile) throws IOException {
         createRepairProgram(dataFile, shapesFile, rulesFile, repairStrategiesFile, true);
     }
 
-    // 4. メインの実装（ここですべて処理する）
-    // ※ addCost/delCost 引数は削除しました。RepairDataから読み取るため不要です。
     public void createRepairProgram(String dataFile, String shapesFile, String rulesFile, String repairStrategiesFile, boolean xsd) throws IOException {
 
         SHACLData.init();
         RepairData.init();
 
-        // 戦略ファイルがある場合、先に読み込んでRepairDataにセットする（コスト情報含む）
+        // 複数ファイル対応：カンマ区切りで配列にして渡す
         if (repairStrategiesFile != null) {
-            createRepairStrategyRules(repairStrategiesFile);
+            String[] strategyFiles = repairStrategiesFile.split(",");
+            createRepairStrategyRules(strategyFiles);
         }
 
         try(InputStream inputStream = new FileInputStream(shapesFile)) {
-            Utils.nss = Rio.parse(inputStream, SHACLData.getBaseURI(), RDFFormat.TURTLE).getNamespaces();
+            // Utils.nss がまだ null の場合のガードを入れる（戦略ファイル読み込み時にもセットされるが念のため）
+            Set<Namespace> namespaces = Rio.parse(inputStream, SHACLData.getBaseURI(), RDFFormat.TURTLE).getNamespaces();
+            if (Utils.nss == null) {
+                Utils.nss = namespaces;
+            } else {
+                Utils.nss.addAll(namespaces);
+            }
         }
 
         RDFParser rdfParser = Rio.createParser(Rio.getParserFormatForFileName(dataFile).get());
@@ -77,23 +80,30 @@ public class RepairProgram {
             rdfParser.parse(inputStream, SHACLData.getBaseURI());
         }
 
-        // strategy (再読み込み部分はロジック重複のため省略可能だが、元の構造を維持)
+        // ここでの戦略ファイル読み込みは重複するため削除しても良いが、念のため残すならパス分割が必要
+        // 今回は createRepairStrategyRules で既に処理済みなので、Utils.nss の更新だけ行う
         if (repairStrategiesFile != null) {
-            try (InputStream inputStream = new FileInputStream(repairStrategiesFile)) {
-                Utils.nss = Rio.parse(inputStream, SHACLData.getBaseURI(), RDFFormat.TURTLE).getNamespaces();
+            String[] strategyFiles = repairStrategiesFile.split(",");
+            for (String path : strategyFiles) {
+                String cleanPath = path.trim();
+                 if (cleanPath.isEmpty()) continue;
+                 try (InputStream inputStream = new FileInputStream(cleanPath)) {
+                    Set<Namespace> namespaces = Rio.parse(inputStream, SHACLData.getBaseURI(), RDFFormat.TURTLE).getNamespaces();
+                    if (Utils.nss != null) Utils.nss.addAll(namespaces);
+                } catch (Exception e) {
+                    // 無視または警告
+                }
             }
-            // 既に createRepairStrategyRules で処理済みなので、ここではNamespace取得程度にとどまる
         }
 
         try (InputStream inputStream = new FileInputStream(shapesFile)) {
-            Utils.nss = Rio.parse(inputStream, SHACLData.getBaseURI(), RDFFormat.TURTLE).getNamespaces();
+             Set<Namespace> namespaces = Rio.parse(inputStream, SHACLData.getBaseURI(), RDFFormat.TURTLE).getNamespaces();
+             if (Utils.nss != null) Utils.nss.addAll(namespaces);
         }
 
         ShapesParser.collectConstants(shapesModel, SHACLData.get());
         GraphParser.createGraphFacts(dataModel, SHACLData.get());
 
-        // 【重要】コスト引数なしで呼び出す
-        // RepairGenerator内で RepairData.get().getGlobalAddCost() を使うようになっています
         RepairGenerator.processRepairs(dataModel, shapesModel, SHACLData.get(), RepairData.get());
         
         ShapesParser.createTargetRules(SHACLData.get(), RepairData.get());
@@ -102,135 +112,61 @@ public class RepairProgram {
     }
 
     public void writeRules(String rules) throws IOException {
-
         Set<String> lines = new HashSet<>();
-
         File file = new File(rules);
         if (!file.exists()) {
             file.createNewFile();
         }
 
         try (BufferedWriter writer = new BufferedWriter(new FileWriter(file.getAbsolutePath()))) {
-
             writer.write("\n% Graph Data\n\n");
-            for (String dataRule : SHACLData.get().getDataFacts()) {
-                addLine(dataRule, lines, writer);
-            }
+            for (String dataRule : SHACLData.get().getDataFacts()) { addLine(dataRule, lines, writer); }
 
             writer.write("\n% Shape Targets\n\n");
-            for (String shapeTargetRule : RepairData.get().getShapeTargetRules()) {
-                addLine(shapeTargetRule, lines, writer);
-            }
+            for (String shapeTargetRule : RepairData.get().getShapeTargetRules()) { addLine(shapeTargetRule, lines, writer); }
 
             writer.write("\n% Constants\n\n");
-            for (String constant : SHACLData.get().getConstantsFacts()) {
-                addLine(constant, lines, writer);
-            }
+            for (String constant : SHACLData.get().getConstantsFacts()) { addLine(constant, lines, writer); }
 
             writer.write("\n% Repair Targets\n\n");
-            for (String repairTargetRule : RepairData.get().getRepairTargetRules()) {
-                addLine(repairTargetRule, lines, writer);
-            }
+            for (String repairTargetRule : RepairData.get().getRepairTargetRules()) { addLine(repairTargetRule, lines, writer); }
 
             writer.write("\n% Annotation Rules\n\n");
-            for (String annotationRule : RepairData.get().getAnnotationRules()) {
-                addLine(annotationRule, lines, writer);
-            }
+            for (String annotationRule : RepairData.get().getAnnotationRules()) { addLine(annotationRule, lines, writer); }
 
             writer.write("\n% Repair Rules\n\n");
-            for (String repairRule : RepairData.get().getRepairRules()) {
-                addLine(repairRule, lines, writer);
-            }
+            for (String repairRule : RepairData.get().getRepairRules()) { addLine(repairRule, lines, writer); }
 
             writer.write("\n% Interpretation Rules\n\n");
-            for (String interpretationRule : RepairData.get().getInterpretationRules()) {
-                addLine(interpretationRule, lines, writer);
-            }
+            for (String interpretationRule : RepairData.get().getInterpretationRules()) { addLine(interpretationRule, lines, writer); }
 
             writer.write("\n% Program Constraints\n\n");
-            for (String programConstraint : RepairData.get().getProgramConstraints()) {
-                addLine(programConstraint, lines, writer);
-            }
+            for (String programConstraint : RepairData.get().getProgramConstraints()) { addLine(programConstraint, lines, writer); }
 
             writer.write("\n% Change Set Rules\n\n");
-            for (String changeSetRule : RepairData.get().getChangeSetRules()) {
-                addLine(changeSetRule, lines, writer);
-            }
+            for (String changeSetRule : RepairData.get().getChangeSetRules()) { addLine(changeSetRule, lines, writer); }
 
             if (RepairData.get().getRepairStrategyRules().size() > 0) {
                 writer.write("\n% Repair Strategy Rules\n\n");
-                for (String changeSetRule : RepairData.get().getRepairStrategyRules()) {
-                    addLine(changeSetRule, lines, writer);
-                }
+                for (String changeSetRule : RepairData.get().getRepairStrategyRules()) { addLine(changeSetRule, lines, writer); }
             }
 
             writer.write("\n% Program Functions\n\n");
-
             writer.write("#show actualTarget/2 .\n");
             writer.write("#show skipTarget/2 .\n");
             writer.write("#show add/1 .\n");
             writer.write("#show del/1 .\n");
 
-            writer.write("\n\n");
-            writer.write("#script (lua)\n");
-            writer.write("function new(S, X, E, C)\n");
-            writer.write("local x = tostring(S) .. tostring(X) .. tostring(E) .. tostring(C)\n");
-            writer.write("local result = 0\n");
-            writer.write("for i = 1, string.len(x) do\n");
-            writer.write("result = result + string.byte(x,i)\n");
-            writer.write("end\n");
-            writer.write("return tostring('new_' .. result)\n");
-            writer.write("end\n");
-            writer.write("#end .\n");
-
-            writer.write("\n\n");
-            writer.write("#script (lua)\n");
-            writer.write("function gt(X,Y)\n");
-            writer.write("if isNew(X) then return \"new\" end\n");
-            writer.write("local x,y = getNumbers(X,Y)\n");
-            writer.write("if x==nil or y==nil then return \"f\" end\n");
-            writer.write("if x>y then return \"t\" else return \"f\" end\n");
-            writer.write("end\n");
-
-            writer.write("\n");
-            writer.write("function lt(X,Y)\n");
-            writer.write("if isNew(X) then return \"new\" end\n");
-            writer.write("local x,y = getNumbers(X,Y)\n");
-            writer.write("if x==nil or y==nil then return \"f\" end\n");
-            writer.write("if x<y then return \"t\" else return \"f\" end\n");
-            writer.write("end\n");
-
-            writer.write("\n");
-            writer.write("function geq(X,Y)\n");
-            writer.write("if isNew(X) then return \"new\" end\n");
-            writer.write("local x,y = getNumbers(X,Y)\n");
-            writer.write("if x==nil or y==nil then return \"f\" end\n");
-            writer.write("if x>=y then return \"t\" else return \"f\" end\n");
-            writer.write("end\n");
-
-            writer.write("\n");
-            writer.write("function leq(X,Y)\n");
-            writer.write("if isNew(X) then return \"new\" end\n");
-            writer.write("local x,y = getNumbers(X,Y)\n");
-            writer.write("if x==nil or y==nil then return \"f\" end\n");
-            writer.write("if x<=y then return \"t\" else return \"f\" end\n");
-            writer.write("end\n");
-
-            writer.write("\n");
-            writer.write("function getNumbers(X,Y)\n");
-            writer.write("local x,_ = string.gsub(tostring(X),\"\\\"\",\"\")\n");
-            writer.write("local y,_ = string.gsub(tostring(Y),\"\\\"\",\"\")\n");
-            writer.write("local xn = tonumber(x)\n");
-            writer.write("local yn = tonumber(y)\n");
-            writer.write("return xn,yn\n");
-            writer.write("end\n");
-
-            writer.write("\n");
-            writer.write("function isNew(X)\n");
-            writer.write("return string.match(tostring(X), '^\"new')\n");
-            writer.write("end\n");
-
-            writer.write("#end .\n");
+            writer.write("\n\n#script (lua)\n");
+            writer.write("function new(S, X, E, C)\nlocal x = tostring(S) .. tostring(X) .. tostring(E) .. tostring(C)\nlocal result = 0\nfor i = 1, string.len(x) do\nresult = result + string.byte(x,i)\nend\nreturn tostring('new_' .. result)\nend\n#end .\n");
+            
+            writer.write("\n\n#script (lua)\n");
+            writer.write("function gt(X,Y)\nif isNew(X) then return \"new\" end\nlocal x,y = getNumbers(X,Y)\nif x==nil or y==nil then return \"f\" end\nif x>y then return \"t\" else return \"f\" end\nend\n");
+            writer.write("\nfunction lt(X,Y)\nif isNew(X) then return \"new\" end\nlocal x,y = getNumbers(X,Y)\nif x==nil or y==nil then return \"f\" end\nif x<y then return \"t\" else return \"f\" end\nend\n");
+            writer.write("\nfunction geq(X,Y)\nif isNew(X) then return \"new\" end\nlocal x,y = getNumbers(X,Y)\nif x==nil or y==nil then return \"f\" end\nif x>=y then return \"t\" else return \"f\" end\nend\n");
+            writer.write("\nfunction leq(X,Y)\nif isNew(X) then return \"new\" end\nlocal x,y = getNumbers(X,Y)\nif x==nil or y==nil then return \"f\" end\nif x<=y then return \"t\" else return \"f\" end\nend\n");
+            writer.write("\nfunction getNumbers(X,Y)\nlocal x,_ = string.gsub(tostring(X),\"\\\"\",\"\")\nlocal y,_ = string.gsub(tostring(Y),\"\\\"\",\"\")\nlocal xn = tonumber(x)\nlocal yn = tonumber(y)\nreturn xn,yn\nend\n");
+            writer.write("\nfunction isNew(X)\nreturn string.match(tostring(X), '^\"new')\nend\n#end .\n");
         }
     }
 
@@ -241,25 +177,39 @@ public class RepairProgram {
         }
     }
 
-    private void createRepairStrategyRules(String path) throws IOException {
-
-        try(InputStream inputStream = new FileInputStream(path)) {
-            Utils.nss = Rio.parse(inputStream, SHACLData.getBaseURI(), RDFFormat.TURTLE).getNamespaces();
-        }
+    // 【修正】配列を受け取るように変更
+    private void createRepairStrategyRules(String[] paths) throws IOException {
 
         RDFParser rdfParser = Rio.createParser(RDFFormat.TURTLE);
         rdfParser.getParserConfig().set(BasicParserSettings.PRESERVE_BNODE_IDS, true);
 
-        Model repairStrategiesModel;
-        try (InputStream inputStream = new FileInputStream(path)) {
+        Model repairStrategiesModel = new LinkedHashModel();
+        rdfParser.setRDFHandler(new StatementCollector(repairStrategiesModel));
 
-            repairStrategiesModel = new LinkedHashModel();
-            rdfParser.setRDFHandler(new StatementCollector(repairStrategiesModel));
-            rdfParser.parse(inputStream, SHACLData.getBaseURI());
+        for (String path : paths) {
+            String cleanPath = path.trim();
+            if (cleanPath.isEmpty()) continue;
+            
+            File file = new File(cleanPath);
+            if (!file.exists()) {
+                System.out.println("Warning: Repair strategy file not found: " + cleanPath);
+                continue;
+            }
+
+            try (InputStream inputStream = new FileInputStream(file)) {
+                // 【重要】ここで NPE を防ぐ修正
+                Set<Namespace> namespaces = Rio.parse(new FileInputStream(file), SHACLData.getBaseURI(), RDFFormat.TURTLE).getNamespaces();
+                if (Utils.nss == null) {
+                    Utils.nss = namespaces;
+                } else {
+                    Utils.nss.addAll(namespaces);
+                }
+
+                rdfParser.parse(inputStream, SHACLData.getBaseURI());
+            }
         }
 
-        RepairStrategyParser.
-                createRepairStrategyRules(
+        RepairStrategyParser.createRepairStrategyRules(
                         repairStrategiesModel,
                         RepairData.get());
     }

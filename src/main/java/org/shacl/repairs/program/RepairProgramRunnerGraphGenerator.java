@@ -182,6 +182,10 @@ public class RepairProgramRunnerGraphGenerator extends RepairProgramRunner {
 
         String subject;
         String predicate = line.substring(0, line.indexOf("("));
+        
+        // 【修正1】述語のエンコーディング(__)をハイフン(-)に戻す
+        predicate = predicate.replace("__", "-");
+
         String object;
 
         String namespace = predicate.substring(0, predicate.indexOf("_"));
@@ -193,6 +197,10 @@ public class RepairProgramRunnerGraphGenerator extends RepairProgramRunner {
         if (!line.contains("\",")) {
 
             subject = line.substring(line.indexOf("(\"") + 2, line.indexOf("\")"));
+            
+            // 【修正2】主語のエンコーディングも戻す
+            subject = subject.replace("__", "-");
+
             if (subject.contains("_") && !subject.startsWith("bnode_")) {
                 namespace = subject.substring(0, subject.indexOf("_"));
                 if (!(Utils.getNsURI(Utils.nss, namespace) == null)) {
@@ -216,6 +224,10 @@ public class RepairProgramRunnerGraphGenerator extends RepairProgramRunner {
 
         } else {
             subject = line.substring(line.indexOf("(\"") + 2, line.indexOf("\","));
+            
+            // 【修正3】主語のエンコーディングも戻す（2引数パターンの場合）
+            subject = subject.replace("__", "-");
+
             if (subject.contains("_") && !subject.startsWith("bnode_")) {
                 namespace = subject.substring(0, subject.indexOf("_"));
                 if (!(Utils.getNsURI(Utils.nss, namespace) == null)) {

@@ -1,0 +1,11 @@
+@prefix : <http://ontologies.atb-bremen.de/smashHitCore#> .
+@prefix fibo-fnd-agr-ctr: <https://spec.edmcouncil.org/fibo/ontology/FND/Agreements/Contracts/> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+
+# CR-Extension: The start date must equal the effective date.
+:DateConsistencyShape a sh:NodeShape;
+    sh:targetClass fibo-fnd-agr-ctr:Contract;
+    sh:property [
+        sh:path :hasStartDate;
+        sh:equals fibo-fnd-agr-ctr:hasEffectiveDate;
+    ] .

@@ -1,0 +1,6 @@
+@prefix shr: <http://www.w3.org/ns/shacl/repairs#> .
+@prefix : <http://example.org/> .
+
+:DelPriorityStrategy a shr:RepairStrategy ;
+    shr:globalAddCost 100 ;   # Add is EXPENSIVE
+    shr:globalDelCost 1 .     # Del is CHEAP

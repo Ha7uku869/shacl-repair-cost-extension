@@ -11,7 +11,7 @@
   fibo-fnd-agr-ctr:hasEffectiveDate "2022-09-07 17:14:32.687000+00:00"^^xsd:dateTime;
   fibo-fnd-agr-ctr:hasExecutionDate "2022-09-07 17:14:32.687000+00:00"^^xsd:dateTime;
   :hasObligations :ob_9e2bb1ce-2ed4-11ed-be7d-3f8589292a29;
-  :hasContractStatus :statusViolated .
+  :hasContractStatus :statusPending .
 
 :ob_9e2bb1ce-2ed4-11ed-be7d-3f8589292a29 a :Obligation;
   :contractorID ":c_729c70aa-2ed1-11ed-be7d-3f8589292a29";
