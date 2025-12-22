@@ -1,0 +1,19 @@
+@prefix shr: <http://www.w3.org/ns/shacl/repairs#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix : <http://example.org/contract#> .
+
+:BusinessStrategy a shr:RepairStrategy ;
+    # 改定（Active維持 + 追加）を推奨
+    shr:hasPreference [
+        sh:path :hasStatus ;
+        shr:action shr:add ;
+        shr:preferenceType shr:change ; 
+        shr:values (:Active)
+    ] ;
+    # 解約（Terminatedへ変更）も推奨
+    shr:hasPreference [
+        sh:path :hasStatus ;
+        shr:action shr:add ;
+        shr:preferenceType shr:change ; 
+        shr:values (:Terminated)
+    ] .

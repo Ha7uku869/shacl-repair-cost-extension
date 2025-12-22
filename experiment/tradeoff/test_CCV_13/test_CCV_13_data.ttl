@@ -1,0 +1,6 @@
+@prefix : <http://example.org/contract#> .
+
+:MyContract a :Contract ;
+    :hasStatus :Active ;
+    :hasTerm :InvalidTerm1 ;
+    :hasTerm :InvalidTerm2 .

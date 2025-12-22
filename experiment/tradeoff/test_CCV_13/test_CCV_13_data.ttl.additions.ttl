@@ -1,0 +1,3 @@
+
+<http://example.org/contract#MyContract> <http://example.org/contract#hasMemo> <http://example.org/contract#MemoC>,
+    <http://example.org/contract#MemoB>, <http://example.org/contract#MemoA> .
