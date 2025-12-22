@@ -1,0 +1,28 @@
+@prefix : <http://ontologies.atb-bremen.de/smashHitCore#> .
+@prefix fibo-fnd-agr-ctr: <https://spec.edmcouncil.org/fibo/ontology/FND/Agreements/Contracts/> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+
+# CR-3: A Contract is violated if at least one associated Obligation has the state set to violated.
+# 論理: (違反している義務を持っていない) OR (契約ステータスがViolatedである)
+# どちらも満たしていない場合（＝違反義務があるのに、ステータスがViolatedじゃない場合）に違反となる。
+
+:CR3_ViolationPropagation a sh:NodeShape;
+    sh:targetClass fibo-fnd-agr-ctr:Contract;
+    sh:or (
+        [
+            # 選択肢1: そもそも違反している義務を持たない（隠蔽工作ルート）
+            sh:not [
+                sh:property [
+                    sh:path (:hasObligations :hasState);
+                    sh:hasValue :ViolatedState;
+                ]
+            ]
+        ]
+        [
+            # 選択肢2: 正直に契約ステータスをViolatedにする（正直ルート）
+            sh:property [
+                sh:path :hasContractStatus;
+                sh:hasValue :statusViolated;
+            ]
+        ]
+    ) .

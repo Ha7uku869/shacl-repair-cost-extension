@@ -1,0 +1,11 @@
+@prefix : <http://ontologies.atb-bremen.de/smashHitCore#> .
+@prefix fibo-fnd-agr-ctr: <https://spec.edmcouncil.org/fibo/ontology/FND/Agreements/Contracts/> .
+
+# 契約: ステータスは「Fulfilled（履行済み）」
+:Contract_Dilemma a fibo-fnd-agr-ctr:Contract;
+    :hasContractStatus :statusFulfilled ;
+    :hasObligations :Obligation_Bad .
+
+# 義務: ステータスは「Violated（違反）」
+:Obligation_Bad a :Obligation;
+    :hasState :ViolatedState .

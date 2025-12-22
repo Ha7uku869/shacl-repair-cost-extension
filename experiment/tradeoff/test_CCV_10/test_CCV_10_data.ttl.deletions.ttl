@@ -1,0 +1,3 @@
+
+<http://ontologies.atb-bremen.de/smashHitCore#Obligation_Bad> <http://ontologies.atb-bremen.de/smashHitCore#hasState>
+    <http://ontologies.atb-bremen.de/smashHitCore#ViolatedState> .

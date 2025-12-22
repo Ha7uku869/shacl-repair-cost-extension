@@ -1,0 +1,22 @@
+@prefix shr: <http://www.w3.org/ns/shacl/repairs#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix : <http://ontologies.atb-bremen.de/smashHitCore#> .
+
+:DilemmaStrategy a shr:RepairStrategy ;
+    # Level 2設定（実験時に書き換えるか、config_add/del.ttlと併用）
+    # shr:globalAddCost 1 ; 
+    # shr:globalDelCost 1 ;
+
+    # 【Level 3】: 契約ステータスの変更(削除)を嫌う
+    shr:hasPreference [
+        sh:path :hasContractStatus ;
+        shr:action shr:delete ;
+        shr:preferenceType shr:read-only ; 
+        shr:values (:statusFulfilled)
+    ] ;
+    # 【Level 3】: 義務の削除を嫌う
+    shr:hasPreference [
+        sh:path :hasObligations ;
+        shr:action shr:delete ;
+        shr:preferenceType shr:read-only ; 
+    ] .
