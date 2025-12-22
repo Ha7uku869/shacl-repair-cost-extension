@@ -1,0 +1,12 @@
+@prefix shr: <http://www.w3.org/ns/shacl/repairs#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix : <http://example.org/service#> .
+
+:PremiumStrategy a shr:RepairStrategy ;
+    # プレミアムステータスへの変更にボーナスを与える
+    shr:hasPreference [
+        sh:path :hasStatus ;
+        shr:action shr:add ;
+        shr:preferenceType shr:change ; 
+        shr:values (:StatusPremium)
+    ] .

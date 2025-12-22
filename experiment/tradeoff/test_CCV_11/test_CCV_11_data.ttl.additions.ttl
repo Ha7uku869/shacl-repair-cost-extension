@@ -1,0 +1,3 @@
+
+<http://example.org/service#MyService> <http://example.org/service#hasStatus> <http://example.org/service#StatusPremium>,
+    <http://example.org/service#StatusStandard> .

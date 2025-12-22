@@ -1,0 +1,4 @@
+@prefix : <http://example.org/service#> .
+
+:MyService a :Service;
+  :hasStatus :StatusError, :StatusPremium, :StatusStandard .

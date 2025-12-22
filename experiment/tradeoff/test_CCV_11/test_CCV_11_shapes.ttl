@@ -1,0 +1,16 @@
+@prefix : <http://example.org/service#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+
+:ServiceRepairShape a sh:NodeShape;
+    sh:targetClass :Service;
+    sh:xone (
+        # 【梅】(Del x1): エラー削除のみ
+        [ sh:not [ sh:property [ sh:path :hasStatus ; sh:hasValue :StatusError ] ] ]
+        # 【竹】(Add x1): 標準ステータス追加
+        [ sh:property [ sh:path :hasStatus ; sh:hasValue :StatusStandard ] ]
+        # 【松】(Add x2): プレミアム＋認証追加 (コスト重いが、戦略で推奨される)
+        [
+            sh:property [ sh:path :hasStatus ; sh:hasValue :StatusPremium ] ;
+            sh:property [ sh:path :isCertified ; sh:hasValue "true" ]
+        ]
+    ) .
