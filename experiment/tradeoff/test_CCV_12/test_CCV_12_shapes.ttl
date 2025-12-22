@@ -1,0 +1,27 @@
+@prefix : <http://example.org/migration#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+
+:MigrationShape a sh:NodeShape;
+    sh:targetClass :Server;
+    sh:xone (
+        # 【選択肢1: Linuxコース】 (Add重視)
+        # OSをLinuxに変え、さらにアプリを2つ(AppA, AppB)追加しなければならない。
+        # コスト概算: 1 Del(OldOS) + 3 Add(NewOS, AppA, AppB)
+        [
+            sh:property [ sh:path :hasOS; sh:hasValue :Linux ] ;
+            sh:property [ sh:path :hasApp; sh:hasValue :AppA ] ;
+            sh:property [ sh:path :hasApp; sh:hasValue :AppB ]
+        ]
+        # 【選択肢2: Windowsコース】 (Del重視)
+        # OSをWindowsに変え、ゴミファイル(hasGarbage)を持っていてはいけない。
+        # コスト概算: 1 Del(OldOS) + 2 Del(Garbage) + 1 Add(NewOS)
+        [
+            sh:property [ sh:path :hasOS; sh:hasValue :Windows ] ;
+            sh:property [ sh:path :hasGarbage; sh:maxCount 0 ]
+        ]
+        # 【選択肢3: 撤退コース】 (全削除)
+        # OSを持っていない状態（サーバー廃棄）
+        [
+            sh:property [ sh:path :hasOS; sh:maxCount 0 ]
+        ]
+    ) .

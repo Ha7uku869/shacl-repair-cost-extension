@@ -1,0 +1,6 @@
+@prefix : <http://example.org/migration#> .
+
+:MyServer a :Server;
+  :hasOS :LegacyOS, :Linux;
+  :hasGarbage :File1, :File2;
+  :hasApp :AppB, :AppA .

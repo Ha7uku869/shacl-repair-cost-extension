@@ -1,0 +1,19 @@
+@prefix shr: <http://www.w3.org/ns/shacl/repairs#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix : <http://example.org/migration#> .
+
+:MigrationStrategy a shr:RepairStrategy ;
+    # Linuxへの変更を推奨
+    shr:hasPreference [
+        sh:path :hasOS ;
+        shr:action shr:add ;
+        shr:preferenceType shr:change ; 
+        shr:values (:Linux)
+    ] ;
+    # Windowsへの変更も推奨（同等のボーナス）
+    shr:hasPreference [
+        sh:path :hasOS ;
+        shr:action shr:add ;
+        shr:preferenceType shr:change ; 
+        shr:values (:Windows)
+    ] .

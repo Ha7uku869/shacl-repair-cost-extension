@@ -1,0 +1,3 @@
+
+<http://example.org/migration#MyServer> <http://example.org/migration#hasOS> <http://example.org/migration#Linux>;
+  <http://example.org/migration#hasApp> <http://example.org/migration#AppB>, <http://example.org/migration#AppA> .
