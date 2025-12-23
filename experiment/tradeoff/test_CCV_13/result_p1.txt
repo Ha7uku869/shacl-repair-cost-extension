@@ -1,0 +1,27 @@
+clingo version 5.8.0
+Reading from ...ment/tradeoff/test_CCV_13/result_p1.pl
+Solving...
+Answer: 1 (Time: 0.124s)
+skipTarget("d_MyContract",d_ContractComplianceShape)
+Optimization: 1 0 0 0
+Answer: 2 (Time: 0.124s)
+actualTarget("d_MyContract",d_ContractComplianceShape)
+ add(d_hasStatus("d_MyContract","d_MemoB"))
+ add(d_hasStatus("d_MyContract","d_Terminated"))
+ del(d_hasTerm("d_MyContract","d_InvalidTerm1"))
+ del(d_hasTerm("d_MyContract","d_InvalidTerm2"))
+Optimization: 0 -1 202 2
+Answer: 3 (Time: 0.125s)
+actualTarget("d_MyContract",d_ContractComplianceShape)
+ add(d_hasStatus("d_MyContract","d_Terminated"))
+ del(d_hasTerm("d_MyContract","d_InvalidTerm1"))
+ del(d_hasTerm("d_MyContract","d_InvalidTerm2"))
+Optimization: 0 -1 102 1
+OPTIMUM FOUND
+
+Models       : 3
+  Optimum    : yes
+Optimization : 0 -1 102 1
+Calls        : 1
+Time         : 0.125s (Solving: 0.00s 1st Model: 0.00s Unsat: 0.00s)
+CPU Time     : 0.125s
