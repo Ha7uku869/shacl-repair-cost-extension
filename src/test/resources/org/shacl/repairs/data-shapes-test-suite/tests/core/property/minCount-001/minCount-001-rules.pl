@@ -22,26 +22,26 @@ xsd_string("John") .
 rdfs_label("ex_ValidResource","Valid resource") .
 xsd_string("Valid resource") .
 mf_Manifest("http://repairs.shacl.org") .
-mf_entries("http://repairs.shacl.org","bnode_0465bff3129e4f3db89e6d0321ce7388351") .
-rdf_first("bnode_0465bff3129e4f3db89e6d0321ce7388351","http://repairs.shacl.org/minCount-001") .
-rdf_rest("bnode_0465bff3129e4f3db89e6d0321ce7388351","rdf_nil") .
+mf_entries("http://repairs.shacl.org","bnode_74aa001dde2041f3974401e8673c33cc1784") .
+rdf_first("bnode_74aa001dde2041f3974401e8673c33cc1784","http://repairs.shacl.org/minCount-001") .
+rdf_rest("bnode_74aa001dde2041f3974401e8673c33cc1784","rdf_nil") .
 sht_Validate("http://repairs.shacl.org/minCount-001") .
 rdfs_label("http://repairs.shacl.org/minCount-001","Test of sh:minCount at property shape 001") .
 xsd_string("Test of sh:minCount at property shape 001") .
-mf_action("http://repairs.shacl.org/minCount-001","bnode_0465bff3129e4f3db89e6d0321ce7388352") .
-sht_dataGraph("bnode_0465bff3129e4f3db89e6d0321ce7388352","http://repairs.shacl.org") .
-sht_shapesGraph("bnode_0465bff3129e4f3db89e6d0321ce7388352","http://repairs.shacl.org") .
-mf_result("http://repairs.shacl.org/minCount-001","bnode_0465bff3129e4f3db89e6d0321ce7388353") .
-sh_ValidationReport("bnode_0465bff3129e4f3db89e6d0321ce7388353") .
-sh_conforms("bnode_0465bff3129e4f3db89e6d0321ce7388353","false") .
+mf_action("http://repairs.shacl.org/minCount-001","bnode_74aa001dde2041f3974401e8673c33cc1785") .
+sht_dataGraph("bnode_74aa001dde2041f3974401e8673c33cc1785","http://repairs.shacl.org") .
+sht_shapesGraph("bnode_74aa001dde2041f3974401e8673c33cc1785","http://repairs.shacl.org") .
+mf_result("http://repairs.shacl.org/minCount-001","bnode_74aa001dde2041f3974401e8673c33cc1786") .
+sh_ValidationReport("bnode_74aa001dde2041f3974401e8673c33cc1786") .
+sh_conforms("bnode_74aa001dde2041f3974401e8673c33cc1786","false") .
 xsd_boolean("false") .
-sh_result("bnode_0465bff3129e4f3db89e6d0321ce7388353","bnode_0465bff3129e4f3db89e6d0321ce7388354") .
-sh_ValidationResult("bnode_0465bff3129e4f3db89e6d0321ce7388354") .
-sh_focusNode("bnode_0465bff3129e4f3db89e6d0321ce7388354","ex_InvalidPerson") .
-sh_resultPath("bnode_0465bff3129e4f3db89e6d0321ce7388354","ex_firstName") .
-sh_resultSeverity("bnode_0465bff3129e4f3db89e6d0321ce7388354","sh_Violation") .
-sh_sourceConstraintComponent("bnode_0465bff3129e4f3db89e6d0321ce7388354","sh_MinCountConstraintComponent") .
-sh_sourceShape("bnode_0465bff3129e4f3db89e6d0321ce7388354","ex_PersonShape-firstName") .
+sh_result("bnode_74aa001dde2041f3974401e8673c33cc1786","bnode_74aa001dde2041f3974401e8673c33cc1787") .
+sh_ValidationResult("bnode_74aa001dde2041f3974401e8673c33cc1787") .
+sh_focusNode("bnode_74aa001dde2041f3974401e8673c33cc1787","ex_InvalidPerson") .
+sh_resultPath("bnode_74aa001dde2041f3974401e8673c33cc1787","ex_firstName") .
+sh_resultSeverity("bnode_74aa001dde2041f3974401e8673c33cc1787","sh_Violation") .
+sh_sourceConstraintComponent("bnode_74aa001dde2041f3974401e8673c33cc1787","sh_MinCountConstraintComponent") .
+sh_sourceShape("bnode_74aa001dde2041f3974401e8673c33cc1787","ex_PersonShape-firstName") .
 mf_status("http://repairs.shacl.org/minCount-001","sht_approved") .
 rdfs_Datatype("xsd_byte") .
 rdfs_Datatype("xsd_date") .

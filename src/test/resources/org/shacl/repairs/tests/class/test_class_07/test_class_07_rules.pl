@@ -39,37 +39,37 @@ d_PersonShape_("d_ann","t*"):-actualTarget("d_ann",d_PersonShape) .
 
 % Annotation Rules
 
-d_Person_(X,"t*"):-d_Person(X) .
-d_Person_(X,"t*"):-d_Person_(X,"t") .
 d_Organization_(X,"t*"):-d_Organization(X) .
 d_Organization_(X,"t*"):-d_Organization_(X,"t") .
+d_Person_(X,"t*"):-d_Person(X) .
+d_Person_(X,"t*"):-d_Person_(X,"t") .
 
 % Repair Rules
 
 s0_(X,"f"):-d_PersonShape_(X,"f") .
-d_Person_(X,"t"):-s0_(X,"t*") .
-d_Person_(X,"f"):-s0_(X,"f") .
+d_Organization_(X,"t"):-s0_(X,"t*") .
+d_Organization_(X,"f"):-s0_(X,"f") .
 s1_(X,"f"):-d_PersonShape_(X,"f") .
-d_Organization_(X,"t"):-s1_(X,"t*") .
-d_Organization_(X,"f"):-s1_(X,"f") .
+d_Person_(X,"t"):-s1_(X,"t*") .
+d_Person_(X,"f"):-s1_(X,"f") .
 s0_(X,"t*");s1_(X,"t*"):-d_PersonShape_(X,"t*") .
 
 % Interpretation Rules
 
-d_Person_(X,"t**"):-d_Person_(X,"t*"),not d_Person_(X,"f") .
 d_Organization_(X,"t**"):-d_Organization_(X,"t*"),not d_Organization_(X,"f") .
+d_Person_(X,"t**"):-d_Person_(X,"t*"),not d_Person_(X,"f") .
 
 % Program Constraints
 
-:-d_Person_(X,"t"),d_Person_(X,"f") .
 :-d_Organization_(X,"t"),d_Organization_(X,"f") .
+:-d_Person_(X,"t"),d_Person_(X,"f") .
 
 % Change Set Rules
 
-add(d_Person(X)):-d_Person_(X,"t**"),not d_Person(X) .
-del(d_Person(X)):-d_Person_(X,"f"),d_Person(X) .
 add(d_Organization(X)):-d_Organization_(X,"t**"),not d_Organization(X) .
 del(d_Organization(X)):-d_Organization_(X,"f"),d_Organization(X) .
+add(d_Person(X)):-d_Person_(X,"t**"),not d_Person(X) .
+del(d_Person(X)):-d_Person_(X,"f"),d_Person(X) .
 % Get optimal models: --opt-mode=optN -n 100 --quiet=1 -t 3
 % Change the scores of add and del to prioritize additions or deletions
 #minimize { 1@2,A: add(A); 1@2,D: del(D) } .

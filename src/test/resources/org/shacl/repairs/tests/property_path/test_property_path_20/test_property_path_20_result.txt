@@ -1,15 +1,15 @@
-clingo version 5.7.1
+clingo version 5.8.0
 Reading from ...path_20/test_property_path_20_rules.pl
 Solving...
-actualTarget("d_ben",d_StudentShape) del(d_hasLecture("d_study1","d_course1")) add(d_hasLecture("new_3939","d_course1"))
+actualTarget("d_ben",d_StudentShape) del(d_hasLecture("d_study1","d_course1")) add(d_hasLecture("new_4065","d_course1"))
 
 OPTIMUM FOUND
 
-Models       : 5
+Models       : 6
   Optimum    : yes
   Optimal    : 2
 Optimization : 0 2 0
 Calls        : 1
-Time         : 0.005s (Solving: 0.00s 1st Model: 0.00s Unsat: 0.00s)
-CPU Time     : 0.005s
+Time         : 0.003s (Solving: 0.00s 1st Model: 0.00s Unsat: 0.00s)
+CPU Time     : 0.003s
 Threads      : 3        (Winner: 2)

@@ -16,8 +16,8 @@ sh_targetNode("ex_TestShape","ex_InvalidResource1") .
 sh_targetNode("ex_TestShape","ex_ValidResource1") .
 sh_targetNode("ex_TestShape","ex_ValidResource2") .
 sh_path("ex_TestShape-property","ex_property") .
-sh_not("ex_TestShape-property","bnode_0465bff3129e4f3db89e6d0321ce7388332") .
-sh_datatype("bnode_0465bff3129e4f3db89e6d0321ce7388332","xsd_integer") .
+sh_not("ex_TestShape-property","bnode_74aa001dde2041f3974401e8673c33cc1765") .
+sh_datatype("bnode_74aa001dde2041f3974401e8673c33cc1765","xsd_integer") .
 rdfs_Resource("ex_ValidResource1") .
 rdfs_label("ex_ValidResource1","Valid resource1") .
 xsd_string("Valid resource1") .
@@ -29,27 +29,27 @@ xsd_string("String") .
 rdfs_label("ex_ValidResource2","Valid resource2") .
 xsd_string("Valid resource2") .
 mf_Manifest("http://repairs.shacl.org") .
-mf_entries("http://repairs.shacl.org","bnode_0465bff3129e4f3db89e6d0321ce7388333") .
-rdf_first("bnode_0465bff3129e4f3db89e6d0321ce7388333","http://repairs.shacl.org/not-001") .
-rdf_rest("bnode_0465bff3129e4f3db89e6d0321ce7388333","rdf_nil") .
+mf_entries("http://repairs.shacl.org","bnode_74aa001dde2041f3974401e8673c33cc1766") .
+rdf_first("bnode_74aa001dde2041f3974401e8673c33cc1766","http://repairs.shacl.org/not-001") .
+rdf_rest("bnode_74aa001dde2041f3974401e8673c33cc1766","rdf_nil") .
 sht_Validate("http://repairs.shacl.org/not-001") .
 rdfs_label("http://repairs.shacl.org/not-001","Test of sh:not at property shape 001") .
 xsd_string("Test of sh:not at property shape 001") .
-mf_action("http://repairs.shacl.org/not-001","bnode_0465bff3129e4f3db89e6d0321ce7388334") .
-sht_dataGraph("bnode_0465bff3129e4f3db89e6d0321ce7388334","http://repairs.shacl.org") .
-sht_shapesGraph("bnode_0465bff3129e4f3db89e6d0321ce7388334","http://repairs.shacl.org") .
-mf_result("http://repairs.shacl.org/not-001","bnode_0465bff3129e4f3db89e6d0321ce7388335") .
-sh_ValidationReport("bnode_0465bff3129e4f3db89e6d0321ce7388335") .
-sh_conforms("bnode_0465bff3129e4f3db89e6d0321ce7388335","false") .
+mf_action("http://repairs.shacl.org/not-001","bnode_74aa001dde2041f3974401e8673c33cc1767") .
+sht_dataGraph("bnode_74aa001dde2041f3974401e8673c33cc1767","http://repairs.shacl.org") .
+sht_shapesGraph("bnode_74aa001dde2041f3974401e8673c33cc1767","http://repairs.shacl.org") .
+mf_result("http://repairs.shacl.org/not-001","bnode_74aa001dde2041f3974401e8673c33cc1768") .
+sh_ValidationReport("bnode_74aa001dde2041f3974401e8673c33cc1768") .
+sh_conforms("bnode_74aa001dde2041f3974401e8673c33cc1768","false") .
 xsd_boolean("false") .
-sh_result("bnode_0465bff3129e4f3db89e6d0321ce7388335","bnode_0465bff3129e4f3db89e6d0321ce7388336") .
-sh_ValidationResult("bnode_0465bff3129e4f3db89e6d0321ce7388336") .
-sh_focusNode("bnode_0465bff3129e4f3db89e6d0321ce7388336","ex_InvalidResource1") .
-sh_resultPath("bnode_0465bff3129e4f3db89e6d0321ce7388336","ex_property") .
-sh_resultSeverity("bnode_0465bff3129e4f3db89e6d0321ce7388336","sh_Violation") .
-sh_sourceConstraintComponent("bnode_0465bff3129e4f3db89e6d0321ce7388336","sh_NotConstraintComponent") .
-sh_sourceShape("bnode_0465bff3129e4f3db89e6d0321ce7388336","ex_TestShape-property") .
-sh_value("bnode_0465bff3129e4f3db89e6d0321ce7388336","42") .
+sh_result("bnode_74aa001dde2041f3974401e8673c33cc1768","bnode_74aa001dde2041f3974401e8673c33cc1769") .
+sh_ValidationResult("bnode_74aa001dde2041f3974401e8673c33cc1769") .
+sh_focusNode("bnode_74aa001dde2041f3974401e8673c33cc1769","ex_InvalidResource1") .
+sh_resultPath("bnode_74aa001dde2041f3974401e8673c33cc1769","ex_property") .
+sh_resultSeverity("bnode_74aa001dde2041f3974401e8673c33cc1769","sh_Violation") .
+sh_sourceConstraintComponent("bnode_74aa001dde2041f3974401e8673c33cc1769","sh_NotConstraintComponent") .
+sh_sourceShape("bnode_74aa001dde2041f3974401e8673c33cc1769","ex_TestShape-property") .
+sh_value("bnode_74aa001dde2041f3974401e8673c33cc1769","42") .
 mf_status("http://repairs.shacl.org/not-001","sht_approved") .
 rdfs_Datatype("xsd_byte") .
 rdfs_Datatype("xsd_date") .
@@ -108,10 +108,10 @@ s0_(X,"t*"):-ex_TestShape__property_(X,"t*") .
 ex_property_(X,Y,"f"):-ex_property_(X,Y,"t*"),ex_property_(X,Y,"f") .
 0 {s1_(Y,"t*"):ex_property_(X,Y,"t**")} 0:-s0_(X,"t*") .
 
-bnode_0465bff3129e4f3db89e6d0321ce7388337_(X,"f"):-s1_(X,"t*") .
-bnode_0465bff3129e4f3db89e6d0321ce7388337_(X,"t*"):-s1_(X,"f") .
-xsd_integer_(X,"t"):-bnode_0465bff3129e4f3db89e6d0321ce7388337_(X,"t*") .
-xsd_integer_(X,"f"):-bnode_0465bff3129e4f3db89e6d0321ce7388337_(X,"f") .
+bnode_74aa001dde2041f3974401e8673c33cc1770_(X,"f"):-s1_(X,"t*") .
+bnode_74aa001dde2041f3974401e8673c33cc1770_(X,"t*"):-s1_(X,"f") .
+xsd_integer_(X,"t"):-bnode_74aa001dde2041f3974401e8673c33cc1770_(X,"t*") .
+xsd_integer_(X,"f"):-bnode_74aa001dde2041f3974401e8673c33cc1770_(X,"f") .
 
 % universal for ex_TestShape__property
 s2_(X,"t*"):-ex_TestShape__property_(X,"t*") .
@@ -124,8 +124,8 @@ choose(s3,X,ex_property,1);choose(s3,X,ex_property,0):-s3_(X,"t*") .
 s5_(X,"f"):-s4_(X,"t*") .
 s5_(X,"t*"):-s4_(X,"f") .
 
-bnode_0465bff3129e4f3db89e6d0321ce7388337_(X,"f"):-s5_(X,"t*") .
-bnode_0465bff3129e4f3db89e6d0321ce7388337_(X,"t*"):-s5_(X,"f") .
+bnode_74aa001dde2041f3974401e8673c33cc1770_(X,"f"):-s5_(X,"t*") .
+bnode_74aa001dde2041f3974401e8673c33cc1770_(X,"t*"):-s5_(X,"f") .
 
 s0_(X,"f");s2_(X,"f"):-ex_TestShape__property_(X,"f") .
 

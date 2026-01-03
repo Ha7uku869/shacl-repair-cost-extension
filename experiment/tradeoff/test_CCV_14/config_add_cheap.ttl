@@ -1,4 +1,4 @@
-@prefix shr: <http://www.w3.org/ns/shacl-repair#> .
+@prefix shr: <http://www.w3.org/ns/shacl/repairs#> .
 [] a shr:RepairConfiguration ;
     shr:globalAddCost 1 ;
     shr:globalDelCost 100 .

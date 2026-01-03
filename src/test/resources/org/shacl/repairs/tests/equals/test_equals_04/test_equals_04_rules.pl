@@ -42,7 +42,7 @@ d_StudentShape_("d_ben","t*"):-actualTarget("d_ben",d_StudentShape) .
 
 d_enrolledIn_(X,Y,"t*"):-d_enrolledIn(X,Y) .
 d_enrolledIn_(X,Y,"t*"):-d_enrolledIn_(X,Y,"t") .
-bnode_68844fcfc9fd4e0fb69b18139988a87b35_st_(X,Y,"t*"):-bnode_68844fcfc9fd4e0fb69b18139988a87b35_(X,_),d_enrolledIn_(X,Y,"t*") .
+bnode_74aa001dde2041f3974401e8673c33cc1417_st_(X,Y,"t*"):-bnode_74aa001dde2041f3974401e8673c33cc1417_(X,_),d_enrolledIn_(X,Y,"t*") .
 d_Course_(X,"t*"):-d_Course(X) .
 d_Course_(X,"t*"):-d_Course_(X,"t") .
 d_hasCourse_(X,Y,"t*"):-d_hasCourse(X,Y) .
@@ -50,13 +50,13 @@ d_hasCourse_(X,Y,"t*"):-d_hasCourse_(X,Y,"t") .
 
 % Repair Rules
 
-bnode_68844fcfc9fd4e0fb69b18139988a87b34_(X,"f"):-d_StudentShape_(X,"t*") .
-bnode_68844fcfc9fd4e0fb69b18139988a87b34_(X,"t*"):-d_StudentShape_(X,"f") .
-bnode_68844fcfc9fd4e0fb69b18139988a87b35_(X,"t*"):-bnode_68844fcfc9fd4e0fb69b18139988a87b34_(X,"t*") .
-bnode_68844fcfc9fd4e0fb69b18139988a87b35_(X,"f"):-bnode_68844fcfc9fd4e0fb69b18139988a87b34_(X,"f") .
+bnode_74aa001dde2041f3974401e8673c33cc1416_(X,"f"):-d_StudentShape_(X,"t*") .
+bnode_74aa001dde2041f3974401e8673c33cc1416_(X,"t*"):-d_StudentShape_(X,"f") .
+bnode_74aa001dde2041f3974401e8673c33cc1417_(X,"t*"):-bnode_74aa001dde2041f3974401e8673c33cc1416_(X,"t*") .
+bnode_74aa001dde2041f3974401e8673c33cc1417_(X,"f"):-bnode_74aa001dde2041f3974401e8673c33cc1416_(X,"f") .
 
-% sh:minCount 1 for bnode_68844fcfc9fd4e0fb69b18139988a87b35
-s0_(X,"t*"):-bnode_68844fcfc9fd4e0fb69b18139988a87b35_(X,"t*") .
+% sh:minCount 1 for bnode_74aa001dde2041f3974401e8673c33cc1417
+s0_(X,"t*"):-bnode_74aa001dde2041f3974401e8673c33cc1417_(X,"t*") .
 d_enrolledIn_(X,@new(s0,X,d_enrolledIn,1..1),"t"):-choose(s0,X,d_enrolledIn,1) .
 choose(s0,X,d_enrolledIn,1);choose(s0,X,d_enrolledIn,0):-s0_(X,"t*") .
 (C-0) {d_enrolledIn_(X,Y,"f"):d_enrolledIn_(X,Y,"t*");s1_(Y,"f"):d_enrolledIn_(X,Y,"t*"),not d_enrolledIn_(X,Y,"f")} (C-0):-s0_(X,"f"),#count {Y:d_enrolledIn_(X,Y,"t*")}=C,C>0 .
@@ -66,15 +66,15 @@ d_enrolledIn_(X,Y,"f"):-d_enrolledIn_(X,Y,"t*"),d_enrolledIn_(X,Y,"f") .
 d_Course_(X,"t"):-s1_(X,"t*") .
 d_Course_(X,"f"):-s1_(X,"f") .
 
-s2_(X,"t*"):-bnode_68844fcfc9fd4e0fb69b18139988a87b35_(X,"t*") .
+s2_(X,"t*"):-bnode_74aa001dde2041f3974401e8673c33cc1417_(X,"t*") .
 d_hasCourse_(X,Y,"t");d_enrolledIn_(X,Y,"f"):-s2_(X,"t*"),d_enrolledIn_(X,Y,"t*") .
 d_enrolledIn_(X,Y,"t");d_hasCourse_(X,Y,"f"):-s2_(X,"t*"),d_hasCourse_(X,Y,"t*") .
 notEquals(s2,X,d_enrolledIn,d_hasCourse):-s2_(X,"f"),d_enrolledIn_(X,Y,"t*"),not d_hasCourse_(X,Y,"t*") .
 notEquals(s2,X,d_enrolledIn,d_hasCourse):-s2_(X,"f"),not d_enrolledIn_(X,Y,"t*"),d_hasCourse_(X,Y,"t*") .
 1 {d_enrolledIn_(X,Y,"f"):d_hasCourse_(X,Y,"t*");d_hasCourse_(X,Y,"f"):d_enrolledIn_(X,Y,"t*");d_enrolledIn_(X,@new(s2,X,d_enrolledIn,1),"t*");d_hasCourse_(X,@new(s2,X,d_hasCourse,1),"t*")} 1:-s2_(X,"f"),not notEquals(s2,X,d_enrolledIn,d_hasCourse) .
 
-% universal for bnode_68844fcfc9fd4e0fb69b18139988a87b35
-s3_(X,"t*"):-bnode_68844fcfc9fd4e0fb69b18139988a87b35_(X,"t*") .
+% universal for bnode_74aa001dde2041f3974401e8673c33cc1417
+s3_(X,"t*"):-bnode_74aa001dde2041f3974401e8673c33cc1417_(X,"t*") .
 s4_(X,"f"):-s3_(X,"t*") .
 s4_(X,"t*"):-s3_(X,"f") .
 d_enrolledIn_(X,@new(s4,X,d_enrolledIn,1..1),"t"):-choose(s4,X,d_enrolledIn,1) .
@@ -87,12 +87,12 @@ s6_(X,"t*"):-s5_(X,"f") .
 d_Course_(X,"t"):-s6_(X,"t*") .
 d_Course_(X,"f"):-s6_(X,"f") .
 
-s0_(X,"f");s2_(X,"f");s3_(X,"f"):-bnode_68844fcfc9fd4e0fb69b18139988a87b35_(X,"f") .
+s0_(X,"f");s2_(X,"f");s3_(X,"f"):-bnode_74aa001dde2041f3974401e8673c33cc1417_(X,"f") .
 
 % Interpretation Rules
 
 d_enrolledIn_(X,Y,"t**"):-d_enrolledIn_(X,Y,"t*"),not d_enrolledIn_(X,Y,"f") .
-bnode_68844fcfc9fd4e0fb69b18139988a87b35_st_(X,Y,"t**"):-d_enrolledIn_(X,Y,"t**"),bnode_68844fcfc9fd4e0fb69b18139988a87b35_st_(X,Y,"t*"),not bnode_68844fcfc9fd4e0fb69b18139988a87b35_st_(X,Y,"f") .
+bnode_74aa001dde2041f3974401e8673c33cc1417_st_(X,Y,"t**"):-d_enrolledIn_(X,Y,"t**"),bnode_74aa001dde2041f3974401e8673c33cc1417_st_(X,Y,"t*"),not bnode_74aa001dde2041f3974401e8673c33cc1417_st_(X,Y,"f") .
 d_Course_(X,"t**"):-d_Course_(X,"t*"),not d_Course_(X,"f") .
 d_hasCourse_(X,Y,"t**"):-d_hasCourse_(X,Y,"t*"),not d_hasCourse_(X,Y,"f") .
 

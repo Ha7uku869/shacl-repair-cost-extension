@@ -1,18 +1,26 @@
 clingo version 5.8.0
 Reading from .../tradeoff/test_CCV_14/result_14_add.pl
 Solving...
-Answer: 1 (Time: 0.003s)
+Answer: 1 (Time: 0.004s)
 skipTarget("d_Contract_Incomplete",d_CR14_ActiveRequiresParty)
-Optimization: 1 0 0
-Answer: 2 (Time: 0.003s)
+Optimization: 1 0 0 0
+Answer: 2 (Time: 0.004s)
 actualTarget("d_Contract_Incomplete",d_CR14_ActiveRequiresParty)
  del(d_hasStatus("d_Contract_Incomplete","d_Active"))
-Optimization: 0 1 0
+Optimization: 0 1 100 0
+Answer: 3 (Time: 0.004s)
+actualTarget("d_Contract_Incomplete",d_CR14_ActiveRequiresParty)
+ add(d_hasParty("d_Contract_Incomplete","d_Active"))
+Optimization: 0 1 1 1
+Answer: 4 (Time: 0.004s)
+actualTarget("d_Contract_Incomplete",d_CR14_ActiveRequiresParty)
+ add(d_hasParty("d_Contract_Incomplete","new_3528"))
+Optimization: 0 1 1 0
 OPTIMUM FOUND
 
-Models       : 2
+Models       : 4
   Optimum    : yes
-Optimization : 0 1 0
+Optimization : 0 1 1 0
 Calls        : 1
-Time         : 0.003s (Solving: 0.00s 1st Model: 0.00s Unsat: 0.00s)
-CPU Time     : 0.003s
+Time         : 0.004s (Solving: 0.00s 1st Model: 0.00s Unsat: 0.00s)
+CPU Time     : 0.004s

@@ -1,17 +1,17 @@
-clingo version 5.7.1
+clingo version 5.8.0
 Reading from ...e/test_value_05/test_value_05_rules.pl
 Solving...
 actualTarget("d_ann",d_PersonShape) del(d_name("d_ann","ANN")) add(d_name("d_ann","new_1405")) add(d_name("d_ann","Ann"))
 
-actualTarget("d_ann",d_PersonShape) del(d_name("d_ann","ANN")) add(d_name("d_ann","new_1458")) add(d_name("d_ann","Ann"))
+actualTarget("d_ann",d_PersonShape) del(d_name("d_ann","ANN")) add(d_name("d_ann","new_1412")) add(d_name("d_ann","Ann"))
 
 OPTIMUM FOUND
 
-Models       : 34
+Models       : 33
   Optimum    : yes
   Optimal    : 32
 Optimization : 0 3 1
 Calls        : 1
-Time         : 0.007s (Solving: 0.00s 1st Model: 0.00s Unsat: 0.00s)
-CPU Time     : 0.008s
+Time         : 0.005s (Solving: 0.00s 1st Model: 0.00s Unsat: 0.00s)
+CPU Time     : 0.005s
 Threads      : 3        (Winner: 2)

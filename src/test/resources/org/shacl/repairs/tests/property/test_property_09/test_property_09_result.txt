@@ -1,13 +1,13 @@
-clingo version 5.7.1
+clingo version 5.8.0
 Reading from ..._property_09/test_property_09_rules.pl
 Solving...
 actualTarget("d_ann",d_PersonShape) del(d_givenName("d_ann","ANN"))
 
 actualTarget("d_ann",d_PersonShape) del(d_givenName("d_ann","Ann"))
 
-actualTarget("d_ann",d_PersonShape) del(d_firstName("d_ann","ANN"))
-
 actualTarget("d_ann",d_PersonShape) del(d_firstName("d_ann","Ann"))
+
+actualTarget("d_ann",d_PersonShape) del(d_firstName("d_ann","ANN"))
 
 OPTIMUM FOUND
 
@@ -16,6 +16,6 @@ Models       : 7
   Optimal    : 6
 Optimization : 0 1
 Calls        : 1
-Time         : 0.004s (Solving: 0.00s 1st Model: 0.00s Unsat: 0.00s)
-CPU Time     : 0.004s
-Threads      : 3        (Winner: 1)
+Time         : 0.003s (Solving: 0.00s 1st Model: 0.00s Unsat: 0.00s)
+CPU Time     : 0.003s
+Threads      : 3        (Winner: 2)

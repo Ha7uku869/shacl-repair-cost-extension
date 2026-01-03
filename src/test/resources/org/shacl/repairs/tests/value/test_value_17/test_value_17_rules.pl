@@ -41,100 +41,100 @@ d_PersonShape_("d_ann","t*"):-actualTarget("d_ann",d_PersonShape) .
 
 d_name_(X,Y,"t*"):-d_name(X,Y) .
 d_name_(X,Y,"t*"):-d_name_(X,Y,"t") .
-bnode_3436295670d5441a8691a5d61f971bee197_st_(X,Y,"t*"):-bnode_3436295670d5441a8691a5d61f971bee197_(X,_),d_name_(X,Y,"t*") .
+bnode_74aa001dde2041f3974401e8673c33cc1361_st_(X,Y,"t*"):-bnode_74aa001dde2041f3974401e8673c33cc1361_(X,_),d_name_(X,Y,"t*") .
 
 % Repair Rules
 
 s0_(X,"t*"):-d_PersonShape_(X,"t*") .
-bnode_3436295670d5441a8691a5d61f971bee197_(X,"t*"):-s0_(X,"t*") .
-bnode_3436295670d5441a8691a5d61f971bee197_(X,"f"):-s0_(X,"f") .
+bnode_74aa001dde2041f3974401e8673c33cc1361_(X,"t*"):-s0_(X,"t*") .
+bnode_74aa001dde2041f3974401e8673c33cc1361_(X,"f"):-s0_(X,"f") .
 
-% sh:minCount 1 for bnode_3436295670d5441a8691a5d61f971bee197
-s1_(X,"t*"):-bnode_3436295670d5441a8691a5d61f971bee197_(X,"t*") .
-d_name_(X,@new(s1,X,d_name,1..1),"t"):-choose(s1,X,d_name,1) .
-choose(s1,X,d_name,1);choose(s1,X,d_name,0):-s1_(X,"t*") .
+% sh:minCount 0 for bnode_74aa001dde2041f3974401e8673c33cc1361
+s1_(X,"t*"):-bnode_74aa001dde2041f3974401e8673c33cc1361_(X,"t*") .
 0 {d_name_(X,Y,"t"):const(Y)} 2:-s1_(X,"t*") .
 (C-0) {d_name_(X,Y,"f"):d_name_(X,Y,"t*");s2_(Y,"f"):d_name_(X,Y,"t*"),not d_name_(X,Y,"f")} (C-0):-s1_(X,"f"),#count {Y:d_name_(X,Y,"t*")}=C,C>0 .
 d_name_(X,Y,"f"):-d_name_(X,Y,"t*"),d_name_(X,Y,"f") .
-1 {s2_(Y,"t*"):d_name_(X,Y,"t**")} 2:-s1_(X,"t*") .
+0 {s2_(Y,"t*"):d_name_(X,Y,"t**")} 2:-s1_(X,"t*") .
 
+s3_(X,"f"):-s2_(X,"t*") .
+s3_(X,"t*"):-s2_(X,"f") .
+s4_(X,"t*"):-s3_(X,"t*") .
+s5_(X,"f"):-s4_(X,"t*") .
+s5_(X,"t*"):-s4_(X,"f") .
+s6_(X,"t*"):-s3_(X,"t*") .
+s7_(X,"f"):-s6_(X,"t*") .
+s7_(X,"t*"):-s6_(X,"f") .
+s4_(X,"f");s6_(X,"f"):-s3_(X,"f") .
 
-% universal for bnode_3436295670d5441a8691a5d61f971bee197
-s3_(X,"t*"):-bnode_3436295670d5441a8691a5d61f971bee197_(X,"t*") .
-s4_(X,"f"):-s3_(X,"t*") .
-s4_(X,"t*"):-s3_(X,"f") .
-d_name_(X,@new(s4,X,d_name,1..1),"t"):-choose(s4,X,d_name,1) .
-choose(s4,X,d_name,1);choose(s4,X,d_name,0):-s4_(X,"t*") .
-0 {d_name_(X,Y,"t"):const(Y)} 2:-s4_(X,"t*") .
-(C-0) {d_name_(X,Y,"f"):d_name_(X,Y,"t*");s5_(Y,"f"):d_name_(X,Y,"t*"),not d_name_(X,Y,"f")} (C-0):-s4_(X,"f"),#count {Y:d_name_(X,Y,"t*")}=C,C>0 .
-1 {s5_(Y,"t*"):d_name_(X,Y,"t**")} 2:-s4_(X,"t*") .
-s6_(X,"f"):-s5_(X,"t*") .
-s6_(X,"t*"):-s5_(X,"f") .
+% universal for bnode_74aa001dde2041f3974401e8673c33cc1361
+s8_(X,"t*"):-bnode_74aa001dde2041f3974401e8673c33cc1361_(X,"t*") .
+s9_(X,"f"):-s8_(X,"t*") .
+s9_(X,"t*"):-s8_(X,"f") .
+d_name_(X,@new(s9,X,d_name,1..1),"t"):-choose(s9,X,d_name,1) .
+choose(s9,X,d_name,1);choose(s9,X,d_name,0):-s9_(X,"t*") .
+0 {d_name_(X,Y,"t"):const(Y)} 2:-s9_(X,"t*") .
+(C-0) {d_name_(X,Y,"f"):d_name_(X,Y,"t*");s10_(Y,"f"):d_name_(X,Y,"t*"),not d_name_(X,Y,"f")} (C-0):-s9_(X,"f"),#count {Y:d_name_(X,Y,"t*")}=C,C>0 .
+1 {s10_(Y,"t*"):d_name_(X,Y,"t**")} 2:-s9_(X,"t*") .
+s11_(X,"f"):-s10_(X,"t*") .
+s11_(X,"t*"):-s10_(X,"f") .
 
-
-s1_(X,"f");s3_(X,"f"):-bnode_3436295670d5441a8691a5d61f971bee197_(X,"f") .
-s7_(X,"t*"):-d_PersonShape_(X,"t*") .
-bnode_3436295670d5441a8691a5d61f971bee197_(X,"t*"):-s7_(X,"t*") .
-bnode_3436295670d5441a8691a5d61f971bee197_(X,"f"):-s7_(X,"f") .
-
-% sh:minCount 0 for bnode_3436295670d5441a8691a5d61f971bee197
-s8_(X,"t*"):-bnode_3436295670d5441a8691a5d61f971bee197_(X,"t*") .
-0 {d_name_(X,Y,"t"):const(Y)} 2:-s8_(X,"t*") .
-(C-0) {d_name_(X,Y,"f"):d_name_(X,Y,"t*");s9_(Y,"f"):d_name_(X,Y,"t*"),not d_name_(X,Y,"f")} (C-0):-s8_(X,"f"),#count {Y:d_name_(X,Y,"t*")}=C,C>0 .
-0 {s9_(Y,"t*"):d_name_(X,Y,"t**")} 2:-s8_(X,"t*") .
-
-s10_(X,"f"):-s9_(X,"t*") .
-s10_(X,"t*"):-s9_(X,"f") .
-s11_(X,"t*"):-s10_(X,"t*") .
 s12_(X,"f"):-s11_(X,"t*") .
 s12_(X,"t*"):-s11_(X,"f") .
-s13_(X,"t*"):-s10_(X,"t*") .
+s13_(X,"t*"):-s12_(X,"t*") .
 s14_(X,"f"):-s13_(X,"t*") .
 s14_(X,"t*"):-s13_(X,"f") .
-s11_(X,"f");s13_(X,"f"):-s10_(X,"f") .
-
-s15_(X,"t*"):-bnode_3436295670d5441a8691a5d61f971bee197_(X,"t*") .
+s15_(X,"t*"):-s12_(X,"t*") .
 s16_(X,"f"):-s15_(X,"t*") .
 s16_(X,"t*"):-s15_(X,"f") .
-d_name_(X,@new(s16,X,d_name,1..1),"t"):-choose(s16,X,d_name,1) .
-choose(s16,X,d_name,1);choose(s16,X,d_name,0):-s16_(X,"t*") .
-0 {d_name_(X,Y,"t"):const(Y)} 2:-s16_(X,"t*") .
-(C-0) {d_name_(X,Y,"f"):d_name_(X,Y,"t*");s17_(Y,"f"):d_name_(X,Y,"t*"),not d_name_(X,Y,"f")} (C-0):-s16_(X,"f"),#count {Y:d_name_(X,Y,"t*")}=C,C>0 .
-1 {s17_(Y,"t*"):d_name_(X,Y,"t**")} 2:-s16_(X,"t*") .
-s18_(X,"f"):-s17_(X,"t*") .
-s18_(X,"t*"):-s17_(X,"f") .
+s13_(X,"f");s15_(X,"f"):-s12_(X,"f") .
 
-s19_(X,"f"):-s18_(X,"t*") .
-s19_(X,"t*"):-s18_(X,"f") .
-s20_(X,"t*"):-s19_(X,"t*") .
+s1_(X,"f");s8_(X,"f"):-bnode_74aa001dde2041f3974401e8673c33cc1361_(X,"f") .
+s17_(X,"t*"):-d_PersonShape_(X,"t*") .
+bnode_74aa001dde2041f3974401e8673c33cc1361_(X,"t*"):-s17_(X,"t*") .
+bnode_74aa001dde2041f3974401e8673c33cc1361_(X,"f"):-s17_(X,"f") .
+
+% sh:minCount 1 for bnode_74aa001dde2041f3974401e8673c33cc1361
+s18_(X,"t*"):-bnode_74aa001dde2041f3974401e8673c33cc1361_(X,"t*") .
+d_name_(X,@new(s18,X,d_name,1..1),"t"):-choose(s18,X,d_name,1) .
+choose(s18,X,d_name,1);choose(s18,X,d_name,0):-s18_(X,"t*") .
+0 {d_name_(X,Y,"t"):const(Y)} 2:-s18_(X,"t*") .
+(C-0) {d_name_(X,Y,"f"):d_name_(X,Y,"t*");s19_(Y,"f"):d_name_(X,Y,"t*"),not d_name_(X,Y,"f")} (C-0):-s18_(X,"f"),#count {Y:d_name_(X,Y,"t*")}=C,C>0 .
+1 {s19_(Y,"t*"):d_name_(X,Y,"t**")} 2:-s18_(X,"t*") .
+
+
+s20_(X,"t*"):-bnode_74aa001dde2041f3974401e8673c33cc1361_(X,"t*") .
 s21_(X,"f"):-s20_(X,"t*") .
 s21_(X,"t*"):-s20_(X,"f") .
-s22_(X,"t*"):-s19_(X,"t*") .
+d_name_(X,@new(s21,X,d_name,1..1),"t"):-choose(s21,X,d_name,1) .
+choose(s21,X,d_name,1);choose(s21,X,d_name,0):-s21_(X,"t*") .
+0 {d_name_(X,Y,"t"):const(Y)} 2:-s21_(X,"t*") .
+(C-0) {d_name_(X,Y,"f"):d_name_(X,Y,"t*");s22_(Y,"f"):d_name_(X,Y,"t*"),not d_name_(X,Y,"f")} (C-0):-s21_(X,"f"),#count {Y:d_name_(X,Y,"t*")}=C,C>0 .
+1 {s22_(Y,"t*"):d_name_(X,Y,"t**")} 2:-s21_(X,"t*") .
 s23_(X,"f"):-s22_(X,"t*") .
 s23_(X,"t*"):-s22_(X,"f") .
-s20_(X,"f");s22_(X,"f"):-s19_(X,"f") .
 
-s8_(X,"f");s15_(X,"f"):-bnode_3436295670d5441a8691a5d61f971bee197_(X,"f") .
-s0_(X,"f");s7_(X,"f"):-d_PersonShape_(X,"f") .
+
+s18_(X,"f");s20_(X,"f"):-bnode_74aa001dde2041f3974401e8673c33cc1361_(X,"f") .
+s0_(X,"f");s17_(X,"f"):-d_PersonShape_(X,"f") .
 
 % Interpretation Rules
 
 d_name_(X,Y,"t**"):-d_name_(X,Y,"t*"),not d_name_(X,Y,"f") .
-bnode_3436295670d5441a8691a5d61f971bee197_st_(X,Y,"t**"):-d_name_(X,Y,"t**"),bnode_3436295670d5441a8691a5d61f971bee197_st_(X,Y,"t*"),not bnode_3436295670d5441a8691a5d61f971bee197_st_(X,Y,"f") .
+bnode_74aa001dde2041f3974401e8673c33cc1361_st_(X,Y,"t**"):-d_name_(X,Y,"t**"),bnode_74aa001dde2041f3974401e8673c33cc1361_st_(X,Y,"t*"),not bnode_74aa001dde2041f3974401e8673c33cc1361_st_(X,Y,"f") .
 
 % Program Constraints
 
 :-d_name_(X,Y,"t"),d_name_(X,Y,"f") .
-:-s2_(X,"f") .
-:-s6_(X,"f") .
-:-s12_(X,"t*"),X!="ANN" .
-:-s12_(X,"f"),X="ANN" .
-:-s14_(X,"t*"),X!="Ann" .
-:-s14_(X,"f"),X="Ann" .
-:-s21_(X,"t*"),X!="ANN" .
-:-s21_(X,"f"),X="ANN" .
-:-s23_(X,"t*"),X!="Ann" .
-:-s23_(X,"f"),X="Ann" .
+:-s5_(X,"t*"),X!="ANN" .
+:-s5_(X,"f"),X="ANN" .
+:-s7_(X,"t*"),X!="Ann" .
+:-s7_(X,"f"),X="Ann" .
+:-s14_(X,"t*"),X!="ANN" .
+:-s14_(X,"f"),X="ANN" .
+:-s16_(X,"t*"),X!="Ann" .
+:-s16_(X,"f"),X="Ann" .
+:-s19_(X,"f") .
+:-s23_(X,"f") .
 
 % Change Set Rules
 

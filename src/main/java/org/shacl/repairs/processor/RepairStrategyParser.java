@@ -25,17 +25,41 @@ public class RepairStrategyParser {
 
         Set<Namespace> rss_nss = repairStrategiesModel.getNamespaces();
 
+        // -------------------------------------------------------------
+        // 【修正】 グローバルコストの読み取りをここで行う (独立させる)
+        // RepairStrategyのインスタンスかどうかに依存せず、モデル全体から設定を探す
+        // -------------------------------------------------------------
+        for (Statement statement : repairStrategiesModel) {
+            String predicate = statement.getPredicate().toString();
+
+            // globalAddCost の探索
+            if (predicate.equals("http://www.w3.org/ns/shacl/repairs#globalAddCost")) {
+                if (statement.getObject() instanceof Literal) {
+                    int cost = ((Literal) statement.getObject()).intValue();
+                    repairData.setGlobalAddCost(cost);
+                }
+            }
+            // globalDelCost の探索
+            else if (predicate.equals("http://www.w3.org/ns/shacl/repairs#globalDelCost")) {
+                if (statement.getObject() instanceof Literal) {
+                    int cost = ((Literal) statement.getObject()).intValue();
+                    repairData.setGlobalDelCost(cost);
+                }
+            }
+        }
+        // -------------------------------------------------------------
+
         Map<Value, RepairStrategy> repairStrategies = new HashMap<>();
 
+        // RepairStrategy のインスタンス特定
         for (Statement statement : repairStrategiesModel) {
-
             if (statement.getPredicate().equals(RDF.TYPE) &&
                     statement.getObject().toString().equals("http://www.w3.org/ns/shacl/repairs#RepairStrategy")) {
-
                 repairStrategies.put(statement.getSubject(), new RepairStrategy(statement.getSubject()));
             }
         }
 
+        // RepairStrategy のプロパティ解析
         for (Value iri : repairStrategies.keySet()) {
 
             for (Statement statement : repairStrategiesModel.getStatements(repairStrategies.get(iri).iri, null, null)) {
@@ -48,30 +72,23 @@ public class RepairStrategyParser {
 
                     repairStrategies.get(iri).preference.add(new Repair((Resource) statement.getObject()));
 
-                // 【追加】ここから: globalAddCost の読み取り
-                } else if (statement.getPredicate().toString().equals("http://www.w3.org/ns/shacl/repairs#globalAddCost")) {
-                    if (statement.getObject() instanceof Literal) {
-                        int cost = ((Literal) statement.getObject()).intValue();
-                        repairData.setGlobalAddCost(cost);
-                    }
-
-                // 【追加】globalDelCost の読み取り
-                } else if (statement.getPredicate().toString().equals("http://www.w3.org/ns/shacl/repairs#globalDelCost")) {
-                    if (statement.getObject() instanceof Literal) {
-                        int cost = ((Literal) statement.getObject()).intValue();
-                        repairData.setGlobalDelCost(cost);
-                    }
-                // 【追加】ここまで
+                // 【削除】 ここにあった globalAddCost/DelCost の読み取り処理は削除しました
+                // (上のループへ移動したため不要)
 
                 } else if (statement.getPredicate().equals(RDF.TYPE)) {
                     // do nothing
                 } else {
-                    throw new RuntimeException("Unknown repair strategy predicate " + statement.getPredicate());
+                    // Cost関係以外で未知の述語があればエラーにする
+                    String pred = statement.getPredicate().toString();
+                    if (!pred.equals("http://www.w3.org/ns/shacl/repairs#globalAddCost") &&
+                        !pred.equals("http://www.w3.org/ns/shacl/repairs#globalDelCost")) {
+                        throw new RuntimeException("Unknown repair strategy predicate " + statement.getPredicate());
+                    }
                 }
             }
 
             for (Repair repair : repairStrategies.get(iri).constraint) {
-
+                // (中略: 変更なし)
                 for (Statement statement : repairStrategiesModel.getStatements(repair.iri, null, null)) {
 
                     if (statement.getPredicate().equals(SHACL.PATH)) {
@@ -138,7 +155,7 @@ public class RepairStrategyParser {
             }
 
             for (Repair repair : repairStrategies.get(iri).preference) {
-
+                // (中略: 変更なし)
                 for (Statement statement : repairStrategiesModel.getStatements(repair.iri, null, null)) {
 
                     if (statement.getPredicate().equals(SHACL.PATH)) {
@@ -228,6 +245,7 @@ public class RepairStrategyParser {
             }
         }
 
+        // ルールの生成処理 (以下変更なし)
         for (Value iri : repairStrategies.keySet()) {
 
             RepairStrategy rs = repairStrategies.get(iri);
@@ -263,7 +281,7 @@ public class RepairStrategyParser {
                         }
                     } else {
                         repairData.getRepairStrategyRules().add(
-                                ":-" + action + "(" + ns(rss_nss, repair.path) + "(X,Y))" + condition + " .\n"
+                                    ":-" + action + "(" + ns(rss_nss, repair.path) + "(X,Y))" + condition + " .\n"
                         );
                     }
                 }

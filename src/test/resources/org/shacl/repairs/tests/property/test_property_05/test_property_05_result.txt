@@ -1,4 +1,4 @@
-clingo version 5.7.1
+clingo version 5.8.0
 Reading from ..._property_05/test_property_05_rules.pl
 Solving...
 actualTarget("d_ann",d_PersonShapeB) actualTarget("d_ann",d_PersonShapeA) add(d_worksFor("d_ann","new_1855")) add(d_worksFor("d_ann","new_1856")) add(d_Organization("new_1855")) add(d_Organization("new_1856"))
@@ -9,6 +9,6 @@ Models       : 4
   Optimum    : yes
 Optimization : 0 4
 Calls        : 1
-Time         : 0.006s (Solving: 0.00s 1st Model: 0.00s Unsat: 0.00s)
-CPU Time     : 0.006s
+Time         : 0.004s (Solving: 0.00s 1st Model: 0.00s Unsat: 0.00s)
+CPU Time     : 0.004s
 Threads      : 3        (Winner: 0)

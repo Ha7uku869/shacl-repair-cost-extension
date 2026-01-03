@@ -1,17 +1,17 @@
-clingo version 5.7.1
+clingo version 5.8.0
 Reading from ...e-001/qualifiedValueShape-001-rules.pl
 Solving...
-actualTarget("ex_Observation1",ex_APGARObservationShape) add(ex_related("ex_Observation1","new_2863"))
+actualTarget("ex_Observation1",ex_APGARObservationShape) del(ex_related_target("bnode_74aa001dde2041f3974401e8673c33cc1883","bnode_74aa001dde2041f3974401e8673c33cc1884"))
 
-actualTarget("ex_Observation1",ex_APGARObservationShape) del(ex_related_target("bnode_0465bff3129e4f3db89e6d0321ce7388450","bnode_0465bff3129e4f3db89e6d0321ce7388451"))
+actualTarget("ex_Observation1",ex_APGARObservationShape) add(ex_related("ex_Observation1","new_2916"))
 
 OPTIMUM FOUND
 
-Models       : 36102
+Models       : 36100
   Optimum    : yes
   Optimal    : 36096
 Optimization : 0 1 0
 Calls        : 1
-Time         : 0.444s (Solving: 0.31s 1st Model: 0.00s Unsat: 0.00s)
-CPU Time     : 0.904s
-Threads      : 3        (Winner: 0)
+Time         : 0.573s (Solving: 0.47s 1st Model: 0.00s Unsat: 0.00s)
+CPU Time     : 1.289s
+Threads      : 3        (Winner: 2)

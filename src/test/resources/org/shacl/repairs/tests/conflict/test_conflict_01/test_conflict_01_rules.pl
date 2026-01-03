@@ -43,13 +43,13 @@ d_Person_(X,"t*"):-d_Person_(X,"t") .
 % Repair Rules
 
 s0_(X,"t*"):-d_PersonShape_(X,"t*") .
-d_Person_(X,"t"):-s0_(X,"t*") .
-d_Person_(X,"f"):-s0_(X,"f") .
+bnode_74aa001dde2041f3974401e8673c33cc731_(X,"f"):-s0_(X,"t*") .
+bnode_74aa001dde2041f3974401e8673c33cc731_(X,"t*"):-s0_(X,"f") .
+d_Person_(X,"t"):-bnode_74aa001dde2041f3974401e8673c33cc731_(X,"t*") .
+d_Person_(X,"f"):-bnode_74aa001dde2041f3974401e8673c33cc731_(X,"f") .
 s1_(X,"t*"):-d_PersonShape_(X,"t*") .
-bnode_a662fb303d9b442282b5343d5a9579892_(X,"f"):-s1_(X,"t*") .
-bnode_a662fb303d9b442282b5343d5a9579892_(X,"t*"):-s1_(X,"f") .
-d_Person_(X,"t"):-bnode_a662fb303d9b442282b5343d5a9579892_(X,"t*") .
-d_Person_(X,"f"):-bnode_a662fb303d9b442282b5343d5a9579892_(X,"f") .
+d_Person_(X,"t"):-s1_(X,"t*") .
+d_Person_(X,"f"):-s1_(X,"f") .
 s0_(X,"f");s1_(X,"f"):-d_PersonShape_(X,"f") .
 
 % Interpretation Rules

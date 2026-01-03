@@ -19,26 +19,26 @@ rdfs_Resource("ex_ValidResource") .
 rdfs_label("ex_ValidResource","Valid resource") .
 xsd_string("Valid resource") .
 mf_Manifest("http://repairs.shacl.org") .
-mf_entries("http://repairs.shacl.org","bnode_0465bff3129e4f3db89e6d0321ce7388270") .
-rdf_first("bnode_0465bff3129e4f3db89e6d0321ce7388270","http://repairs.shacl.org/maxCount-002") .
-rdf_rest("bnode_0465bff3129e4f3db89e6d0321ce7388270","rdf_nil") .
+mf_entries("http://repairs.shacl.org","bnode_74aa001dde2041f3974401e8673c33cc1703") .
+rdf_first("bnode_74aa001dde2041f3974401e8673c33cc1703","http://repairs.shacl.org/maxCount-002") .
+rdf_rest("bnode_74aa001dde2041f3974401e8673c33cc1703","rdf_nil") .
 sht_Validate("http://repairs.shacl.org/maxCount-002") .
 rdfs_label("http://repairs.shacl.org/maxCount-002","Test of sh:maxCount at property shape 002") .
 xsd_string("Test of sh:maxCount at property shape 002") .
-mf_action("http://repairs.shacl.org/maxCount-002","bnode_0465bff3129e4f3db89e6d0321ce7388271") .
-sht_dataGraph("bnode_0465bff3129e4f3db89e6d0321ce7388271","http://repairs.shacl.org") .
-sht_shapesGraph("bnode_0465bff3129e4f3db89e6d0321ce7388271","http://repairs.shacl.org") .
-mf_result("http://repairs.shacl.org/maxCount-002","bnode_0465bff3129e4f3db89e6d0321ce7388272") .
-sh_ValidationReport("bnode_0465bff3129e4f3db89e6d0321ce7388272") .
-sh_conforms("bnode_0465bff3129e4f3db89e6d0321ce7388272","false") .
+mf_action("http://repairs.shacl.org/maxCount-002","bnode_74aa001dde2041f3974401e8673c33cc1704") .
+sht_dataGraph("bnode_74aa001dde2041f3974401e8673c33cc1704","http://repairs.shacl.org") .
+sht_shapesGraph("bnode_74aa001dde2041f3974401e8673c33cc1704","http://repairs.shacl.org") .
+mf_result("http://repairs.shacl.org/maxCount-002","bnode_74aa001dde2041f3974401e8673c33cc1705") .
+sh_ValidationReport("bnode_74aa001dde2041f3974401e8673c33cc1705") .
+sh_conforms("bnode_74aa001dde2041f3974401e8673c33cc1705","false") .
 xsd_boolean("false") .
-sh_result("bnode_0465bff3129e4f3db89e6d0321ce7388272","bnode_0465bff3129e4f3db89e6d0321ce7388273") .
-sh_ValidationResult("bnode_0465bff3129e4f3db89e6d0321ce7388273") .
-sh_focusNode("bnode_0465bff3129e4f3db89e6d0321ce7388273","ex_InvalidResource") .
-sh_resultPath("bnode_0465bff3129e4f3db89e6d0321ce7388273","owl_versionInfo") .
-sh_resultSeverity("bnode_0465bff3129e4f3db89e6d0321ce7388273","sh_Violation") .
-sh_sourceConstraintComponent("bnode_0465bff3129e4f3db89e6d0321ce7388273","sh_MaxCountConstraintComponent") .
-sh_sourceShape("bnode_0465bff3129e4f3db89e6d0321ce7388273","ex_TestShape-versionInfo") .
+sh_result("bnode_74aa001dde2041f3974401e8673c33cc1705","bnode_74aa001dde2041f3974401e8673c33cc1706") .
+sh_ValidationResult("bnode_74aa001dde2041f3974401e8673c33cc1706") .
+sh_focusNode("bnode_74aa001dde2041f3974401e8673c33cc1706","ex_InvalidResource") .
+sh_resultPath("bnode_74aa001dde2041f3974401e8673c33cc1706","owl_versionInfo") .
+sh_resultSeverity("bnode_74aa001dde2041f3974401e8673c33cc1706","sh_Violation") .
+sh_sourceConstraintComponent("bnode_74aa001dde2041f3974401e8673c33cc1706","sh_MaxCountConstraintComponent") .
+sh_sourceShape("bnode_74aa001dde2041f3974401e8673c33cc1706","ex_TestShape-versionInfo") .
 mf_status("http://repairs.shacl.org/maxCount-002","sht_approved") .
 rdfs_Datatype("xsd_byte") .
 rdfs_Datatype("xsd_date") .
@@ -87,21 +87,21 @@ ex_TestShape__versionInfo_st_(X,Y,"t*"):-ex_TestShape__versionInfo_(X,_),owl_ver
 ex_TestShape__versionInfo_(X,"t*"):-ex_TestShape_(X,"t*") .
 ex_TestShape__versionInfo_(X,"f"):-ex_TestShape_(X,"f") .
 
-% sh:minCount 0 for ex_TestShape__versionInfo
-s0_(X,"t*"):-ex_TestShape__versionInfo_(X,"t*") .
-(C-0) {owl_versionInfo_(X,Y,"f"):owl_versionInfo_(X,Y,"t*");s1_(Y,"f"):owl_versionInfo_(X,Y,"t*"),not owl_versionInfo_(X,Y,"f")} (C-0):-s0_(X,"f"),#count {Y:owl_versionInfo_(X,Y,"t*")}=C,C>0 .
-owl_versionInfo_(X,Y,"f"):-owl_versionInfo_(X,Y,"t*"),owl_versionInfo_(X,Y,"f") .
-0 {s1_(Y,"t*"):owl_versionInfo_(X,Y,"t**")} 0:-s0_(X,"t*") .
-
-
 % sh:maxCount 0 for ex_TestShape__versionInfo
-s2_(X,"t*"):-ex_TestShape__versionInfo_(X,"t*") .
-s3_(X,"f"):-s2_(X,"t*") .
-s3_(X,"t*"):-s2_(X,"f") .
-owl_versionInfo_(X,@new(s3,X,owl_versionInfo,1..1),"t"):-choose(s3,X,owl_versionInfo,1) .
-choose(s3,X,owl_versionInfo,1);choose(s3,X,owl_versionInfo,0):-s3_(X,"t*") .
+s0_(X,"t*"):-ex_TestShape__versionInfo_(X,"t*") .
+s1_(X,"f"):-s0_(X,"t*") .
+s1_(X,"t*"):-s0_(X,"f") .
+owl_versionInfo_(X,@new(s1,X,owl_versionInfo,1..1),"t"):-choose(s1,X,owl_versionInfo,1) .
+choose(s1,X,owl_versionInfo,1);choose(s1,X,owl_versionInfo,0):-s1_(X,"t*") .
+(C-0) {owl_versionInfo_(X,Y,"f"):owl_versionInfo_(X,Y,"t*");s2_(Y,"f"):owl_versionInfo_(X,Y,"t*"),not owl_versionInfo_(X,Y,"f")} (C-0):-s1_(X,"f"),#count {Y:owl_versionInfo_(X,Y,"t*")}=C,C>0 .
+owl_versionInfo_(X,Y,"f"):-owl_versionInfo_(X,Y,"t*"),owl_versionInfo_(X,Y,"f") .
+1 {s2_(Y,"t*"):owl_versionInfo_(X,Y,"t**")} 1:-s1_(X,"t*") .
+
+
+% sh:minCount 0 for ex_TestShape__versionInfo
+s3_(X,"t*"):-ex_TestShape__versionInfo_(X,"t*") .
 (C-0) {owl_versionInfo_(X,Y,"f"):owl_versionInfo_(X,Y,"t*");s4_(Y,"f"):owl_versionInfo_(X,Y,"t*"),not owl_versionInfo_(X,Y,"f")} (C-0):-s3_(X,"f"),#count {Y:owl_versionInfo_(X,Y,"t*")}=C,C>0 .
-1 {s4_(Y,"t*"):owl_versionInfo_(X,Y,"t**")} 1:-s3_(X,"t*") .
+0 {s4_(Y,"t*"):owl_versionInfo_(X,Y,"t**")} 0:-s3_(X,"t*") .
 
 
 % universal for ex_TestShape__versionInfo
@@ -116,7 +116,7 @@ s8_(X,"f"):-s7_(X,"t*") .
 s8_(X,"t*"):-s7_(X,"f") .
 
 
-s0_(X,"f");s2_(X,"f");s5_(X,"f"):-ex_TestShape__versionInfo_(X,"f") .
+s0_(X,"f");s3_(X,"f");s5_(X,"f"):-ex_TestShape__versionInfo_(X,"f") .
 
 % Interpretation Rules
 
@@ -126,7 +126,7 @@ ex_TestShape__versionInfo_st_(X,Y,"t**"):-owl_versionInfo_(X,Y,"t**"),ex_TestSha
 % Program Constraints
 
 :-owl_versionInfo_(X,Y,"t"),owl_versionInfo_(X,Y,"f") .
-:-s1_(X,"f") .
+:-s2_(X,"f") .
 :-s4_(X,"f") .
 :-s8_(X,"f") .
 

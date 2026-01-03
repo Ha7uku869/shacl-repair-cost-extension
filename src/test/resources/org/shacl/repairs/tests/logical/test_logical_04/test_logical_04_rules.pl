@@ -38,57 +38,57 @@ d_PersonShape_("d_ann","t*"):-actualTarget("d_ann",d_PersonShape) .
 
 % Annotation Rules
 
-d_Teacher_(X,"t*"):-d_Teacher(X) .
-d_Teacher_(X,"t*"):-d_Teacher_(X,"t") .
 d_Student_(X,"t*"):-d_Student(X) .
 d_Student_(X,"t*"):-d_Student_(X,"t") .
+d_Teacher_(X,"t*"):-d_Teacher(X) .
+d_Teacher_(X,"t*"):-d_Teacher_(X,"t") .
 
 % Repair Rules
 
-bnode_7cd306bd432d49a083a9e154f0809f6d62_(X,"f"):-d_PersonShape_(X,"t*") .
-bnode_7cd306bd432d49a083a9e154f0809f6d62_(X,"t*"):-d_PersonShape_(X,"f") .
-s0_(X,"f"):-bnode_7cd306bd432d49a083a9e154f0809f6d62_(X,"f") .
+bnode_74aa001dde2041f3974401e8673c33cc846_(X,"f"):-d_PersonShape_(X,"t*") .
+bnode_74aa001dde2041f3974401e8673c33cc846_(X,"t*"):-d_PersonShape_(X,"f") .
+s0_(X,"f"):-bnode_74aa001dde2041f3974401e8673c33cc846_(X,"f") .
 s1_(X,"t*"):-s0_(X,"t*") .
 s2_(X,"f"):-s1_(X,"t*") .
 s2_(X,"t*"):-s1_(X,"f") .
 s3_(X,"f"):-s2_(X,"f") .
-d_Teacher_(X,"t"):-s3_(X,"t*") .
-d_Teacher_(X,"f"):-s3_(X,"f") .
+d_Student_(X,"t"):-s3_(X,"t*") .
+d_Student_(X,"f"):-s3_(X,"f") .
 s3_(X,"t*"):-s2_(X,"t*") .
 s4_(X,"t*"):-s0_(X,"t*") .
-d_Student_(X,"t"):-s4_(X,"t*") .
-d_Student_(X,"f"):-s4_(X,"f") .
+d_Teacher_(X,"t"):-s4_(X,"t*") .
+d_Teacher_(X,"f"):-s4_(X,"f") .
 s1_(X,"f");s4_(X,"f"):-s0_(X,"f") .
-s5_(X,"f"):-bnode_7cd306bd432d49a083a9e154f0809f6d62_(X,"f") .
+s5_(X,"f"):-bnode_74aa001dde2041f3974401e8673c33cc846_(X,"f") .
 s6_(X,"t*"):-s5_(X,"t*") .
-d_Teacher_(X,"t"):-s6_(X,"t*") .
-d_Teacher_(X,"f"):-s6_(X,"f") .
+d_Student_(X,"t"):-s6_(X,"t*") .
+d_Student_(X,"f"):-s6_(X,"f") .
 s7_(X,"t*"):-s5_(X,"t*") .
 s8_(X,"f"):-s7_(X,"t*") .
 s8_(X,"t*"):-s7_(X,"f") .
 s9_(X,"f"):-s8_(X,"f") .
-d_Student_(X,"t"):-s9_(X,"t*") .
-d_Student_(X,"f"):-s9_(X,"f") .
+d_Teacher_(X,"t"):-s9_(X,"t*") .
+d_Teacher_(X,"f"):-s9_(X,"f") .
 s9_(X,"t*"):-s8_(X,"t*") .
 s6_(X,"f");s7_(X,"f"):-s5_(X,"f") .
-s0_(X,"t*");s5_(X,"t*"):-bnode_7cd306bd432d49a083a9e154f0809f6d62_(X,"t*") .
+s0_(X,"t*");s5_(X,"t*"):-bnode_74aa001dde2041f3974401e8673c33cc846_(X,"t*") .
 
 % Interpretation Rules
 
-d_Teacher_(X,"t**"):-d_Teacher_(X,"t*"),not d_Teacher_(X,"f") .
 d_Student_(X,"t**"):-d_Student_(X,"t*"),not d_Student_(X,"f") .
+d_Teacher_(X,"t**"):-d_Teacher_(X,"t*"),not d_Teacher_(X,"f") .
 
 % Program Constraints
 
-:-d_Teacher_(X,"t"),d_Teacher_(X,"f") .
 :-d_Student_(X,"t"),d_Student_(X,"f") .
+:-d_Teacher_(X,"t"),d_Teacher_(X,"f") .
 
 % Change Set Rules
 
-add(d_Teacher(X)):-d_Teacher_(X,"t**"),not d_Teacher(X) .
-del(d_Teacher(X)):-d_Teacher_(X,"f"),d_Teacher(X) .
 add(d_Student(X)):-d_Student_(X,"t**"),not d_Student(X) .
 del(d_Student(X)):-d_Student_(X,"f"),d_Student(X) .
+add(d_Teacher(X)):-d_Teacher_(X,"t**"),not d_Teacher(X) .
+del(d_Teacher(X)):-d_Teacher_(X,"f"),d_Teacher(X) .
 % Get optimal models: --opt-mode=optN -n 100 --quiet=1 -t 3
 % Change the scores of add and del to prioritize additions or deletions
 #minimize { 1@2,A: add(A); 1@2,D: del(D) } .

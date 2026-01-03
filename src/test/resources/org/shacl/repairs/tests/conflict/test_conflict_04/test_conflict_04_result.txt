@@ -1,7 +1,7 @@
-clingo version 5.7.1
+clingo version 5.8.0
 Reading from ..._conflict_04/test_conflict_04_rules.pl
 Solving...
-actualTarget("d_ann",d_NotPersonShape) skipTarget("d_ann",d_PersonShape) add(d_worksFor("d_ann","new_1856"))
+actualTarget("d_ann",d_NotPersonShape) skipTarget("d_ann",d_PersonShape) add(d_worksFor("d_ann","new_1849"))
 
 OPTIMUM FOUND
 
@@ -9,6 +9,6 @@ Models       : 4
   Optimum    : yes
 Optimization : 1 1
 Calls        : 1
-Time         : 0.006s (Solving: 0.00s 1st Model: 0.00s Unsat: 0.00s)
-CPU Time     : 0.007s
+Time         : 0.004s (Solving: 0.00s 1st Model: 0.00s Unsat: 0.00s)
+CPU Time     : 0.004s
 Threads      : 3        (Winner: 0)

@@ -1,9 +1,9 @@
-clingo version 5.7.1
+clingo version 5.8.0
 Reading from ...rty/minCount-001/minCount-001-rules.pl
 Solving...
-actualTarget("ex_InvalidPerson",ex_PersonShape) actualTarget("ex_ValidResource",ex_PersonShape) add(ex_firstName("ex_InvalidPerson","new_3245")) add(xsd_string("new_3245"))
-
 actualTarget("ex_InvalidPerson",ex_PersonShape) actualTarget("ex_ValidResource",ex_PersonShape) add(ex_firstName("ex_InvalidPerson","new_3243")) add(xsd_string("new_3243"))
+
+actualTarget("ex_InvalidPerson",ex_PersonShape) actualTarget("ex_ValidResource",ex_PersonShape) add(ex_firstName("ex_InvalidPerson","new_3245")) add(xsd_string("new_3245"))
 
 OPTIMUM FOUND
 
@@ -12,6 +12,6 @@ Models       : 4
   Optimal    : 2
 Optimization : 0 2
 Calls        : 1
-Time         : 0.007s (Solving: 0.00s 1st Model: 0.00s Unsat: 0.00s)
-CPU Time     : 0.007s
-Threads      : 3        (Winner: 2)
+Time         : 0.005s (Solving: 0.00s 1st Model: 0.00s Unsat: 0.00s)
+CPU Time     : 0.005s
+Threads      : 3        (Winner: 0)

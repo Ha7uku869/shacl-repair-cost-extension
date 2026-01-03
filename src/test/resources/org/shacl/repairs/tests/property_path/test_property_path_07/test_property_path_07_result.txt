@@ -1,4 +1,4 @@
-clingo version 5.7.1
+clingo version 5.8.0
 Reading from ...path_07/test_property_path_07_rules.pl
 Solving...
 skipTarget("d_ben",d_StudentShape) actualTarget("d_ben",d_CutShape) del(d_enrolledIn("d_ben","d_bn1"))
@@ -14,6 +14,6 @@ Models       : 7
   Optimal    : 5
 Optimization : 1 1
 Calls        : 1
-Time         : 0.007s (Solving: 0.00s 1st Model: 0.00s Unsat: 0.00s)
-CPU Time     : 0.007s
-Threads      : 3        (Winner: 0)
+Time         : 0.006s (Solving: 0.00s 1st Model: 0.00s Unsat: 0.00s)
+CPU Time     : 0.006s
+Threads      : 3        (Winner: 1)

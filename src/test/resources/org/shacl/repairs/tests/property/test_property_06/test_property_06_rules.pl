@@ -41,28 +41,34 @@ d_EmployeeShape_("d_ann","t*"):-actualTarget("d_ann",d_EmployeeShape) .
 
 d_worksFor_(X,Y,"t*"):-d_worksFor(X,Y) .
 d_worksFor_(X,Y,"t*"):-d_worksFor_(X,Y,"t") .
-bnode_2fd914312f0649d499c395963ae8b2a575_st_(X,Y,"t*"):-bnode_2fd914312f0649d499c395963ae8b2a575_(X,_),d_worksFor_(X,Y,"t*") .
+bnode_74aa001dde2041f3974401e8673c33cc709_st_(X,Y,"t*"):-bnode_74aa001dde2041f3974401e8673c33cc709_(X,_),d_worksFor_(X,Y,"t*") .
 d_Organization_(X,"t*"):-d_Organization(X) .
 d_Organization_(X,"t*"):-d_Organization_(X,"t") .
-bnode_2fd914312f0649d499c395963ae8b2a577_st_(X,Y,"t*"):-bnode_2fd914312f0649d499c395963ae8b2a577_(X,_),d_worksFor_(X,Y,"t*") .
+bnode_74aa001dde2041f3974401e8673c33cc707_st_(X,Y,"t*"):-bnode_74aa001dde2041f3974401e8673c33cc707_(X,_),d_worksFor_(X,Y,"t*") .
 
 % Repair Rules
 
 s0_(X,"t*"):-d_EmployeeShape_(X,"t*") .
-bnode_2fd914312f0649d499c395963ae8b2a575_(X,"t*"):-s0_(X,"t*") .
-bnode_2fd914312f0649d499c395963ae8b2a575_(X,"f"):-s0_(X,"f") .
+bnode_74aa001dde2041f3974401e8673c33cc708_(X,"f"):-s0_(X,"t*") .
+bnode_74aa001dde2041f3974401e8673c33cc708_(X,"t*"):-s0_(X,"f") .
+bnode_74aa001dde2041f3974401e8673c33cc709_(X,"t*"):-bnode_74aa001dde2041f3974401e8673c33cc708_(X,"t*") .
+bnode_74aa001dde2041f3974401e8673c33cc709_(X,"f"):-bnode_74aa001dde2041f3974401e8673c33cc708_(X,"f") .
 
-% sh:minCount 0 for bnode_2fd914312f0649d499c395963ae8b2a575
-s1_(X,"t*"):-bnode_2fd914312f0649d499c395963ae8b2a575_(X,"t*") .
+% sh:minCount 1 for bnode_74aa001dde2041f3974401e8673c33cc709
+s1_(X,"t*"):-bnode_74aa001dde2041f3974401e8673c33cc709_(X,"t*") .
+d_worksFor_(X,@new(s1,X,d_worksFor,1..1),"t"):-choose(s1,X,d_worksFor,1) .
+choose(s1,X,d_worksFor,1);choose(s1,X,d_worksFor,0):-s1_(X,"t*") .
 (C-0) {d_worksFor_(X,Y,"f"):d_worksFor_(X,Y,"t*");s2_(Y,"f"):d_worksFor_(X,Y,"t*"),not d_worksFor_(X,Y,"f")} (C-0):-s1_(X,"f"),#count {Y:d_worksFor_(X,Y,"t*")}=C,C>0 .
 d_worksFor_(X,Y,"f"):-d_worksFor_(X,Y,"t*"),d_worksFor_(X,Y,"f") .
-0 {s2_(Y,"t*"):d_worksFor_(X,Y,"t**")} 0:-s1_(X,"t*") .
+1 {s2_(Y,"t*"):d_worksFor_(X,Y,"t**")} 1:-s1_(X,"t*") .
 
-d_Organization_(X,"t"):-s2_(X,"t*") .
-d_Organization_(X,"f"):-s2_(X,"f") .
+bnode_74aa001dde2041f3974401e8673c33cc710_(X,"f"):-s2_(X,"t*") .
+bnode_74aa001dde2041f3974401e8673c33cc710_(X,"t*"):-s2_(X,"f") .
+d_Organization_(X,"t"):-bnode_74aa001dde2041f3974401e8673c33cc710_(X,"t*") .
+d_Organization_(X,"f"):-bnode_74aa001dde2041f3974401e8673c33cc710_(X,"f") .
 
-% universal for bnode_2fd914312f0649d499c395963ae8b2a575
-s3_(X,"t*"):-bnode_2fd914312f0649d499c395963ae8b2a575_(X,"t*") .
+% universal for bnode_74aa001dde2041f3974401e8673c33cc709
+s3_(X,"t*"):-bnode_74aa001dde2041f3974401e8673c33cc709_(X,"t*") .
 s4_(X,"f"):-s3_(X,"t*") .
 s4_(X,"t*"):-s3_(X,"f") .
 d_worksFor_(X,@new(s4,X,d_worksFor,1..1),"t"):-choose(s4,X,d_worksFor,1) .
@@ -72,23 +78,24 @@ choose(s4,X,d_worksFor,1);choose(s4,X,d_worksFor,0):-s4_(X,"t*") .
 s6_(X,"f"):-s5_(X,"t*") .
 s6_(X,"t*"):-s5_(X,"f") .
 
-d_Organization_(X,"t"):-s6_(X,"t*") .
-d_Organization_(X,"f"):-s6_(X,"f") .
+bnode_74aa001dde2041f3974401e8673c33cc710_(X,"f"):-s6_(X,"t*") .
+bnode_74aa001dde2041f3974401e8673c33cc710_(X,"t*"):-s6_(X,"f") .
 
-s1_(X,"f");s3_(X,"f"):-bnode_2fd914312f0649d499c395963ae8b2a575_(X,"f") .
+s1_(X,"f");s3_(X,"f"):-bnode_74aa001dde2041f3974401e8673c33cc709_(X,"f") .
 s7_(X,"t*"):-d_EmployeeShape_(X,"t*") .
-bnode_2fd914312f0649d499c395963ae8b2a575_(X,"t*"):-s7_(X,"t*") .
-bnode_2fd914312f0649d499c395963ae8b2a575_(X,"f"):-s7_(X,"f") .
+bnode_74aa001dde2041f3974401e8673c33cc707_(X,"t*"):-s7_(X,"t*") .
+bnode_74aa001dde2041f3974401e8673c33cc707_(X,"f"):-s7_(X,"f") .
 
-% sh:minCount 1 for bnode_2fd914312f0649d499c395963ae8b2a575
-s8_(X,"t*"):-bnode_2fd914312f0649d499c395963ae8b2a575_(X,"t*") .
+% sh:minCount 1 for bnode_74aa001dde2041f3974401e8673c33cc707
+s8_(X,"t*"):-bnode_74aa001dde2041f3974401e8673c33cc707_(X,"t*") .
 d_worksFor_(X,@new(s8,X,d_worksFor,1..1),"t"):-choose(s8,X,d_worksFor,1) .
 choose(s8,X,d_worksFor,1);choose(s8,X,d_worksFor,0):-s8_(X,"t*") .
 (C-0) {d_worksFor_(X,Y,"f"):d_worksFor_(X,Y,"t*");s9_(Y,"f"):d_worksFor_(X,Y,"t*"),not d_worksFor_(X,Y,"f")} (C-0):-s8_(X,"f"),#count {Y:d_worksFor_(X,Y,"t*")}=C,C>0 .
 1 {s9_(Y,"t*"):d_worksFor_(X,Y,"t**")} 1:-s8_(X,"t*") .
 
 
-s10_(X,"t*"):-bnode_2fd914312f0649d499c395963ae8b2a575_(X,"t*") .
+% universal for bnode_74aa001dde2041f3974401e8673c33cc707
+s10_(X,"t*"):-bnode_74aa001dde2041f3974401e8673c33cc707_(X,"t*") .
 s11_(X,"f"):-s10_(X,"t*") .
 s11_(X,"t*"):-s10_(X,"f") .
 d_worksFor_(X,@new(s11,X,d_worksFor,1..1),"t"):-choose(s11,X,d_worksFor,1) .
@@ -99,27 +106,20 @@ s13_(X,"f"):-s12_(X,"t*") .
 s13_(X,"t*"):-s12_(X,"f") .
 
 
-s8_(X,"f");s10_(X,"f"):-bnode_2fd914312f0649d499c395963ae8b2a575_(X,"f") .
+s8_(X,"f");s10_(X,"f"):-bnode_74aa001dde2041f3974401e8673c33cc707_(X,"f") .
 s14_(X,"t*"):-d_EmployeeShape_(X,"t*") .
-bnode_2fd914312f0649d499c395963ae8b2a576_(X,"f"):-s14_(X,"t*") .
-bnode_2fd914312f0649d499c395963ae8b2a576_(X,"t*"):-s14_(X,"f") .
-bnode_2fd914312f0649d499c395963ae8b2a577_(X,"t*"):-bnode_2fd914312f0649d499c395963ae8b2a576_(X,"t*") .
-bnode_2fd914312f0649d499c395963ae8b2a577_(X,"f"):-bnode_2fd914312f0649d499c395963ae8b2a576_(X,"f") .
+bnode_74aa001dde2041f3974401e8673c33cc707_(X,"t*"):-s14_(X,"t*") .
+bnode_74aa001dde2041f3974401e8673c33cc707_(X,"f"):-s14_(X,"f") .
 
-% sh:minCount 1 for bnode_2fd914312f0649d499c395963ae8b2a577
-s15_(X,"t*"):-bnode_2fd914312f0649d499c395963ae8b2a577_(X,"t*") .
-d_worksFor_(X,@new(s15,X,d_worksFor,1..1),"t"):-choose(s15,X,d_worksFor,1) .
-choose(s15,X,d_worksFor,1);choose(s15,X,d_worksFor,0):-s15_(X,"t*") .
+% sh:minCount 0 for bnode_74aa001dde2041f3974401e8673c33cc707
+s15_(X,"t*"):-bnode_74aa001dde2041f3974401e8673c33cc707_(X,"t*") .
 (C-0) {d_worksFor_(X,Y,"f"):d_worksFor_(X,Y,"t*");s16_(Y,"f"):d_worksFor_(X,Y,"t*"),not d_worksFor_(X,Y,"f")} (C-0):-s15_(X,"f"),#count {Y:d_worksFor_(X,Y,"t*")}=C,C>0 .
-1 {s16_(Y,"t*"):d_worksFor_(X,Y,"t**")} 1:-s15_(X,"t*") .
+0 {s16_(Y,"t*"):d_worksFor_(X,Y,"t**")} 0:-s15_(X,"t*") .
 
-bnode_2fd914312f0649d499c395963ae8b2a578_(X,"f"):-s16_(X,"t*") .
-bnode_2fd914312f0649d499c395963ae8b2a578_(X,"t*"):-s16_(X,"f") .
-d_Organization_(X,"t"):-bnode_2fd914312f0649d499c395963ae8b2a578_(X,"t*") .
-d_Organization_(X,"f"):-bnode_2fd914312f0649d499c395963ae8b2a578_(X,"f") .
+d_Organization_(X,"t"):-s16_(X,"t*") .
+d_Organization_(X,"f"):-s16_(X,"f") .
 
-% universal for bnode_2fd914312f0649d499c395963ae8b2a577
-s17_(X,"t*"):-bnode_2fd914312f0649d499c395963ae8b2a577_(X,"t*") .
+s17_(X,"t*"):-bnode_74aa001dde2041f3974401e8673c33cc707_(X,"t*") .
 s18_(X,"f"):-s17_(X,"t*") .
 s18_(X,"t*"):-s17_(X,"f") .
 d_worksFor_(X,@new(s18,X,d_worksFor,1..1),"t"):-choose(s18,X,d_worksFor,1) .
@@ -129,18 +129,18 @@ choose(s18,X,d_worksFor,1);choose(s18,X,d_worksFor,0):-s18_(X,"t*") .
 s20_(X,"f"):-s19_(X,"t*") .
 s20_(X,"t*"):-s19_(X,"f") .
 
-bnode_2fd914312f0649d499c395963ae8b2a578_(X,"f"):-s20_(X,"t*") .
-bnode_2fd914312f0649d499c395963ae8b2a578_(X,"t*"):-s20_(X,"f") .
+d_Organization_(X,"t"):-s20_(X,"t*") .
+d_Organization_(X,"f"):-s20_(X,"f") .
 
-s15_(X,"f");s17_(X,"f"):-bnode_2fd914312f0649d499c395963ae8b2a577_(X,"f") .
+s15_(X,"f");s17_(X,"f"):-bnode_74aa001dde2041f3974401e8673c33cc707_(X,"f") .
 s0_(X,"f");s7_(X,"f");s14_(X,"f"):-d_EmployeeShape_(X,"f") .
 
 % Interpretation Rules
 
 d_worksFor_(X,Y,"t**"):-d_worksFor_(X,Y,"t*"),not d_worksFor_(X,Y,"f") .
-bnode_2fd914312f0649d499c395963ae8b2a575_st_(X,Y,"t**"):-d_worksFor_(X,Y,"t**"),bnode_2fd914312f0649d499c395963ae8b2a575_st_(X,Y,"t*"),not bnode_2fd914312f0649d499c395963ae8b2a575_st_(X,Y,"f") .
+bnode_74aa001dde2041f3974401e8673c33cc709_st_(X,Y,"t**"):-d_worksFor_(X,Y,"t**"),bnode_74aa001dde2041f3974401e8673c33cc709_st_(X,Y,"t*"),not bnode_74aa001dde2041f3974401e8673c33cc709_st_(X,Y,"f") .
 d_Organization_(X,"t**"):-d_Organization_(X,"t*"),not d_Organization_(X,"f") .
-bnode_2fd914312f0649d499c395963ae8b2a577_st_(X,Y,"t**"):-d_worksFor_(X,Y,"t**"),bnode_2fd914312f0649d499c395963ae8b2a577_st_(X,Y,"t*"),not bnode_2fd914312f0649d499c395963ae8b2a577_st_(X,Y,"f") .
+bnode_74aa001dde2041f3974401e8673c33cc707_st_(X,Y,"t**"):-d_worksFor_(X,Y,"t**"),bnode_74aa001dde2041f3974401e8673c33cc707_st_(X,Y,"t*"),not bnode_74aa001dde2041f3974401e8673c33cc707_st_(X,Y,"f") .
 
 % Program Constraints
 

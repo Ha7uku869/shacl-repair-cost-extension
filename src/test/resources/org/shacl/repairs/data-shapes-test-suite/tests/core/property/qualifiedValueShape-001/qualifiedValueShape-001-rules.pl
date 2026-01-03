@@ -8,49 +8,49 @@ sh_path("ex_APGARObservationShape-related","ex_related") .
 sh_qualifiedMaxCount("ex_APGARObservationShape-related","3") .
 xsd_integer("3") .
 sh_qualifiedMinCount("ex_APGARObservationShape-related","3") .
-sh_qualifiedValueShape("ex_APGARObservationShape-related","bnode_0465bff3129e4f3db89e6d0321ce7388442") .
-sh_property("bnode_0465bff3129e4f3db89e6d0321ce7388442","bnode_0465bff3129e4f3db89e6d0321ce7388443") .
-sh_path("bnode_0465bff3129e4f3db89e6d0321ce7388443","ex_related_target") .
-sh_node("bnode_0465bff3129e4f3db89e6d0321ce7388443","bnode_0465bff3129e4f3db89e6d0321ce7388444") .
-sh_property("bnode_0465bff3129e4f3db89e6d0321ce7388444","bnode_0465bff3129e4f3db89e6d0321ce7388445") .
-sh_path("bnode_0465bff3129e4f3db89e6d0321ce7388445","ex_reference") .
-sh_hasValue("bnode_0465bff3129e4f3db89e6d0321ce7388445","ex_something") .
+sh_qualifiedValueShape("ex_APGARObservationShape-related","bnode_74aa001dde2041f3974401e8673c33cc1875") .
+sh_property("bnode_74aa001dde2041f3974401e8673c33cc1875","bnode_74aa001dde2041f3974401e8673c33cc1876") .
+sh_path("bnode_74aa001dde2041f3974401e8673c33cc1876","ex_related_target") .
+sh_node("bnode_74aa001dde2041f3974401e8673c33cc1876","bnode_74aa001dde2041f3974401e8673c33cc1877") .
+sh_property("bnode_74aa001dde2041f3974401e8673c33cc1877","bnode_74aa001dde2041f3974401e8673c33cc1878") .
+sh_path("bnode_74aa001dde2041f3974401e8673c33cc1878","ex_reference") .
+sh_hasValue("bnode_74aa001dde2041f3974401e8673c33cc1878","ex_something") .
 ex_Observation("ex_Observation1") .
-ex_related("ex_Observation1","bnode_0465bff3129e4f3db89e6d0321ce7388446") .
-ex_related_target("bnode_0465bff3129e4f3db89e6d0321ce7388446","bnode_0465bff3129e4f3db89e6d0321ce7388447") .
-ex_reference("bnode_0465bff3129e4f3db89e6d0321ce7388447","ex_something") .
-ex_related_type("bnode_0465bff3129e4f3db89e6d0321ce7388446","has-component") .
+ex_related("ex_Observation1","bnode_74aa001dde2041f3974401e8673c33cc1879") .
+ex_related_target("bnode_74aa001dde2041f3974401e8673c33cc1879","bnode_74aa001dde2041f3974401e8673c33cc1880") .
+ex_reference("bnode_74aa001dde2041f3974401e8673c33cc1880","ex_something") .
+ex_related_type("bnode_74aa001dde2041f3974401e8673c33cc1879","has-component") .
 ex_code("has-component") .
-ex_related("ex_Observation1","bnode_0465bff3129e4f3db89e6d0321ce7388448") .
-ex_related_target("bnode_0465bff3129e4f3db89e6d0321ce7388448","bnode_0465bff3129e4f3db89e6d0321ce7388449") .
-ex_reference("bnode_0465bff3129e4f3db89e6d0321ce7388449","ex_something") .
-ex_related_type("bnode_0465bff3129e4f3db89e6d0321ce7388448","has-component") .
-ex_related("ex_Observation1","bnode_0465bff3129e4f3db89e6d0321ce7388450") .
-ex_related_target("bnode_0465bff3129e4f3db89e6d0321ce7388450","bnode_0465bff3129e4f3db89e6d0321ce7388451") .
-ex_reference("bnode_0465bff3129e4f3db89e6d0321ce7388451","ex_unrelated") .
-ex_related_type("bnode_0465bff3129e4f3db89e6d0321ce7388450","has-component") .
+ex_related("ex_Observation1","bnode_74aa001dde2041f3974401e8673c33cc1881") .
+ex_related_target("bnode_74aa001dde2041f3974401e8673c33cc1881","bnode_74aa001dde2041f3974401e8673c33cc1882") .
+ex_reference("bnode_74aa001dde2041f3974401e8673c33cc1882","ex_something") .
+ex_related_type("bnode_74aa001dde2041f3974401e8673c33cc1881","has-component") .
+ex_related("ex_Observation1","bnode_74aa001dde2041f3974401e8673c33cc1883") .
+ex_related_target("bnode_74aa001dde2041f3974401e8673c33cc1883","bnode_74aa001dde2041f3974401e8673c33cc1884") .
+ex_reference("bnode_74aa001dde2041f3974401e8673c33cc1884","ex_unrelated") .
+ex_related_type("bnode_74aa001dde2041f3974401e8673c33cc1883","has-component") .
 sh_nodeShape("ex_Observation1","ex_APGARObservationShape") .
 mf_Manifest("http://repairs.shacl.org") .
-mf_entries("http://repairs.shacl.org","bnode_0465bff3129e4f3db89e6d0321ce7388452") .
-rdf_first("bnode_0465bff3129e4f3db89e6d0321ce7388452","http://repairs.shacl.org/qualifiedValueShape-001") .
-rdf_rest("bnode_0465bff3129e4f3db89e6d0321ce7388452","rdf_nil") .
+mf_entries("http://repairs.shacl.org","bnode_74aa001dde2041f3974401e8673c33cc1885") .
+rdf_first("bnode_74aa001dde2041f3974401e8673c33cc1885","http://repairs.shacl.org/qualifiedValueShape-001") .
+rdf_rest("bnode_74aa001dde2041f3974401e8673c33cc1885","rdf_nil") .
 sht_Validate("http://repairs.shacl.org/qualifiedValueShape-001") .
 rdfs_label("http://repairs.shacl.org/qualifiedValueShape-001","Test of sh:qualifiedValueShape at property shape 001") .
 xsd_string("Test of sh:qualifiedValueShape at property shape 001") .
-mf_action("http://repairs.shacl.org/qualifiedValueShape-001","bnode_0465bff3129e4f3db89e6d0321ce7388453") .
-sht_dataGraph("bnode_0465bff3129e4f3db89e6d0321ce7388453","http://repairs.shacl.org") .
-sht_shapesGraph("bnode_0465bff3129e4f3db89e6d0321ce7388453","http://repairs.shacl.org") .
-mf_result("http://repairs.shacl.org/qualifiedValueShape-001","bnode_0465bff3129e4f3db89e6d0321ce7388454") .
-sh_ValidationReport("bnode_0465bff3129e4f3db89e6d0321ce7388454") .
-sh_conforms("bnode_0465bff3129e4f3db89e6d0321ce7388454","false") .
+mf_action("http://repairs.shacl.org/qualifiedValueShape-001","bnode_74aa001dde2041f3974401e8673c33cc1886") .
+sht_dataGraph("bnode_74aa001dde2041f3974401e8673c33cc1886","http://repairs.shacl.org") .
+sht_shapesGraph("bnode_74aa001dde2041f3974401e8673c33cc1886","http://repairs.shacl.org") .
+mf_result("http://repairs.shacl.org/qualifiedValueShape-001","bnode_74aa001dde2041f3974401e8673c33cc1887") .
+sh_ValidationReport("bnode_74aa001dde2041f3974401e8673c33cc1887") .
+sh_conforms("bnode_74aa001dde2041f3974401e8673c33cc1887","false") .
 xsd_boolean("false") .
-sh_result("bnode_0465bff3129e4f3db89e6d0321ce7388454","bnode_0465bff3129e4f3db89e6d0321ce7388455") .
-sh_ValidationResult("bnode_0465bff3129e4f3db89e6d0321ce7388455") .
-sh_focusNode("bnode_0465bff3129e4f3db89e6d0321ce7388455","ex_Observation1") .
-sh_resultPath("bnode_0465bff3129e4f3db89e6d0321ce7388455","ex_related") .
-sh_resultSeverity("bnode_0465bff3129e4f3db89e6d0321ce7388455","sh_Violation") .
-sh_sourceConstraintComponent("bnode_0465bff3129e4f3db89e6d0321ce7388455","sh_QualifiedMinCountConstraintComponent") .
-sh_sourceShape("bnode_0465bff3129e4f3db89e6d0321ce7388455","ex_APGARObservationShape-related") .
+sh_result("bnode_74aa001dde2041f3974401e8673c33cc1887","bnode_74aa001dde2041f3974401e8673c33cc1888") .
+sh_ValidationResult("bnode_74aa001dde2041f3974401e8673c33cc1888") .
+sh_focusNode("bnode_74aa001dde2041f3974401e8673c33cc1888","ex_Observation1") .
+sh_resultPath("bnode_74aa001dde2041f3974401e8673c33cc1888","ex_related") .
+sh_resultSeverity("bnode_74aa001dde2041f3974401e8673c33cc1888","sh_Violation") .
+sh_sourceConstraintComponent("bnode_74aa001dde2041f3974401e8673c33cc1888","sh_QualifiedMinCountConstraintComponent") .
+sh_sourceShape("bnode_74aa001dde2041f3974401e8673c33cc1888","ex_APGARObservationShape-related") .
 mf_status("http://repairs.shacl.org/qualifiedValueShape-001","sht_approved") .
 rdfs_Datatype("xsd_byte") .
 rdfs_Datatype("xsd_date") .
@@ -94,10 +94,10 @@ ex_related_(X,Y,"t*"):-ex_related_(X,Y,"t") .
 ex_APGARObservationShape__related_st_(X,Y,"t*"):-ex_APGARObservationShape__related_(X,_),ex_related_(X,Y,"t*") .
 ex_related_target_(X,Y,"t*"):-ex_related_target(X,Y) .
 ex_related_target_(X,Y,"t*"):-ex_related_target_(X,Y,"t") .
-bnode_0465bff3129e4f3db89e6d0321ce7388457_st_(X,Y,"t*"):-bnode_0465bff3129e4f3db89e6d0321ce7388457_(X,_),ex_related_target_(X,Y,"t*") .
+bnode_74aa001dde2041f3974401e8673c33cc1890_st_(X,Y,"t*"):-bnode_74aa001dde2041f3974401e8673c33cc1890_(X,_),ex_related_target_(X,Y,"t*") .
 ex_reference_(X,Y,"t*"):-ex_reference(X,Y) .
 ex_reference_(X,Y,"t*"):-ex_reference_(X,Y,"t") .
-bnode_0465bff3129e4f3db89e6d0321ce7388459_st_(X,Y,"t*"):-bnode_0465bff3129e4f3db89e6d0321ce7388459_(X,_),ex_reference_(X,Y,"t*") .
+bnode_74aa001dde2041f3974401e8673c33cc1892_st_(X,Y,"t*"):-bnode_74aa001dde2041f3974401e8673c33cc1892_(X,_),ex_reference_(X,Y,"t*") .
 
 % Repair Rules
 
@@ -105,156 +105,156 @@ s0_(X,"t*"):-ex_APGARObservationShape_(X,"t*") .
 ex_APGARObservationShape__related_(X,"t*"):-s0_(X,"t*") .
 ex_APGARObservationShape__related_(X,"f"):-s0_(X,"f") .
 
-% sh:qualifiedMinCount 3 for ex_APGARObservationShape__related
+% sh:qualifiedMaxCount 3 for ex_APGARObservationShape__related
 s1_(X,"t*"):-ex_APGARObservationShape__related_(X,"t*") .
-ex_related_(X,@new(s1,X,ex_related,1..1),"t"):-choose(s1,X,ex_related,1) .
-ex_related_(X,@new(s1,X,ex_related,1..2),"t"):-choose(s1,X,ex_related,2) .
-ex_related_(X,@new(s1,X,ex_related,1..3),"t"):-choose(s1,X,ex_related,3) .
-choose(s1,X,ex_related,3);choose(s1,X,ex_related,2);choose(s1,X,ex_related,1);choose(s1,X,ex_related,0):-s1_(X,"t*") .
-0 {ex_related_(X,Y,"t"):const(Y)} 1:-s1_(X,"t*") .
-(C-2) {ex_related_(X,Y,"f"):ex_related_(X,Y,"t*");s2_(Y,"f"):ex_related_(X,Y,"t*"),not ex_related_(X,Y,"f")} (C-2):-s1_(X,"f"),#count {Y:ex_related_(X,Y,"t*")}=C,C>2 .
+s2_(X,"f"):-s1_(X,"t*") .
+s2_(X,"t*"):-s1_(X,"f") .
+ex_related_(X,@new(s2,X,ex_related,1..1),"t"):-choose(s2,X,ex_related,1) .
+ex_related_(X,@new(s2,X,ex_related,1..2),"t"):-choose(s2,X,ex_related,2) .
+ex_related_(X,@new(s2,X,ex_related,1..3),"t"):-choose(s2,X,ex_related,3) .
+ex_related_(X,@new(s2,X,ex_related,1..4),"t"):-choose(s2,X,ex_related,4) .
+choose(s2,X,ex_related,4);choose(s2,X,ex_related,3);choose(s2,X,ex_related,2);choose(s2,X,ex_related,1);choose(s2,X,ex_related,0):-s2_(X,"t*") .
+0 {ex_related_(X,Y,"t"):const(Y)} 1:-s2_(X,"t*") .
+(C-3) {ex_related_(X,Y,"f"):ex_related_(X,Y,"t*");s3_(Y,"f"):ex_related_(X,Y,"t*"),not ex_related_(X,Y,"f")} (C-3):-s2_(X,"f"),#count {Y:ex_related_(X,Y,"t*")}=C,C>3 .
 ex_related_(X,Y,"f"):-ex_related_(X,Y,"t*"),ex_related_(X,Y,"f") .
-3 {s2_(Y,"t*"):ex_related_(X,Y,"t**")} 3:-s1_(X,"t*") .
+4 {s3_(Y,"t*"):ex_related_(X,Y,"t**")} 4:-s2_(X,"t*") .
 
-bnode_0465bff3129e4f3db89e6d0321ce7388457_(X,"t*"):-s2_(X,"t*") .
-bnode_0465bff3129e4f3db89e6d0321ce7388457_(X,"f"):-s2_(X,"f") .
+bnode_74aa001dde2041f3974401e8673c33cc1890_(X,"t*"):-s3_(X,"t*") .
+bnode_74aa001dde2041f3974401e8673c33cc1890_(X,"f"):-s3_(X,"f") .
 
-% sh:minCount 0 for bnode_0465bff3129e4f3db89e6d0321ce7388457
-s3_(X,"t*"):-bnode_0465bff3129e4f3db89e6d0321ce7388457_(X,"t*") .
-0 {ex_related_target_(X,Y,"t"):const(Y)} 1:-s3_(X,"t*") .
-(C-0) {ex_related_target_(X,Y,"f"):ex_related_target_(X,Y,"t*");s4_(Y,"f"):ex_related_target_(X,Y,"t*"),not ex_related_target_(X,Y,"f")} (C-0):-s3_(X,"f"),#count {Y:ex_related_target_(X,Y,"t*")}=C,C>0 .
+% sh:minCount 0 for bnode_74aa001dde2041f3974401e8673c33cc1890
+s4_(X,"t*"):-bnode_74aa001dde2041f3974401e8673c33cc1890_(X,"t*") .
+0 {ex_related_target_(X,Y,"t"):const(Y)} 1:-s4_(X,"t*") .
+(C-0) {ex_related_target_(X,Y,"f"):ex_related_target_(X,Y,"t*");s5_(Y,"f"):ex_related_target_(X,Y,"t*"),not ex_related_target_(X,Y,"f")} (C-0):-s4_(X,"f"),#count {Y:ex_related_target_(X,Y,"t*")}=C,C>0 .
 ex_related_target_(X,Y,"f"):-ex_related_target_(X,Y,"t*"),ex_related_target_(X,Y,"f") .
-0 {s4_(Y,"t*"):ex_related_target_(X,Y,"t**")} 1:-s3_(X,"t*") .
+0 {s5_(Y,"t*"):ex_related_target_(X,Y,"t**")} 1:-s4_(X,"t*") .
 
-bnode_0465bff3129e4f3db89e6d0321ce7388459_(X,"t*"):-s4_(X,"t*") .
-bnode_0465bff3129e4f3db89e6d0321ce7388459_(X,"f"):-s4_(X,"f") .
+bnode_74aa001dde2041f3974401e8673c33cc1892_(X,"t*"):-s5_(X,"t*") .
+bnode_74aa001dde2041f3974401e8673c33cc1892_(X,"f"):-s5_(X,"f") .
 
-s5_(X,"t*"):-bnode_0465bff3129e4f3db89e6d0321ce7388459_(X,"t*") .
-ex_reference_(X,@new(s5,X,ex_reference,1..1),"t"):-choose(s5,X,ex_reference,1) .
-choose(s5,X,ex_reference,1);choose(s5,X,ex_reference,0):-s5_(X,"t*") .
-0 {ex_reference_(X,Y,"t"):const(Y)} 1:-s5_(X,"t*") .
-(C-0) {ex_reference_(X,Y,"f"):ex_reference_(X,Y,"t*");s6_(Y,"f"):ex_reference_(X,Y,"t*"),not ex_reference_(X,Y,"f")} (C-0):-s5_(X,"f"),#count {Y:ex_reference_(X,Y,"t*")}=C,C>0 .
+s6_(X,"t*"):-bnode_74aa001dde2041f3974401e8673c33cc1892_(X,"t*") .
+ex_reference_(X,@new(s6,X,ex_reference,1..1),"t"):-choose(s6,X,ex_reference,1) .
+choose(s6,X,ex_reference,1);choose(s6,X,ex_reference,0):-s6_(X,"t*") .
+0 {ex_reference_(X,Y,"t"):const(Y)} 1:-s6_(X,"t*") .
+(C-0) {ex_reference_(X,Y,"f"):ex_reference_(X,Y,"t*");s7_(Y,"f"):ex_reference_(X,Y,"t*"),not ex_reference_(X,Y,"f")} (C-0):-s6_(X,"f"),#count {Y:ex_reference_(X,Y,"t*")}=C,C>0 .
 ex_reference_(X,Y,"f"):-ex_reference_(X,Y,"t*"),ex_reference_(X,Y,"f") .
-1 {s6_(Y,"t*"):ex_reference_(X,Y,"t**")} 1:-s5_(X,"t*") .
+1 {s7_(Y,"t*"):ex_reference_(X,Y,"t**")} 1:-s6_(X,"t*") .
 
 
-% sh:minCount 0 for bnode_0465bff3129e4f3db89e6d0321ce7388459
-s7_(X,"t*"):-bnode_0465bff3129e4f3db89e6d0321ce7388459_(X,"t*") .
-0 {ex_reference_(X,Y,"t"):const(Y)} 1:-s7_(X,"t*") .
-(C-0) {ex_reference_(X,Y,"f"):ex_reference_(X,Y,"t*");s8_(Y,"f"):ex_reference_(X,Y,"t*"),not ex_reference_(X,Y,"f")} (C-0):-s7_(X,"f"),#count {Y:ex_reference_(X,Y,"t*")}=C,C>0 .
-0 {s8_(Y,"t*"):ex_reference_(X,Y,"t**")} 1:-s7_(X,"t*") .
+% sh:minCount 0 for bnode_74aa001dde2041f3974401e8673c33cc1892
+s8_(X,"t*"):-bnode_74aa001dde2041f3974401e8673c33cc1892_(X,"t*") .
+0 {ex_reference_(X,Y,"t"):const(Y)} 1:-s8_(X,"t*") .
+(C-0) {ex_reference_(X,Y,"f"):ex_reference_(X,Y,"t*");s9_(Y,"f"):ex_reference_(X,Y,"t*"),not ex_reference_(X,Y,"f")} (C-0):-s8_(X,"f"),#count {Y:ex_reference_(X,Y,"t*")}=C,C>0 .
+0 {s9_(Y,"t*"):ex_reference_(X,Y,"t**")} 1:-s8_(X,"t*") .
 
 
-% universal for bnode_0465bff3129e4f3db89e6d0321ce7388459
-s9_(X,"t*"):-bnode_0465bff3129e4f3db89e6d0321ce7388459_(X,"t*") .
-s10_(X,"f"):-s9_(X,"t*") .
-s10_(X,"t*"):-s9_(X,"f") .
-ex_reference_(X,@new(s10,X,ex_reference,1..1),"t"):-choose(s10,X,ex_reference,1) .
-choose(s10,X,ex_reference,1);choose(s10,X,ex_reference,0):-s10_(X,"t*") .
-0 {ex_reference_(X,Y,"t"):const(Y)} 1:-s10_(X,"t*") .
-(C-0) {ex_reference_(X,Y,"f"):ex_reference_(X,Y,"t*");s11_(Y,"f"):ex_reference_(X,Y,"t*"),not ex_reference_(X,Y,"f")} (C-0):-s10_(X,"f"),#count {Y:ex_reference_(X,Y,"t*")}=C,C>0 .
-1 {s11_(Y,"t*"):ex_reference_(X,Y,"t**")} 1:-s10_(X,"t*") .
-s12_(X,"f"):-s11_(X,"t*") .
-s12_(X,"t*"):-s11_(X,"f") .
+% universal for bnode_74aa001dde2041f3974401e8673c33cc1892
+s10_(X,"t*"):-bnode_74aa001dde2041f3974401e8673c33cc1892_(X,"t*") .
+s11_(X,"f"):-s10_(X,"t*") .
+s11_(X,"t*"):-s10_(X,"f") .
+ex_reference_(X,@new(s11,X,ex_reference,1..1),"t"):-choose(s11,X,ex_reference,1) .
+choose(s11,X,ex_reference,1);choose(s11,X,ex_reference,0):-s11_(X,"t*") .
+0 {ex_reference_(X,Y,"t"):const(Y)} 1:-s11_(X,"t*") .
+(C-0) {ex_reference_(X,Y,"f"):ex_reference_(X,Y,"t*");s12_(Y,"f"):ex_reference_(X,Y,"t*"),not ex_reference_(X,Y,"f")} (C-0):-s11_(X,"f"),#count {Y:ex_reference_(X,Y,"t*")}=C,C>0 .
+1 {s12_(Y,"t*"):ex_reference_(X,Y,"t**")} 1:-s11_(X,"t*") .
+s13_(X,"f"):-s12_(X,"t*") .
+s13_(X,"t*"):-s12_(X,"f") .
 
 
-s5_(X,"f");s7_(X,"f");s9_(X,"f"):-bnode_0465bff3129e4f3db89e6d0321ce7388459_(X,"f") .
+s6_(X,"f");s8_(X,"f");s10_(X,"f"):-bnode_74aa001dde2041f3974401e8673c33cc1892_(X,"f") .
 
-% universal for bnode_0465bff3129e4f3db89e6d0321ce7388457
-s13_(X,"t*"):-bnode_0465bff3129e4f3db89e6d0321ce7388457_(X,"t*") .
-s14_(X,"f"):-s13_(X,"t*") .
-s14_(X,"t*"):-s13_(X,"f") .
-ex_related_target_(X,@new(s14,X,ex_related_target,1..1),"t"):-choose(s14,X,ex_related_target,1) .
-choose(s14,X,ex_related_target,1);choose(s14,X,ex_related_target,0):-s14_(X,"t*") .
-0 {ex_related_target_(X,Y,"t"):const(Y)} 1:-s14_(X,"t*") .
-(C-0) {ex_related_target_(X,Y,"f"):ex_related_target_(X,Y,"t*");s15_(Y,"f"):ex_related_target_(X,Y,"t*"),not ex_related_target_(X,Y,"f")} (C-0):-s14_(X,"f"),#count {Y:ex_related_target_(X,Y,"t*")}=C,C>0 .
-1 {s15_(Y,"t*"):ex_related_target_(X,Y,"t**")} 1:-s14_(X,"t*") .
-s16_(X,"f"):-s15_(X,"t*") .
-s16_(X,"t*"):-s15_(X,"f") .
+% universal for bnode_74aa001dde2041f3974401e8673c33cc1890
+s14_(X,"t*"):-bnode_74aa001dde2041f3974401e8673c33cc1890_(X,"t*") .
+s15_(X,"f"):-s14_(X,"t*") .
+s15_(X,"t*"):-s14_(X,"f") .
+ex_related_target_(X,@new(s15,X,ex_related_target,1..1),"t"):-choose(s15,X,ex_related_target,1) .
+choose(s15,X,ex_related_target,1);choose(s15,X,ex_related_target,0):-s15_(X,"t*") .
+0 {ex_related_target_(X,Y,"t"):const(Y)} 1:-s15_(X,"t*") .
+(C-0) {ex_related_target_(X,Y,"f"):ex_related_target_(X,Y,"t*");s16_(Y,"f"):ex_related_target_(X,Y,"t*"),not ex_related_target_(X,Y,"f")} (C-0):-s15_(X,"f"),#count {Y:ex_related_target_(X,Y,"t*")}=C,C>0 .
+1 {s16_(Y,"t*"):ex_related_target_(X,Y,"t**")} 1:-s15_(X,"t*") .
+s17_(X,"f"):-s16_(X,"t*") .
+s17_(X,"t*"):-s16_(X,"f") .
 
-bnode_0465bff3129e4f3db89e6d0321ce7388459_(X,"t*"):-s16_(X,"t*") .
-bnode_0465bff3129e4f3db89e6d0321ce7388459_(X,"f"):-s16_(X,"f") .
+bnode_74aa001dde2041f3974401e8673c33cc1892_(X,"t*"):-s17_(X,"t*") .
+bnode_74aa001dde2041f3974401e8673c33cc1892_(X,"f"):-s17_(X,"f") .
 
-s17_(X,"t*"):-bnode_0465bff3129e4f3db89e6d0321ce7388459_(X,"t*") .
-ex_reference_(X,@new(s17,X,ex_reference,1..1),"t"):-choose(s17,X,ex_reference,1) .
-choose(s17,X,ex_reference,1);choose(s17,X,ex_reference,0):-s17_(X,"t*") .
-0 {ex_reference_(X,Y,"t"):const(Y)} 1:-s17_(X,"t*") .
-(C-0) {ex_reference_(X,Y,"f"):ex_reference_(X,Y,"t*");s18_(Y,"f"):ex_reference_(X,Y,"t*"),not ex_reference_(X,Y,"f")} (C-0):-s17_(X,"f"),#count {Y:ex_reference_(X,Y,"t*")}=C,C>0 .
-1 {s18_(Y,"t*"):ex_reference_(X,Y,"t**")} 1:-s17_(X,"t*") .
-
-
-s19_(X,"t*"):-bnode_0465bff3129e4f3db89e6d0321ce7388459_(X,"t*") .
-0 {ex_reference_(X,Y,"t"):const(Y)} 1:-s19_(X,"t*") .
-(C-0) {ex_reference_(X,Y,"f"):ex_reference_(X,Y,"t*");s20_(Y,"f"):ex_reference_(X,Y,"t*"),not ex_reference_(X,Y,"f")} (C-0):-s19_(X,"f"),#count {Y:ex_reference_(X,Y,"t*")}=C,C>0 .
-0 {s20_(Y,"t*"):ex_reference_(X,Y,"t**")} 1:-s19_(X,"t*") .
+s18_(X,"t*"):-bnode_74aa001dde2041f3974401e8673c33cc1892_(X,"t*") .
+ex_reference_(X,@new(s18,X,ex_reference,1..1),"t"):-choose(s18,X,ex_reference,1) .
+choose(s18,X,ex_reference,1);choose(s18,X,ex_reference,0):-s18_(X,"t*") .
+0 {ex_reference_(X,Y,"t"):const(Y)} 1:-s18_(X,"t*") .
+(C-0) {ex_reference_(X,Y,"f"):ex_reference_(X,Y,"t*");s19_(Y,"f"):ex_reference_(X,Y,"t*"),not ex_reference_(X,Y,"f")} (C-0):-s18_(X,"f"),#count {Y:ex_reference_(X,Y,"t*")}=C,C>0 .
+1 {s19_(Y,"t*"):ex_reference_(X,Y,"t**")} 1:-s18_(X,"t*") .
 
 
-s21_(X,"t*"):-bnode_0465bff3129e4f3db89e6d0321ce7388459_(X,"t*") .
-s22_(X,"f"):-s21_(X,"t*") .
-s22_(X,"t*"):-s21_(X,"f") .
-ex_reference_(X,@new(s22,X,ex_reference,1..1),"t"):-choose(s22,X,ex_reference,1) .
-choose(s22,X,ex_reference,1);choose(s22,X,ex_reference,0):-s22_(X,"t*") .
-0 {ex_reference_(X,Y,"t"):const(Y)} 1:-s22_(X,"t*") .
-(C-0) {ex_reference_(X,Y,"f"):ex_reference_(X,Y,"t*");s23_(Y,"f"):ex_reference_(X,Y,"t*"),not ex_reference_(X,Y,"f")} (C-0):-s22_(X,"f"),#count {Y:ex_reference_(X,Y,"t*")}=C,C>0 .
-1 {s23_(Y,"t*"):ex_reference_(X,Y,"t**")} 1:-s22_(X,"t*") .
-s24_(X,"f"):-s23_(X,"t*") .
-s24_(X,"t*"):-s23_(X,"f") .
+s20_(X,"t*"):-bnode_74aa001dde2041f3974401e8673c33cc1892_(X,"t*") .
+0 {ex_reference_(X,Y,"t"):const(Y)} 1:-s20_(X,"t*") .
+(C-0) {ex_reference_(X,Y,"f"):ex_reference_(X,Y,"t*");s21_(Y,"f"):ex_reference_(X,Y,"t*"),not ex_reference_(X,Y,"f")} (C-0):-s20_(X,"f"),#count {Y:ex_reference_(X,Y,"t*")}=C,C>0 .
+0 {s21_(Y,"t*"):ex_reference_(X,Y,"t**")} 1:-s20_(X,"t*") .
 
 
-s17_(X,"f");s19_(X,"f");s21_(X,"f"):-bnode_0465bff3129e4f3db89e6d0321ce7388459_(X,"f") .
+s22_(X,"t*"):-bnode_74aa001dde2041f3974401e8673c33cc1892_(X,"t*") .
+s23_(X,"f"):-s22_(X,"t*") .
+s23_(X,"t*"):-s22_(X,"f") .
+ex_reference_(X,@new(s23,X,ex_reference,1..1),"t"):-choose(s23,X,ex_reference,1) .
+choose(s23,X,ex_reference,1);choose(s23,X,ex_reference,0):-s23_(X,"t*") .
+0 {ex_reference_(X,Y,"t"):const(Y)} 1:-s23_(X,"t*") .
+(C-0) {ex_reference_(X,Y,"f"):ex_reference_(X,Y,"t*");s24_(Y,"f"):ex_reference_(X,Y,"t*"),not ex_reference_(X,Y,"f")} (C-0):-s23_(X,"f"),#count {Y:ex_reference_(X,Y,"t*")}=C,C>0 .
+1 {s24_(Y,"t*"):ex_reference_(X,Y,"t**")} 1:-s23_(X,"t*") .
+s25_(X,"f"):-s24_(X,"t*") .
+s25_(X,"t*"):-s24_(X,"f") .
 
-s3_(X,"f");s13_(X,"f"):-bnode_0465bff3129e4f3db89e6d0321ce7388457_(X,"f") .
+
+s18_(X,"f");s20_(X,"f");s22_(X,"f"):-bnode_74aa001dde2041f3974401e8673c33cc1892_(X,"f") .
+
+s4_(X,"f");s14_(X,"f"):-bnode_74aa001dde2041f3974401e8673c33cc1890_(X,"f") .
 
 % sh:minCount 0 for ex_APGARObservationShape__related
-s25_(X,"t*"):-ex_APGARObservationShape__related_(X,"t*") .
-0 {ex_related_(X,Y,"t"):const(Y)} 1:-s25_(X,"t*") .
-(C-0) {ex_related_(X,Y,"f"):ex_related_(X,Y,"t*");s26_(Y,"f"):ex_related_(X,Y,"t*"),not ex_related_(X,Y,"f")} (C-0):-s25_(X,"f"),#count {Y:ex_related_(X,Y,"t*")}=C,C>0 .
-0 {s26_(Y,"t*"):ex_related_(X,Y,"t**")} 1:-s25_(X,"t*") .
+s26_(X,"t*"):-ex_APGARObservationShape__related_(X,"t*") .
+0 {ex_related_(X,Y,"t"):const(Y)} 1:-s26_(X,"t*") .
+(C-0) {ex_related_(X,Y,"f"):ex_related_(X,Y,"t*");s27_(Y,"f"):ex_related_(X,Y,"t*"),not ex_related_(X,Y,"f")} (C-0):-s26_(X,"f"),#count {Y:ex_related_(X,Y,"t*")}=C,C>0 .
+0 {s27_(Y,"t*"):ex_related_(X,Y,"t**")} 1:-s26_(X,"t*") .
 
 
 % universal for ex_APGARObservationShape__related
-s27_(X,"t*"):-ex_APGARObservationShape__related_(X,"t*") .
-s28_(X,"f"):-s27_(X,"t*") .
-s28_(X,"t*"):-s27_(X,"f") .
-ex_related_(X,@new(s28,X,ex_related,1..1),"t"):-choose(s28,X,ex_related,1) .
-choose(s28,X,ex_related,1);choose(s28,X,ex_related,0):-s28_(X,"t*") .
-0 {ex_related_(X,Y,"t"):const(Y)} 1:-s28_(X,"t*") .
-(C-0) {ex_related_(X,Y,"f"):ex_related_(X,Y,"t*");s29_(Y,"f"):ex_related_(X,Y,"t*"),not ex_related_(X,Y,"f")} (C-0):-s28_(X,"f"),#count {Y:ex_related_(X,Y,"t*")}=C,C>0 .
-1 {s29_(Y,"t*"):ex_related_(X,Y,"t**")} 1:-s28_(X,"t*") .
-s30_(X,"f"):-s29_(X,"t*") .
-s30_(X,"t*"):-s29_(X,"f") .
+s28_(X,"t*"):-ex_APGARObservationShape__related_(X,"t*") .
+s29_(X,"f"):-s28_(X,"t*") .
+s29_(X,"t*"):-s28_(X,"f") .
+ex_related_(X,@new(s29,X,ex_related,1..1),"t"):-choose(s29,X,ex_related,1) .
+choose(s29,X,ex_related,1);choose(s29,X,ex_related,0):-s29_(X,"t*") .
+0 {ex_related_(X,Y,"t"):const(Y)} 1:-s29_(X,"t*") .
+(C-0) {ex_related_(X,Y,"f"):ex_related_(X,Y,"t*");s30_(Y,"f"):ex_related_(X,Y,"t*"),not ex_related_(X,Y,"f")} (C-0):-s29_(X,"f"),#count {Y:ex_related_(X,Y,"t*")}=C,C>0 .
+1 {s30_(Y,"t*"):ex_related_(X,Y,"t**")} 1:-s29_(X,"t*") .
+s31_(X,"f"):-s30_(X,"t*") .
+s31_(X,"t*"):-s30_(X,"f") .
 
 
-s1_(X,"f");s25_(X,"f");s27_(X,"f"):-ex_APGARObservationShape__related_(X,"f") .
-s31_(X,"t*"):-ex_APGARObservationShape_(X,"t*") .
-ex_APGARObservationShape__related_(X,"t*"):-s31_(X,"t*") .
-ex_APGARObservationShape__related_(X,"f"):-s31_(X,"f") .
+s1_(X,"f");s26_(X,"f");s28_(X,"f"):-ex_APGARObservationShape__related_(X,"f") .
+s32_(X,"t*"):-ex_APGARObservationShape_(X,"t*") .
+ex_APGARObservationShape__related_(X,"t*"):-s32_(X,"t*") .
+ex_APGARObservationShape__related_(X,"f"):-s32_(X,"f") .
 
-% sh:qualifiedMaxCount 3 for ex_APGARObservationShape__related
-s32_(X,"t*"):-ex_APGARObservationShape__related_(X,"t*") .
-s33_(X,"f"):-s32_(X,"t*") .
-s33_(X,"t*"):-s32_(X,"f") .
+% sh:qualifiedMinCount 3 for ex_APGARObservationShape__related
+s33_(X,"t*"):-ex_APGARObservationShape__related_(X,"t*") .
 ex_related_(X,@new(s33,X,ex_related,1..1),"t"):-choose(s33,X,ex_related,1) .
 ex_related_(X,@new(s33,X,ex_related,1..2),"t"):-choose(s33,X,ex_related,2) .
 ex_related_(X,@new(s33,X,ex_related,1..3),"t"):-choose(s33,X,ex_related,3) .
-ex_related_(X,@new(s33,X,ex_related,1..4),"t"):-choose(s33,X,ex_related,4) .
-choose(s33,X,ex_related,4);choose(s33,X,ex_related,3);choose(s33,X,ex_related,2);choose(s33,X,ex_related,1);choose(s33,X,ex_related,0):-s33_(X,"t*") .
+choose(s33,X,ex_related,3);choose(s33,X,ex_related,2);choose(s33,X,ex_related,1);choose(s33,X,ex_related,0):-s33_(X,"t*") .
 0 {ex_related_(X,Y,"t"):const(Y)} 1:-s33_(X,"t*") .
-(C-3) {ex_related_(X,Y,"f"):ex_related_(X,Y,"t*");s34_(Y,"f"):ex_related_(X,Y,"t*"),not ex_related_(X,Y,"f")} (C-3):-s33_(X,"f"),#count {Y:ex_related_(X,Y,"t*")}=C,C>3 .
-4 {s34_(Y,"t*"):ex_related_(X,Y,"t**")} 4:-s33_(X,"t*") .
+(C-2) {ex_related_(X,Y,"f"):ex_related_(X,Y,"t*");s34_(Y,"f"):ex_related_(X,Y,"t*"),not ex_related_(X,Y,"f")} (C-2):-s33_(X,"f"),#count {Y:ex_related_(X,Y,"t*")}=C,C>2 .
+3 {s34_(Y,"t*"):ex_related_(X,Y,"t**")} 3:-s33_(X,"t*") .
 
-bnode_0465bff3129e4f3db89e6d0321ce7388457_(X,"t*"):-s34_(X,"t*") .
-bnode_0465bff3129e4f3db89e6d0321ce7388457_(X,"f"):-s34_(X,"f") .
+bnode_74aa001dde2041f3974401e8673c33cc1890_(X,"t*"):-s34_(X,"t*") .
+bnode_74aa001dde2041f3974401e8673c33cc1890_(X,"f"):-s34_(X,"f") .
 
-s35_(X,"t*"):-bnode_0465bff3129e4f3db89e6d0321ce7388457_(X,"t*") .
+s35_(X,"t*"):-bnode_74aa001dde2041f3974401e8673c33cc1890_(X,"t*") .
 0 {ex_related_target_(X,Y,"t"):const(Y)} 1:-s35_(X,"t*") .
 (C-0) {ex_related_target_(X,Y,"f"):ex_related_target_(X,Y,"t*");s36_(Y,"f"):ex_related_target_(X,Y,"t*"),not ex_related_target_(X,Y,"f")} (C-0):-s35_(X,"f"),#count {Y:ex_related_target_(X,Y,"t*")}=C,C>0 .
 0 {s36_(Y,"t*"):ex_related_target_(X,Y,"t**")} 1:-s35_(X,"t*") .
 
-bnode_0465bff3129e4f3db89e6d0321ce7388459_(X,"t*"):-s36_(X,"t*") .
-bnode_0465bff3129e4f3db89e6d0321ce7388459_(X,"f"):-s36_(X,"f") .
+bnode_74aa001dde2041f3974401e8673c33cc1892_(X,"t*"):-s36_(X,"t*") .
+bnode_74aa001dde2041f3974401e8673c33cc1892_(X,"f"):-s36_(X,"f") .
 
-s37_(X,"t*"):-bnode_0465bff3129e4f3db89e6d0321ce7388459_(X,"t*") .
+s37_(X,"t*"):-bnode_74aa001dde2041f3974401e8673c33cc1892_(X,"t*") .
 ex_reference_(X,@new(s37,X,ex_reference,1..1),"t"):-choose(s37,X,ex_reference,1) .
 choose(s37,X,ex_reference,1);choose(s37,X,ex_reference,0):-s37_(X,"t*") .
 0 {ex_reference_(X,Y,"t"):const(Y)} 1:-s37_(X,"t*") .
@@ -262,13 +262,13 @@ choose(s37,X,ex_reference,1);choose(s37,X,ex_reference,0):-s37_(X,"t*") .
 1 {s38_(Y,"t*"):ex_reference_(X,Y,"t**")} 1:-s37_(X,"t*") .
 
 
-s39_(X,"t*"):-bnode_0465bff3129e4f3db89e6d0321ce7388459_(X,"t*") .
+s39_(X,"t*"):-bnode_74aa001dde2041f3974401e8673c33cc1892_(X,"t*") .
 0 {ex_reference_(X,Y,"t"):const(Y)} 1:-s39_(X,"t*") .
 (C-0) {ex_reference_(X,Y,"f"):ex_reference_(X,Y,"t*");s40_(Y,"f"):ex_reference_(X,Y,"t*"),not ex_reference_(X,Y,"f")} (C-0):-s39_(X,"f"),#count {Y:ex_reference_(X,Y,"t*")}=C,C>0 .
 0 {s40_(Y,"t*"):ex_reference_(X,Y,"t**")} 1:-s39_(X,"t*") .
 
 
-s41_(X,"t*"):-bnode_0465bff3129e4f3db89e6d0321ce7388459_(X,"t*") .
+s41_(X,"t*"):-bnode_74aa001dde2041f3974401e8673c33cc1892_(X,"t*") .
 s42_(X,"f"):-s41_(X,"t*") .
 s42_(X,"t*"):-s41_(X,"f") .
 ex_reference_(X,@new(s42,X,ex_reference,1..1),"t"):-choose(s42,X,ex_reference,1) .
@@ -280,9 +280,9 @@ s44_(X,"f"):-s43_(X,"t*") .
 s44_(X,"t*"):-s43_(X,"f") .
 
 
-s37_(X,"f");s39_(X,"f");s41_(X,"f"):-bnode_0465bff3129e4f3db89e6d0321ce7388459_(X,"f") .
+s37_(X,"f");s39_(X,"f");s41_(X,"f"):-bnode_74aa001dde2041f3974401e8673c33cc1892_(X,"f") .
 
-s45_(X,"t*"):-bnode_0465bff3129e4f3db89e6d0321ce7388457_(X,"t*") .
+s45_(X,"t*"):-bnode_74aa001dde2041f3974401e8673c33cc1890_(X,"t*") .
 s46_(X,"f"):-s45_(X,"t*") .
 s46_(X,"t*"):-s45_(X,"f") .
 ex_related_target_(X,@new(s46,X,ex_related_target,1..1),"t"):-choose(s46,X,ex_related_target,1) .
@@ -293,10 +293,10 @@ choose(s46,X,ex_related_target,1);choose(s46,X,ex_related_target,0):-s46_(X,"t*"
 s48_(X,"f"):-s47_(X,"t*") .
 s48_(X,"t*"):-s47_(X,"f") .
 
-bnode_0465bff3129e4f3db89e6d0321ce7388459_(X,"t*"):-s48_(X,"t*") .
-bnode_0465bff3129e4f3db89e6d0321ce7388459_(X,"f"):-s48_(X,"f") .
+bnode_74aa001dde2041f3974401e8673c33cc1892_(X,"t*"):-s48_(X,"t*") .
+bnode_74aa001dde2041f3974401e8673c33cc1892_(X,"f"):-s48_(X,"f") .
 
-s49_(X,"t*"):-bnode_0465bff3129e4f3db89e6d0321ce7388459_(X,"t*") .
+s49_(X,"t*"):-bnode_74aa001dde2041f3974401e8673c33cc1892_(X,"t*") .
 ex_reference_(X,@new(s49,X,ex_reference,1..1),"t"):-choose(s49,X,ex_reference,1) .
 choose(s49,X,ex_reference,1);choose(s49,X,ex_reference,0):-s49_(X,"t*") .
 0 {ex_reference_(X,Y,"t"):const(Y)} 1:-s49_(X,"t*") .
@@ -304,13 +304,13 @@ choose(s49,X,ex_reference,1);choose(s49,X,ex_reference,0):-s49_(X,"t*") .
 1 {s50_(Y,"t*"):ex_reference_(X,Y,"t**")} 1:-s49_(X,"t*") .
 
 
-s51_(X,"t*"):-bnode_0465bff3129e4f3db89e6d0321ce7388459_(X,"t*") .
+s51_(X,"t*"):-bnode_74aa001dde2041f3974401e8673c33cc1892_(X,"t*") .
 0 {ex_reference_(X,Y,"t"):const(Y)} 1:-s51_(X,"t*") .
 (C-0) {ex_reference_(X,Y,"f"):ex_reference_(X,Y,"t*");s52_(Y,"f"):ex_reference_(X,Y,"t*"),not ex_reference_(X,Y,"f")} (C-0):-s51_(X,"f"),#count {Y:ex_reference_(X,Y,"t*")}=C,C>0 .
 0 {s52_(Y,"t*"):ex_reference_(X,Y,"t**")} 1:-s51_(X,"t*") .
 
 
-s53_(X,"t*"):-bnode_0465bff3129e4f3db89e6d0321ce7388459_(X,"t*") .
+s53_(X,"t*"):-bnode_74aa001dde2041f3974401e8673c33cc1892_(X,"t*") .
 s54_(X,"f"):-s53_(X,"t*") .
 s54_(X,"t*"):-s53_(X,"f") .
 ex_reference_(X,@new(s54,X,ex_reference,1..1),"t"):-choose(s54,X,ex_reference,1) .
@@ -322,9 +322,9 @@ s56_(X,"f"):-s55_(X,"t*") .
 s56_(X,"t*"):-s55_(X,"f") .
 
 
-s49_(X,"f");s51_(X,"f");s53_(X,"f"):-bnode_0465bff3129e4f3db89e6d0321ce7388459_(X,"f") .
+s49_(X,"f");s51_(X,"f");s53_(X,"f"):-bnode_74aa001dde2041f3974401e8673c33cc1892_(X,"f") .
 
-s35_(X,"f");s45_(X,"f"):-bnode_0465bff3129e4f3db89e6d0321ce7388457_(X,"f") .
+s35_(X,"f");s45_(X,"f"):-bnode_74aa001dde2041f3974401e8673c33cc1890_(X,"f") .
 
 s57_(X,"t*"):-ex_APGARObservationShape__related_(X,"t*") .
 0 {ex_related_(X,Y,"t"):const(Y)} 1:-s57_(X,"t*") .
@@ -344,33 +344,33 @@ s62_(X,"f"):-s61_(X,"t*") .
 s62_(X,"t*"):-s61_(X,"f") .
 
 
-s32_(X,"f");s57_(X,"f");s59_(X,"f"):-ex_APGARObservationShape__related_(X,"f") .
-s0_(X,"f");s31_(X,"f"):-ex_APGARObservationShape_(X,"f") .
+s33_(X,"f");s57_(X,"f");s59_(X,"f"):-ex_APGARObservationShape__related_(X,"f") .
+s0_(X,"f");s32_(X,"f"):-ex_APGARObservationShape_(X,"f") .
 
 % Interpretation Rules
 
 ex_related_(X,Y,"t**"):-ex_related_(X,Y,"t*"),not ex_related_(X,Y,"f") .
 ex_APGARObservationShape__related_st_(X,Y,"t**"):-ex_related_(X,Y,"t**"),ex_APGARObservationShape__related_st_(X,Y,"t*"),not ex_APGARObservationShape__related_st_(X,Y,"f") .
 ex_related_target_(X,Y,"t**"):-ex_related_target_(X,Y,"t*"),not ex_related_target_(X,Y,"f") .
-bnode_0465bff3129e4f3db89e6d0321ce7388457_st_(X,Y,"t**"):-ex_related_target_(X,Y,"t**"),bnode_0465bff3129e4f3db89e6d0321ce7388457_st_(X,Y,"t*"),not bnode_0465bff3129e4f3db89e6d0321ce7388457_st_(X,Y,"f") .
+bnode_74aa001dde2041f3974401e8673c33cc1890_st_(X,Y,"t**"):-ex_related_target_(X,Y,"t**"),bnode_74aa001dde2041f3974401e8673c33cc1890_st_(X,Y,"t*"),not bnode_74aa001dde2041f3974401e8673c33cc1890_st_(X,Y,"f") .
 ex_reference_(X,Y,"t**"):-ex_reference_(X,Y,"t*"),not ex_reference_(X,Y,"f") .
-bnode_0465bff3129e4f3db89e6d0321ce7388459_st_(X,Y,"t**"):-ex_reference_(X,Y,"t**"),bnode_0465bff3129e4f3db89e6d0321ce7388459_st_(X,Y,"t*"),not bnode_0465bff3129e4f3db89e6d0321ce7388459_st_(X,Y,"f") .
+bnode_74aa001dde2041f3974401e8673c33cc1892_st_(X,Y,"t**"):-ex_reference_(X,Y,"t**"),bnode_74aa001dde2041f3974401e8673c33cc1892_st_(X,Y,"t*"),not bnode_74aa001dde2041f3974401e8673c33cc1892_st_(X,Y,"f") .
 
 % Program Constraints
 
 :-ex_related_(X,Y,"t"),ex_related_(X,Y,"f") .
 :-ex_related_target_(X,Y,"t"),ex_related_target_(X,Y,"f") .
 :-ex_reference_(X,Y,"t"),ex_reference_(X,Y,"f") .
-:-s6_(X,"t*"),X!="ex_something" .
-:-s6_(X,"f"),X="ex_something" .
-:-s8_(X,"f") .
-:-s12_(X,"f") .
-:-s18_(X,"t*"),X!="ex_something" .
-:-s18_(X,"f"),X="ex_something" .
-:-s20_(X,"f") .
-:-s24_(X,"f") .
-:-s26_(X,"f") .
-:-s30_(X,"f") .
+:-s7_(X,"t*"),X!="ex_something" .
+:-s7_(X,"f"),X="ex_something" .
+:-s9_(X,"f") .
+:-s13_(X,"f") .
+:-s19_(X,"t*"),X!="ex_something" .
+:-s19_(X,"f"),X="ex_something" .
+:-s21_(X,"f") .
+:-s25_(X,"f") .
+:-s27_(X,"f") .
+:-s31_(X,"f") .
 :-s38_(X,"t*"),X!="ex_something" .
 :-s38_(X,"f"),X="ex_something" .
 :-s40_(X,"f") .

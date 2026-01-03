@@ -1,5 +1,5 @@
 @prefix : <http://example.org/ccv#> .
-@prefix shr: <http://www.w3.org/ns/shacl-repair#> .
+@prefix shr: <http://www.w3.org/ns/shacl/repairs#> .
 @prefix sh: <http://www.w3.org/ns/shacl#> .
 
 :DilemmaStrategy a shr:RepairStrategy ;

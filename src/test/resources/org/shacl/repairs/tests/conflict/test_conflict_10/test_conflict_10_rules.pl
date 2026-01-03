@@ -39,48 +39,48 @@ d_PersonShape_("d_ann","t*"):-actualTarget("d_ann",d_PersonShape) .
 
 % Annotation Rules
 
-d_Organization_(X,"t*"):-d_Organization(X) .
-d_Organization_(X,"t*"):-d_Organization_(X,"t") .
 d_Person_(X,"t*"):-d_Person(X) .
 d_Person_(X,"t*"):-d_Person_(X,"t") .
+d_Organization_(X,"t*"):-d_Organization(X) .
+d_Organization_(X,"t*"):-d_Organization_(X,"t") .
 
 % Repair Rules
 
-bnode_a662fb303d9b442282b5343d5a95798969_(X,"f"):-d_NotPersonShape_(X,"t*") .
-bnode_a662fb303d9b442282b5343d5a95798969_(X,"t*"):-d_NotPersonShape_(X,"f") .
-s0_(X,"t*"):-bnode_a662fb303d9b442282b5343d5a95798969_(X,"t*") .
-bnode_a662fb303d9b442282b5343d5a95798968_(X,"f"):-s0_(X,"t*") .
-bnode_a662fb303d9b442282b5343d5a95798968_(X,"t*"):-s0_(X,"f") .
-d_Organization_(X,"t"):-bnode_a662fb303d9b442282b5343d5a95798968_(X,"t*") .
-d_Organization_(X,"f"):-bnode_a662fb303d9b442282b5343d5a95798968_(X,"f") .
-s1_(X,"t*"):-bnode_a662fb303d9b442282b5343d5a95798969_(X,"t*") .
-d_Person_(X,"t"):-s1_(X,"t*") .
-d_Person_(X,"f"):-s1_(X,"f") .
-s0_(X,"f");s1_(X,"f"):-bnode_a662fb303d9b442282b5343d5a95798969_(X,"f") .
+bnode_74aa001dde2041f3974401e8673c33cc790_(X,"f"):-d_NotPersonShape_(X,"t*") .
+bnode_74aa001dde2041f3974401e8673c33cc790_(X,"t*"):-d_NotPersonShape_(X,"f") .
+s0_(X,"t*"):-bnode_74aa001dde2041f3974401e8673c33cc790_(X,"t*") .
+d_Person_(X,"t"):-s0_(X,"t*") .
+d_Person_(X,"f"):-s0_(X,"f") .
+s1_(X,"t*"):-bnode_74aa001dde2041f3974401e8673c33cc790_(X,"t*") .
+bnode_74aa001dde2041f3974401e8673c33cc789_(X,"f"):-s1_(X,"t*") .
+bnode_74aa001dde2041f3974401e8673c33cc789_(X,"t*"):-s1_(X,"f") .
+d_Organization_(X,"t"):-bnode_74aa001dde2041f3974401e8673c33cc789_(X,"t*") .
+d_Organization_(X,"f"):-bnode_74aa001dde2041f3974401e8673c33cc789_(X,"f") .
+s0_(X,"f");s1_(X,"f"):-bnode_74aa001dde2041f3974401e8673c33cc790_(X,"f") .
 s2_(X,"t*"):-d_PersonShape_(X,"t*") .
 d_Person_(X,"t"):-s2_(X,"t*") .
 d_Person_(X,"f"):-s2_(X,"f") .
 s3_(X,"t*"):-d_PersonShape_(X,"t*") .
-bnode_a662fb303d9b442282b5343d5a95798968_(X,"f"):-s3_(X,"t*") .
-bnode_a662fb303d9b442282b5343d5a95798968_(X,"t*"):-s3_(X,"f") .
+bnode_74aa001dde2041f3974401e8673c33cc789_(X,"f"):-s3_(X,"t*") .
+bnode_74aa001dde2041f3974401e8673c33cc789_(X,"t*"):-s3_(X,"f") .
 s2_(X,"f");s3_(X,"f"):-d_PersonShape_(X,"f") .
 
 % Interpretation Rules
 
-d_Organization_(X,"t**"):-d_Organization_(X,"t*"),not d_Organization_(X,"f") .
 d_Person_(X,"t**"):-d_Person_(X,"t*"),not d_Person_(X,"f") .
+d_Organization_(X,"t**"):-d_Organization_(X,"t*"),not d_Organization_(X,"f") .
 
 % Program Constraints
 
-:-d_Organization_(X,"t"),d_Organization_(X,"f") .
 :-d_Person_(X,"t"),d_Person_(X,"f") .
+:-d_Organization_(X,"t"),d_Organization_(X,"f") .
 
 % Change Set Rules
 
-add(d_Organization(X)):-d_Organization_(X,"t**"),not d_Organization(X) .
-del(d_Organization(X)):-d_Organization_(X,"f"),d_Organization(X) .
 add(d_Person(X)):-d_Person_(X,"t**"),not d_Person(X) .
 del(d_Person(X)):-d_Person_(X,"f"),d_Person(X) .
+add(d_Organization(X)):-d_Organization_(X,"t**"),not d_Organization(X) .
+del(d_Organization(X)):-d_Organization_(X,"f"),d_Organization(X) .
 % Get optimal models: --opt-mode=optN -n 100 --quiet=1 -t 3
 % Change the scores of add and del to prioritize additions or deletions
 #minimize { 1@2,A: add(A); 1@2,D: del(D) } .

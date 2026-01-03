@@ -42,10 +42,10 @@ d_Person_(X,"t*"):-d_Person_(X,"t") .
 
 % Repair Rules
 
-bnode_dea9ccf2d757419c8e830b6f6b5b179510_(X,"f"):-d_PersonShape_(X,"t*") .
-bnode_dea9ccf2d757419c8e830b6f6b5b179510_(X,"t*"):-d_PersonShape_(X,"f") .
-d_Person_(X,"t"):-bnode_dea9ccf2d757419c8e830b6f6b5b179510_(X,"t*") .
-d_Person_(X,"f"):-bnode_dea9ccf2d757419c8e830b6f6b5b179510_(X,"f") .
+bnode_74aa001dde2041f3974401e8673c33cc858_(X,"f"):-d_PersonShape_(X,"t*") .
+bnode_74aa001dde2041f3974401e8673c33cc858_(X,"t*"):-d_PersonShape_(X,"f") .
+d_Person_(X,"t"):-bnode_74aa001dde2041f3974401e8673c33cc858_(X,"t*") .
+d_Person_(X,"f"):-bnode_74aa001dde2041f3974401e8673c33cc858_(X,"f") .
 
 % Interpretation Rules
 

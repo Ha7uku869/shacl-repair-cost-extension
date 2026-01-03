@@ -1,15 +1,15 @@
-clingo version 5.7.1
+clingo version 5.8.0
 Reading from ...path_17/test_property_path_17_rules.pl
 Solving...
-actualTarget("d_ben",d_StudentShape) add(d_enrolledIn("d_ben","new_5003")) add(d_hasLecture("d_study1","new_5003"))
+actualTarget("d_ben",d_StudentShape) add(d_enrolledIn("d_ben","new_5131")) add(d_hasLecture("d_study1","new_5131"))
 
 OPTIMUM FOUND
 
-Models       : 12
+Models       : 10
   Optimum    : yes
   Optimal    : 8
 Optimization : 0 2 1
 Calls        : 1
-Time         : 0.006s (Solving: 0.00s 1st Model: 0.00s Unsat: 0.00s)
-CPU Time     : 0.007s
-Threads      : 3        (Winner: 2)
+Time         : 0.004s (Solving: 0.00s 1st Model: 0.00s Unsat: 0.00s)
+CPU Time     : 0.004s
+Threads      : 3        (Winner: 1)

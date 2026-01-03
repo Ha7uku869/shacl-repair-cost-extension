@@ -60,16 +60,16 @@ s4_(X,"t*"):-s3_(X,"t*") .
 s1_(X,"f");s2_(X,"f"):-s0_(X,"f") .
 s5_(X,"f"):-d_PersonShape_(X,"f") .
 s6_(X,"t*"):-s5_(X,"t*") .
-s7_(X,"f"):-s6_(X,"t*") .
-s7_(X,"t*"):-s6_(X,"f") .
-s8_(X,"f"):-s7_(X,"f") .
-d_Student_(X,"t"):-s8_(X,"t*") .
-d_Student_(X,"f"):-s8_(X,"f") .
-s8_(X,"t*"):-s7_(X,"t*") .
-s9_(X,"t*"):-s5_(X,"t*") .
-d_Teacher_(X,"t"):-s9_(X,"t*") .
-d_Teacher_(X,"f"):-s9_(X,"f") .
-s6_(X,"f");s9_(X,"f"):-s5_(X,"f") .
+d_Teacher_(X,"t"):-s6_(X,"t*") .
+d_Teacher_(X,"f"):-s6_(X,"f") .
+s7_(X,"t*"):-s5_(X,"t*") .
+s8_(X,"f"):-s7_(X,"t*") .
+s8_(X,"t*"):-s7_(X,"f") .
+s9_(X,"f"):-s8_(X,"f") .
+d_Student_(X,"t"):-s9_(X,"t*") .
+d_Student_(X,"f"):-s9_(X,"f") .
+s9_(X,"t*"):-s8_(X,"t*") .
+s6_(X,"f");s7_(X,"f"):-s5_(X,"f") .
 s0_(X,"t*");s5_(X,"t*"):-d_PersonShape_(X,"t*") .
 
 % Interpretation Rules

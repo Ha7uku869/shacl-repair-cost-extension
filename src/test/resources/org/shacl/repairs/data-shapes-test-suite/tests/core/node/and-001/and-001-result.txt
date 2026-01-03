@@ -1,7 +1,7 @@
-clingo version 5.7.1
+clingo version 5.8.0
 Reading from ...sts/core/node/and-001/and-001-rules.pl
 Solving...
-actualTarget("ex_InvalidRectangle2",ex_Rectangle) actualTarget("ex_ValidRectangle1",ex_Rectangle) actualTarget("ex_InvalidRectangle1",ex_Rectangle) add(ex_height("ex_InvalidRectangle2","new_3224")) add(ex_width("ex_InvalidRectangle1","new_3141"))
+actualTarget("ex_InvalidRectangle2",ex_Rectangle) actualTarget("ex_ValidRectangle1",ex_Rectangle) actualTarget("ex_InvalidRectangle1",ex_Rectangle) add(ex_width("ex_InvalidRectangle1","new_3134")) add(ex_height("ex_InvalidRectangle2","new_3231"))
 
 OPTIMUM FOUND
 
@@ -9,6 +9,6 @@ Models       : 2
   Optimum    : yes
 Optimization : 0 2
 Calls        : 1
-Time         : 0.005s (Solving: 0.00s 1st Model: 0.00s Unsat: 0.00s)
-CPU Time     : 0.005s
+Time         : 0.003s (Solving: 0.00s 1st Model: 0.00s Unsat: 0.00s)
+CPU Time     : 0.003s
 Threads      : 3        (Winner: 0)

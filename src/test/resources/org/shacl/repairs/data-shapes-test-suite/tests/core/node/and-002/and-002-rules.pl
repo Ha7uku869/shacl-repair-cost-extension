@@ -2,15 +2,15 @@
 % Graph Data
 
 sh_NodeShape("ex_AndShape") .
-sh_and("ex_AndShape","bnode_31e6d6f256764fe1980ffabd79a50e72269") .
-rdf_first("bnode_31e6d6f256764fe1980ffabd79a50e72269","ex_SuperShape") .
-rdf_rest("bnode_31e6d6f256764fe1980ffabd79a50e72269","bnode_31e6d6f256764fe1980ffabd79a50e72270") .
-rdf_first("bnode_31e6d6f256764fe1980ffabd79a50e72270","bnode_31e6d6f256764fe1980ffabd79a50e72271") .
-sh_property("bnode_31e6d6f256764fe1980ffabd79a50e72271","bnode_31e6d6f256764fe1980ffabd79a50e72272") .
-sh_path("bnode_31e6d6f256764fe1980ffabd79a50e72272","ex_property") .
-sh_maxCount("bnode_31e6d6f256764fe1980ffabd79a50e72272","1") .
+sh_and("ex_AndShape","bnode_74aa001dde2041f3974401e8673c33cc2286") .
+rdf_first("bnode_74aa001dde2041f3974401e8673c33cc2286","ex_SuperShape") .
+rdf_rest("bnode_74aa001dde2041f3974401e8673c33cc2286","bnode_74aa001dde2041f3974401e8673c33cc2287") .
+rdf_first("bnode_74aa001dde2041f3974401e8673c33cc2287","bnode_74aa001dde2041f3974401e8673c33cc2288") .
+sh_property("bnode_74aa001dde2041f3974401e8673c33cc2288","bnode_74aa001dde2041f3974401e8673c33cc2289") .
+sh_path("bnode_74aa001dde2041f3974401e8673c33cc2289","ex_property") .
+sh_maxCount("bnode_74aa001dde2041f3974401e8673c33cc2289","1") .
 xsd_integer("1") .
-rdf_rest("bnode_31e6d6f256764fe1980ffabd79a50e72270","rdf_nil") .
+rdf_rest("bnode_74aa001dde2041f3974401e8673c33cc2287","rdf_nil") .
 sh_targetNode("ex_AndShape","ex_InvalidInstance1") .
 sh_targetNode("ex_AndShape","ex_InvalidInstance2") .
 sh_targetNode("ex_AndShape","ex_ValidInstance1") .
@@ -19,38 +19,38 @@ xsd_string("One") .
 ex_property("ex_InvalidInstance2","Two") .
 xsd_string("Two") .
 sh_NodeShape("ex_SuperShape") .
-sh_property("ex_SuperShape","bnode_31e6d6f256764fe1980ffabd79a50e72273") .
-sh_path("bnode_31e6d6f256764fe1980ffabd79a50e72273","ex_property") .
-sh_minCount("bnode_31e6d6f256764fe1980ffabd79a50e72273","1") .
+sh_property("ex_SuperShape","bnode_74aa001dde2041f3974401e8673c33cc2290") .
+sh_path("bnode_74aa001dde2041f3974401e8673c33cc2290","ex_property") .
+sh_minCount("bnode_74aa001dde2041f3974401e8673c33cc2290","1") .
 ex_property("ex_ValidInstance1","One") .
 mf_Manifest("http://repairs.shacl.org") .
-mf_entries("http://repairs.shacl.org","bnode_31e6d6f256764fe1980ffabd79a50e72274") .
-rdf_first("bnode_31e6d6f256764fe1980ffabd79a50e72274","http://repairs.shacl.org/and-002") .
-rdf_rest("bnode_31e6d6f256764fe1980ffabd79a50e72274","rdf_nil") .
+mf_entries("http://repairs.shacl.org","bnode_74aa001dde2041f3974401e8673c33cc2291") .
+rdf_first("bnode_74aa001dde2041f3974401e8673c33cc2291","http://repairs.shacl.org/and-002") .
+rdf_rest("bnode_74aa001dde2041f3974401e8673c33cc2291","rdf_nil") .
 sht_Validate("http://repairs.shacl.org/and-002") .
 rdfs_label("http://repairs.shacl.org/and-002","Test of sh:and at node shape 002") .
 xsd_string("Test of sh:and at node shape 002") .
-mf_action("http://repairs.shacl.org/and-002","bnode_31e6d6f256764fe1980ffabd79a50e72275") .
-sht_dataGraph("bnode_31e6d6f256764fe1980ffabd79a50e72275","http://repairs.shacl.org") .
-sht_shapesGraph("bnode_31e6d6f256764fe1980ffabd79a50e72275","http://repairs.shacl.org") .
-mf_result("http://repairs.shacl.org/and-002","bnode_31e6d6f256764fe1980ffabd79a50e72276") .
-sh_ValidationReport("bnode_31e6d6f256764fe1980ffabd79a50e72276") .
-sh_conforms("bnode_31e6d6f256764fe1980ffabd79a50e72276","false") .
+mf_action("http://repairs.shacl.org/and-002","bnode_74aa001dde2041f3974401e8673c33cc2292") .
+sht_dataGraph("bnode_74aa001dde2041f3974401e8673c33cc2292","http://repairs.shacl.org") .
+sht_shapesGraph("bnode_74aa001dde2041f3974401e8673c33cc2292","http://repairs.shacl.org") .
+mf_result("http://repairs.shacl.org/and-002","bnode_74aa001dde2041f3974401e8673c33cc2293") .
+sh_ValidationReport("bnode_74aa001dde2041f3974401e8673c33cc2293") .
+sh_conforms("bnode_74aa001dde2041f3974401e8673c33cc2293","false") .
 xsd_boolean("false") .
-sh_result("bnode_31e6d6f256764fe1980ffabd79a50e72276","bnode_31e6d6f256764fe1980ffabd79a50e72277") .
-sh_ValidationResult("bnode_31e6d6f256764fe1980ffabd79a50e72277") .
-sh_focusNode("bnode_31e6d6f256764fe1980ffabd79a50e72277","ex_InvalidInstance1") .
-sh_resultSeverity("bnode_31e6d6f256764fe1980ffabd79a50e72277","sh_Violation") .
-sh_sourceConstraintComponent("bnode_31e6d6f256764fe1980ffabd79a50e72277","sh_AndConstraintComponent") .
-sh_sourceShape("bnode_31e6d6f256764fe1980ffabd79a50e72277","ex_AndShape") .
-sh_value("bnode_31e6d6f256764fe1980ffabd79a50e72277","ex_InvalidInstance1") .
-sh_result("bnode_31e6d6f256764fe1980ffabd79a50e72276","bnode_31e6d6f256764fe1980ffabd79a50e72278") .
-sh_ValidationResult("bnode_31e6d6f256764fe1980ffabd79a50e72278") .
-sh_focusNode("bnode_31e6d6f256764fe1980ffabd79a50e72278","ex_InvalidInstance2") .
-sh_resultSeverity("bnode_31e6d6f256764fe1980ffabd79a50e72278","sh_Violation") .
-sh_sourceConstraintComponent("bnode_31e6d6f256764fe1980ffabd79a50e72278","sh_AndConstraintComponent") .
-sh_sourceShape("bnode_31e6d6f256764fe1980ffabd79a50e72278","ex_AndShape") .
-sh_value("bnode_31e6d6f256764fe1980ffabd79a50e72278","ex_InvalidInstance2") .
+sh_result("bnode_74aa001dde2041f3974401e8673c33cc2293","bnode_74aa001dde2041f3974401e8673c33cc2294") .
+sh_ValidationResult("bnode_74aa001dde2041f3974401e8673c33cc2294") .
+sh_focusNode("bnode_74aa001dde2041f3974401e8673c33cc2294","ex_InvalidInstance1") .
+sh_resultSeverity("bnode_74aa001dde2041f3974401e8673c33cc2294","sh_Violation") .
+sh_sourceConstraintComponent("bnode_74aa001dde2041f3974401e8673c33cc2294","sh_AndConstraintComponent") .
+sh_sourceShape("bnode_74aa001dde2041f3974401e8673c33cc2294","ex_AndShape") .
+sh_value("bnode_74aa001dde2041f3974401e8673c33cc2294","ex_InvalidInstance1") .
+sh_result("bnode_74aa001dde2041f3974401e8673c33cc2293","bnode_74aa001dde2041f3974401e8673c33cc2295") .
+sh_ValidationResult("bnode_74aa001dde2041f3974401e8673c33cc2295") .
+sh_focusNode("bnode_74aa001dde2041f3974401e8673c33cc2295","ex_InvalidInstance2") .
+sh_resultSeverity("bnode_74aa001dde2041f3974401e8673c33cc2295","sh_Violation") .
+sh_sourceConstraintComponent("bnode_74aa001dde2041f3974401e8673c33cc2295","sh_AndConstraintComponent") .
+sh_sourceShape("bnode_74aa001dde2041f3974401e8673c33cc2295","ex_AndShape") .
+sh_value("bnode_74aa001dde2041f3974401e8673c33cc2295","ex_InvalidInstance2") .
 mf_status("http://repairs.shacl.org/and-002","sht_approved") .
 rdfs_Datatype("xsd_byte") .
 rdfs_Datatype("xsd_date") .
@@ -94,35 +94,35 @@ ex_AndShape_("ex_InvalidInstance2","t*"):-actualTarget("ex_InvalidInstance2",ex_
 
 ex_property_(X,Y,"t*"):-ex_property(X,Y) .
 ex_property_(X,Y,"t*"):-ex_property_(X,Y,"t") .
-bnode_31e6d6f256764fe1980ffabd79a50e72282_st_(X,Y,"t*"):-bnode_31e6d6f256764fe1980ffabd79a50e72282_(X,_),ex_property_(X,Y,"t*") .
-bnode_31e6d6f256764fe1980ffabd79a50e72283_st_(X,Y,"t*"):-bnode_31e6d6f256764fe1980ffabd79a50e72283_(X,_),ex_property_(X,Y,"t*") .
+bnode_74aa001dde2041f3974401e8673c33cc2299_st_(X,Y,"t*"):-bnode_74aa001dde2041f3974401e8673c33cc2299_(X,_),ex_property_(X,Y,"t*") .
+bnode_74aa001dde2041f3974401e8673c33cc2300_st_(X,Y,"t*"):-bnode_74aa001dde2041f3974401e8673c33cc2300_(X,_),ex_property_(X,Y,"t*") .
 
 % Repair Rules
 
 s0_(X,"t*"):-ex_AndShape_(X,"t*") .
-bnode_31e6d6f256764fe1980ffabd79a50e72282_(X,"t*"):-s0_(X,"t*") .
-bnode_31e6d6f256764fe1980ffabd79a50e72282_(X,"f"):-s0_(X,"f") .
+bnode_74aa001dde2041f3974401e8673c33cc2299_(X,"t*"):-s0_(X,"t*") .
+bnode_74aa001dde2041f3974401e8673c33cc2299_(X,"f"):-s0_(X,"f") .
 
-% sh:minCount 0 for bnode_31e6d6f256764fe1980ffabd79a50e72282
-s1_(X,"t*"):-bnode_31e6d6f256764fe1980ffabd79a50e72282_(X,"t*") .
-(C-0) {ex_property_(X,Y,"f"):ex_property_(X,Y,"t*");s2_(Y,"f"):ex_property_(X,Y,"t*"),not ex_property_(X,Y,"f")} (C-0):-s1_(X,"f"),#count {Y:ex_property_(X,Y,"t*")}=C,C>0 .
+% sh:maxCount 1 for bnode_74aa001dde2041f3974401e8673c33cc2299
+s1_(X,"t*"):-bnode_74aa001dde2041f3974401e8673c33cc2299_(X,"t*") .
+s2_(X,"f"):-s1_(X,"t*") .
+s2_(X,"t*"):-s1_(X,"f") .
+ex_property_(X,@new(s2,X,ex_property,1..1),"t"):-choose(s2,X,ex_property,1) .
+ex_property_(X,@new(s2,X,ex_property,1..2),"t"):-choose(s2,X,ex_property,2) .
+choose(s2,X,ex_property,2);choose(s2,X,ex_property,1);choose(s2,X,ex_property,0):-s2_(X,"t*") .
+(C-1) {ex_property_(X,Y,"f"):ex_property_(X,Y,"t*");s3_(Y,"f"):ex_property_(X,Y,"t*"),not ex_property_(X,Y,"f")} (C-1):-s2_(X,"f"),#count {Y:ex_property_(X,Y,"t*")}=C,C>1 .
 ex_property_(X,Y,"f"):-ex_property_(X,Y,"t*"),ex_property_(X,Y,"f") .
-0 {s2_(Y,"t*"):ex_property_(X,Y,"t**")} 0:-s1_(X,"t*") .
+2 {s3_(Y,"t*"):ex_property_(X,Y,"t**")} 2:-s2_(X,"t*") .
 
 
-% sh:maxCount 1 for bnode_31e6d6f256764fe1980ffabd79a50e72282
-s3_(X,"t*"):-bnode_31e6d6f256764fe1980ffabd79a50e72282_(X,"t*") .
-s4_(X,"f"):-s3_(X,"t*") .
-s4_(X,"t*"):-s3_(X,"f") .
-ex_property_(X,@new(s4,X,ex_property,1..1),"t"):-choose(s4,X,ex_property,1) .
-ex_property_(X,@new(s4,X,ex_property,1..2),"t"):-choose(s4,X,ex_property,2) .
-choose(s4,X,ex_property,2);choose(s4,X,ex_property,1);choose(s4,X,ex_property,0):-s4_(X,"t*") .
-(C-1) {ex_property_(X,Y,"f"):ex_property_(X,Y,"t*");s5_(Y,"f"):ex_property_(X,Y,"t*"),not ex_property_(X,Y,"f")} (C-1):-s4_(X,"f"),#count {Y:ex_property_(X,Y,"t*")}=C,C>1 .
-2 {s5_(Y,"t*"):ex_property_(X,Y,"t**")} 2:-s4_(X,"t*") .
+% sh:minCount 0 for bnode_74aa001dde2041f3974401e8673c33cc2299
+s4_(X,"t*"):-bnode_74aa001dde2041f3974401e8673c33cc2299_(X,"t*") .
+(C-0) {ex_property_(X,Y,"f"):ex_property_(X,Y,"t*");s5_(Y,"f"):ex_property_(X,Y,"t*"),not ex_property_(X,Y,"f")} (C-0):-s4_(X,"f"),#count {Y:ex_property_(X,Y,"t*")}=C,C>0 .
+0 {s5_(Y,"t*"):ex_property_(X,Y,"t**")} 0:-s4_(X,"t*") .
 
 
-% universal for bnode_31e6d6f256764fe1980ffabd79a50e72282
-s6_(X,"t*"):-bnode_31e6d6f256764fe1980ffabd79a50e72282_(X,"t*") .
+% universal for bnode_74aa001dde2041f3974401e8673c33cc2299
+s6_(X,"t*"):-bnode_74aa001dde2041f3974401e8673c33cc2299_(X,"t*") .
 s7_(X,"f"):-s6_(X,"t*") .
 s7_(X,"t*"):-s6_(X,"f") .
 ex_property_(X,@new(s7,X,ex_property,1..1),"t"):-choose(s7,X,ex_property,1) .
@@ -133,21 +133,21 @@ s9_(X,"f"):-s8_(X,"t*") .
 s9_(X,"t*"):-s8_(X,"f") .
 
 
-s1_(X,"f");s3_(X,"f");s6_(X,"f"):-bnode_31e6d6f256764fe1980ffabd79a50e72282_(X,"f") .
+s1_(X,"f");s4_(X,"f");s6_(X,"f"):-bnode_74aa001dde2041f3974401e8673c33cc2299_(X,"f") .
 s10_(X,"t*"):-ex_AndShape_(X,"t*") .
-bnode_31e6d6f256764fe1980ffabd79a50e72283_(X,"t*"):-s10_(X,"t*") .
-bnode_31e6d6f256764fe1980ffabd79a50e72283_(X,"f"):-s10_(X,"f") .
+bnode_74aa001dde2041f3974401e8673c33cc2300_(X,"t*"):-s10_(X,"t*") .
+bnode_74aa001dde2041f3974401e8673c33cc2300_(X,"f"):-s10_(X,"f") .
 
-% sh:minCount 1 for bnode_31e6d6f256764fe1980ffabd79a50e72283
-s11_(X,"t*"):-bnode_31e6d6f256764fe1980ffabd79a50e72283_(X,"t*") .
+% sh:minCount 1 for bnode_74aa001dde2041f3974401e8673c33cc2300
+s11_(X,"t*"):-bnode_74aa001dde2041f3974401e8673c33cc2300_(X,"t*") .
 ex_property_(X,@new(s11,X,ex_property,1..1),"t"):-choose(s11,X,ex_property,1) .
 choose(s11,X,ex_property,1);choose(s11,X,ex_property,0):-s11_(X,"t*") .
 (C-0) {ex_property_(X,Y,"f"):ex_property_(X,Y,"t*");s12_(Y,"f"):ex_property_(X,Y,"t*"),not ex_property_(X,Y,"f")} (C-0):-s11_(X,"f"),#count {Y:ex_property_(X,Y,"t*")}=C,C>0 .
 1 {s12_(Y,"t*"):ex_property_(X,Y,"t**")} 1:-s11_(X,"t*") .
 
 
-% universal for bnode_31e6d6f256764fe1980ffabd79a50e72283
-s13_(X,"t*"):-bnode_31e6d6f256764fe1980ffabd79a50e72283_(X,"t*") .
+% universal for bnode_74aa001dde2041f3974401e8673c33cc2300
+s13_(X,"t*"):-bnode_74aa001dde2041f3974401e8673c33cc2300_(X,"t*") .
 s14_(X,"f"):-s13_(X,"t*") .
 s14_(X,"t*"):-s13_(X,"f") .
 ex_property_(X,@new(s14,X,ex_property,1..1),"t"):-choose(s14,X,ex_property,1) .
@@ -158,19 +158,19 @@ s16_(X,"f"):-s15_(X,"t*") .
 s16_(X,"t*"):-s15_(X,"f") .
 
 
-s11_(X,"f");s13_(X,"f"):-bnode_31e6d6f256764fe1980ffabd79a50e72283_(X,"f") .
+s11_(X,"f");s13_(X,"f"):-bnode_74aa001dde2041f3974401e8673c33cc2300_(X,"f") .
 s0_(X,"f");s10_(X,"f"):-ex_AndShape_(X,"f") .
 
 % Interpretation Rules
 
 ex_property_(X,Y,"t**"):-ex_property_(X,Y,"t*"),not ex_property_(X,Y,"f") .
-bnode_31e6d6f256764fe1980ffabd79a50e72282_st_(X,Y,"t**"):-ex_property_(X,Y,"t**"),bnode_31e6d6f256764fe1980ffabd79a50e72282_st_(X,Y,"t*"),not bnode_31e6d6f256764fe1980ffabd79a50e72282_st_(X,Y,"f") .
-bnode_31e6d6f256764fe1980ffabd79a50e72283_st_(X,Y,"t**"):-ex_property_(X,Y,"t**"),bnode_31e6d6f256764fe1980ffabd79a50e72283_st_(X,Y,"t*"),not bnode_31e6d6f256764fe1980ffabd79a50e72283_st_(X,Y,"f") .
+bnode_74aa001dde2041f3974401e8673c33cc2299_st_(X,Y,"t**"):-ex_property_(X,Y,"t**"),bnode_74aa001dde2041f3974401e8673c33cc2299_st_(X,Y,"t*"),not bnode_74aa001dde2041f3974401e8673c33cc2299_st_(X,Y,"f") .
+bnode_74aa001dde2041f3974401e8673c33cc2300_st_(X,Y,"t**"):-ex_property_(X,Y,"t**"),bnode_74aa001dde2041f3974401e8673c33cc2300_st_(X,Y,"t*"),not bnode_74aa001dde2041f3974401e8673c33cc2300_st_(X,Y,"f") .
 
 % Program Constraints
 
 :-ex_property_(X,Y,"t"),ex_property_(X,Y,"f") .
-:-s2_(X,"f") .
+:-s3_(X,"f") .
 :-s5_(X,"f") .
 :-s9_(X,"f") .
 :-s12_(X,"f") .

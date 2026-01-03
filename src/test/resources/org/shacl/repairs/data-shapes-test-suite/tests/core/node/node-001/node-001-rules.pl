@@ -9,33 +9,33 @@ sh_NodeShape("ex_TestClass") .
 rdfs_label("ex_TestClass","Test class") .
 xsd_string("Test class") .
 rdfs_subClassOf("ex_TestClass","rdfs_Resource") .
-sh_node("ex_TestClass","bnode_0465bff3129e4f3db89e6d0321ce73886") .
-sh_class("bnode_0465bff3129e4f3db89e6d0321ce73886","ex_OtherClass") .
+sh_node("ex_TestClass","bnode_74aa001dde2041f3974401e8673c33cc2031") .
+sh_class("bnode_74aa001dde2041f3974401e8673c33cc2031","ex_OtherClass") .
 ex_OtherClass("ex_ValidInstance") .
 ex_TestClass("ex_ValidInstance") .
 rdfs_label("ex_ValidInstance","Valid instance") .
 xsd_string("Valid instance") .
 mf_Manifest("http://repairs.shacl.org") .
-mf_entries("http://repairs.shacl.org","bnode_0465bff3129e4f3db89e6d0321ce73887") .
-rdf_first("bnode_0465bff3129e4f3db89e6d0321ce73887","http://repairs.shacl.org/node-001") .
-rdf_rest("bnode_0465bff3129e4f3db89e6d0321ce73887","rdf_nil") .
+mf_entries("http://repairs.shacl.org","bnode_74aa001dde2041f3974401e8673c33cc2032") .
+rdf_first("bnode_74aa001dde2041f3974401e8673c33cc2032","http://repairs.shacl.org/node-001") .
+rdf_rest("bnode_74aa001dde2041f3974401e8673c33cc2032","rdf_nil") .
 sht_Validate("http://repairs.shacl.org/node-001") .
 rdfs_label("http://repairs.shacl.org/node-001","Test of sh:node at node shape 001") .
 xsd_string("Test of sh:node at node shape 001") .
-mf_action("http://repairs.shacl.org/node-001","bnode_0465bff3129e4f3db89e6d0321ce73888") .
-sht_dataGraph("bnode_0465bff3129e4f3db89e6d0321ce73888","http://repairs.shacl.org") .
-sht_shapesGraph("bnode_0465bff3129e4f3db89e6d0321ce73888","http://repairs.shacl.org") .
-mf_result("http://repairs.shacl.org/node-001","bnode_0465bff3129e4f3db89e6d0321ce73889") .
-sh_ValidationReport("bnode_0465bff3129e4f3db89e6d0321ce73889") .
-sh_conforms("bnode_0465bff3129e4f3db89e6d0321ce73889","false") .
+mf_action("http://repairs.shacl.org/node-001","bnode_74aa001dde2041f3974401e8673c33cc2033") .
+sht_dataGraph("bnode_74aa001dde2041f3974401e8673c33cc2033","http://repairs.shacl.org") .
+sht_shapesGraph("bnode_74aa001dde2041f3974401e8673c33cc2033","http://repairs.shacl.org") .
+mf_result("http://repairs.shacl.org/node-001","bnode_74aa001dde2041f3974401e8673c33cc2034") .
+sh_ValidationReport("bnode_74aa001dde2041f3974401e8673c33cc2034") .
+sh_conforms("bnode_74aa001dde2041f3974401e8673c33cc2034","false") .
 xsd_boolean("false") .
-sh_result("bnode_0465bff3129e4f3db89e6d0321ce73889","bnode_0465bff3129e4f3db89e6d0321ce738810") .
-sh_ValidationResult("bnode_0465bff3129e4f3db89e6d0321ce738810") .
-sh_focusNode("bnode_0465bff3129e4f3db89e6d0321ce738810","ex_InvalidInstance") .
-sh_resultSeverity("bnode_0465bff3129e4f3db89e6d0321ce738810","sh_Violation") .
-sh_sourceConstraintComponent("bnode_0465bff3129e4f3db89e6d0321ce738810","sh_NodeConstraintComponent") .
-sh_sourceShape("bnode_0465bff3129e4f3db89e6d0321ce738810","ex_TestClass") .
-sh_value("bnode_0465bff3129e4f3db89e6d0321ce738810","ex_InvalidInstance") .
+sh_result("bnode_74aa001dde2041f3974401e8673c33cc2034","bnode_74aa001dde2041f3974401e8673c33cc2035") .
+sh_ValidationResult("bnode_74aa001dde2041f3974401e8673c33cc2035") .
+sh_focusNode("bnode_74aa001dde2041f3974401e8673c33cc2035","ex_InvalidInstance") .
+sh_resultSeverity("bnode_74aa001dde2041f3974401e8673c33cc2035","sh_Violation") .
+sh_sourceConstraintComponent("bnode_74aa001dde2041f3974401e8673c33cc2035","sh_NodeConstraintComponent") .
+sh_sourceShape("bnode_74aa001dde2041f3974401e8673c33cc2035","ex_TestClass") .
+sh_value("bnode_74aa001dde2041f3974401e8673c33cc2035","ex_InvalidInstance") .
 mf_status("http://repairs.shacl.org/node-001","sht_approved") .
 rdfs_Datatype("xsd_byte") .
 rdfs_Datatype("xsd_date") .
