@@ -1,6 +1,4 @@
-@prefix : <http://example.org/contract#> .
+@prefix : <http://example.org/project#> .
 
-:MyContract a :Contract ;
-    :hasStatus :Active ;
-    :hasTerm :InvalidTerm1 ;
-    :hasTerm :InvalidTerm2 .
+:MyProject a :Project ;
+    :dependsOn :Lib_Legacy .

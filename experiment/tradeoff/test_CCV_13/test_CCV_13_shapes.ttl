@@ -1,29 +1,47 @@
-@prefix : <http://example.org/contract#> .
+@prefix : <http://example.org/project#> .
 @prefix sh: <http://www.w3.org/ns/shacl#> .
 
-:ContractComplianceShape a sh:NodeShape;
-    sh:targetClass :Contract;
+:ProjectShape a sh:NodeShape;
+    sh:targetClass :Project;
     sh:xone (
-        # 【選択肢1: 改定(Renew)コース】 (Add重視)
-        # 契約はActiveのまま、修正覚書(Memo)を3つ追加する。
-        # コスト: 3 Add
+        # 【選択肢1: アップグレード】 (Del重視)
+        # Legacyを消して、v2を入れる (合計1個にする)
         [
-            sh:property [ sh:path :hasStatus; sh:hasValue :Active ] ;
-            sh:property [ sh:path :hasMemo; sh:hasValue :MemoA ] ;
-            sh:property [ sh:path :hasMemo; sh:hasValue :MemoB ] ;
-            sh:property [ sh:path :hasMemo; sh:hasValue :MemoC ]
+            sh:property [
+                sh:path :dependsOn ;
+                sh:hasValue :Lib_v2 ;
+            ] ;
+            sh:property [
+                sh:path :dependsOn ;
+                sh:maxCount 1 ;
+            ]
         ]
-        # 【選択肢2: 解約(Terminate)コース】 (Del重視)
-        # ステータスをTerminatedに変え、無効な条項(hasTerm)を削除する。
-        # コスト: 1 Add(NewStatus) + 1 Del(OldStatus) + 2 Del(Terms) = 1 Add + 3 Del
+        # 【選択肢2: パッチ適用】 (Add重視)
+        # Legacyを残しつつ、パッチA, B, Cを追加する
         [
-            sh:property [ sh:path :hasStatus; sh:hasValue :Terminated ] ;
-            sh:property [ sh:path :hasTerm; sh:maxCount 0 ]
+            sh:property [
+                sh:path :dependsOn ;
+                sh:hasValue :Lib_Legacy ;
+            ] ;
+            sh:property [
+                sh:path :dependsOn ;
+                sh:hasValue :Lib_PatchA ;
+            ] ;
+            sh:property [
+                sh:path :dependsOn ;
+                sh:hasValue :Lib_PatchB ;
+            ] ;
+            sh:property [
+                sh:path :dependsOn ;
+                sh:hasValue :Lib_PatchC ;
+            ]
         ]
-        # 【選択肢3: 破棄(Void)コース】 (全削除)
-        # ステータス自体を消滅させる（契約の存在抹消）
-        # コスト: 1 Del(Status) + ... (孤立ノード削除) -> 最安
+        # 【選択肢3: 機能削除】 (撤退)
+        # 依存ライブラリを0個にする
         [
-            sh:property [ sh:path :hasStatus; sh:maxCount 0 ]
+            sh:property [
+                sh:path :dependsOn ;
+                sh:maxCount 0 ;
+            ]
         ]
     ) .

@@ -1,0 +1,7 @@
+@prefix shr: <http://www.w3.org/ns/shacl-repair#> .
+
+# Robert David氏の従来手法（あるいはデフォルト）を再現
+# 追加と削除のコストを等価にする
+[] a shr:RepairConfiguration ;
+    shr:globalAddCost 1 ;
+    shr:globalDelCost 1 .

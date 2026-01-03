@@ -1,0 +1,8 @@
+@prefix : <http://example.org/ccv#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# 不整合データ
+# ステータスは「有効(Active)」だが、必須である「署名者(hasParty)」が存在しない
+:Contract_Incomplete a :Contract ;
+    :hasStatus :Active .

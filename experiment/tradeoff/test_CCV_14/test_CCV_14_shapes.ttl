@@ -1,0 +1,21 @@
+@prefix : <http://example.org/ccv#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+
+:CR14_ActiveRequiresParty a sh:NodeShape ;
+    sh:targetClass :Contract ;
+    sh:or (
+        [
+            sh:property [
+                sh:path :hasParty ;
+                sh:minCount 1 ;
+            ]
+        ]
+        [
+            sh:not [
+                sh:property [
+                    sh:path :hasStatus ;
+                    sh:hasValue :Active ;
+                ]
+            ]
+        ]
+    ) .

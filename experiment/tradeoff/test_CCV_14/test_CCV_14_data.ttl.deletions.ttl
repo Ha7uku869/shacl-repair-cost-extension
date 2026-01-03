@@ -1,0 +1,2 @@
+
+<http://example.org/ccv#Contract_Incomplete> <http://example.org/ccv#hasStatus> <http://example.org/ccv#Active> .

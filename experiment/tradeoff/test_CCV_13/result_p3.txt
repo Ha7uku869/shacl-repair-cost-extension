@@ -1,62 +1,28 @@
 clingo version 5.8.0
 Reading from ...ment/tradeoff/test_CCV_13/result_p3.pl
 Solving...
-Answer: 1 (Time: 0.112s)
-skipTarget("d_MyContract",d_ContractComplianceShape)
+Answer: 1 (Time: 0.279s)
+skipTarget("d_MyProject",d_ProjectShape)
 Optimization: 1 0 0
-Answer: 2 (Time: 0.112s)
-actualTarget("d_MyContract",d_ContractComplianceShape)
- del(d_hasTerm("d_MyContract","d_InvalidTerm1"))
- del(d_hasTerm("d_MyContract","d_InvalidTerm2"))
- add(d_hasStatus("d_MyContract","new_2708"))
- add(d_hasStatus("d_MyContract","new_2711"))
- add(d_hasStatus("d_MyContract","new_2721"))
- add(d_hasStatus("d_MyContract","new_2759"))
- add(d_hasStatus("d_MyContract","new_2761"))
- add(d_hasStatus("d_MyContract","d_MemoC"))
- add(d_hasStatus("d_MyContract","d_MemoB"))
- add(d_hasStatus("d_MyContract","d_MemoA"))
- add(d_hasStatus("d_MyContract","d_Terminated"))
-Optimization: 0 902 4
-Answer: 3 (Time: 0.112s)
-actualTarget("d_MyContract",d_ContractComplianceShape)
- del(d_hasTerm("d_MyContract","d_InvalidTerm1"))
- del(d_hasTerm("d_MyContract","d_InvalidTerm2"))
- add(d_hasStatus("d_MyContract","new_2711"))
- add(d_hasStatus("d_MyContract","new_2721"))
- add(d_hasStatus("d_MyContract","new_2761"))
- add(d_hasStatus("d_MyContract","d_Terminated"))
-Optimization: 0 402 1
-Answer: 4 (Time: 0.112s)
-actualTarget("d_MyContract",d_ContractComplianceShape)
- del(d_hasTerm("d_MyContract","d_InvalidTerm1"))
- del(d_hasTerm("d_MyContract","d_InvalidTerm2"))
- add(d_hasStatus("d_MyContract","new_2711"))
- add(d_hasStatus("d_MyContract","new_2761"))
- add(d_hasStatus("d_MyContract","d_Terminated"))
-Optimization: 0 302 1
-Answer: 5 (Time: 0.112s)
-actualTarget("d_MyContract",d_ContractComplianceShape)
- del(d_hasTerm("d_MyContract","d_InvalidTerm1"))
- del(d_hasTerm("d_MyContract","d_InvalidTerm2"))
- add(d_hasStatus("d_MyContract","new_2711"))
- add(d_hasStatus("d_MyContract","d_Terminated"))
-Optimization: 0 202 1
-Answer: 6 (Time: 0.112s)
-actualTarget("d_MyContract",d_ContractComplianceShape)
- del(d_hasTerm("d_MyContract","d_InvalidTerm1"))
- del(d_hasTerm("d_MyContract","d_InvalidTerm2"))
- add(d_hasStatus("d_MyContract","d_Terminated"))
-Optimization: 0 102 1
-Answer: 7 (Time: 0.113s)
-actualTarget("d_MyContract",d_ContractComplianceShape)
- del(d_hasStatus("d_MyContract","d_Active"))
+Answer: 2 (Time: 0.280s)
+actualTarget("d_MyProject",d_ProjectShape)
+ add(d_dependsOn("d_MyProject","new_2587"))
+ add(d_dependsOn("d_MyProject","new_2588"))
+ add(d_dependsOn("d_MyProject","new_2628"))
+ add(d_dependsOn("d_MyProject","new_2629"))
+ add(d_dependsOn("d_MyProject","d_Lib_PatchC"))
+ add(d_dependsOn("d_MyProject","d_Lib_PatchA"))
+ add(d_dependsOn("d_MyProject","d_Lib_PatchB"))
+Optimization: 0 700 3
+Answer: 3 (Time: 0.284s)
+actualTarget("d_MyProject",d_ProjectShape)
+ del(d_dependsOn("d_MyProject","d_Lib_Legacy"))
 Optimization: 0 1 0
 OPTIMUM FOUND
 
-Models       : 7
+Models       : 3
   Optimum    : yes
 Optimization : 0 1 0
 Calls        : 1
-Time         : 0.113s (Solving: 0.00s 1st Model: 0.00s Unsat: 0.00s)
-CPU Time     : 0.112s
+Time         : 0.284s (Solving: 0.01s 1st Model: 0.00s Unsat: 0.00s)
+CPU Time     : 0.284s

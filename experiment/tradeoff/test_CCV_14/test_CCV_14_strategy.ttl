@@ -1,0 +1,17 @@
+@prefix : <http://example.org/ccv#> .
+@prefix shr: <http://www.w3.org/ns/shacl-repair#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+
+:DilemmaStrategy a shr:RepairStrategy ;
+    # 戦略A: hasPartyへの「追加」を嫌う
+    shr:hasPreference [
+        sh:path :hasParty ;
+        shr:action shr:add ;
+        shr:preferenceType shr:read-only ;
+    ] ;
+    # 戦略B: hasStatusの「削除」を嫌う
+    shr:hasPreference [
+        sh:path :hasStatus ;
+        shr:action shr:delete ;
+        shr:preferenceType shr:read-only ;
+    ] .
