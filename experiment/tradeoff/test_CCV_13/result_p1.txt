@@ -1,70 +1,56 @@
 clingo version 5.8.0
 Reading from ...ment/tradeoff/test_CCV_13/result_p1.pl
 Solving...
-Answer: 1 (Time: 0.374s)
+Answer: 1 (Time: 0.397s)
 skipTarget("d_MyProject",d_ProjectShape)
 Optimization: 1 0 0 0
-Answer: 2 (Time: 0.376s)
+Answer: 2 (Time: 0.401s)
 actualTarget("d_MyProject",d_ProjectShape)
  add(d_dependsOn("d_MyProject","new_2572"))
- add(d_dependsOn("d_MyProject","new_2580"))
- add(d_dependsOn("d_MyProject","new_2579"))
- add(d_dependsOn("d_MyProject","new_2575"))
+ add(d_dependsOn("d_MyProject","new_2577"))
+ add(d_dependsOn("d_MyProject","new_2576"))
+ add(d_dependsOn("d_MyProject","new_2586"))
+ add(d_dependsOn("d_MyProject","new_2587"))
  add(d_dependsOn("d_MyProject","new_2584"))
- add(d_dependsOn("d_MyProject","new_2585"))
  add(d_dependsOn("d_MyProject","new_2621"))
  add(d_dependsOn("d_MyProject","new_2626"))
  add(d_dependsOn("d_MyProject","new_2624"))
  add(d_dependsOn("d_MyProject","new_2625"))
  add(d_dependsOn("d_MyProject","new_2633"))
+ add(d_dependsOn("d_MyProject","new_2635"))
+ add(d_dependsOn("d_MyProject","new_2636"))
  add(d_dependsOn("d_MyProject","d_Lib_PatchC"))
+ add(d_dependsOn("d_MyProject","d_Lib_v2"))
  add(d_dependsOn("d_MyProject","d_Lib_PatchA"))
  add(d_dependsOn("d_MyProject","d_Lib_PatchB"))
-Optimization: 0 -1 1400 3
-Answer: 3 (Time: 0.377s)
+Optimization: 0 -1 1700 4
+Answer: 3 (Time: 0.403s)
 actualTarget("d_MyProject",d_ProjectShape)
- add(d_dependsOn("d_MyProject","new_2584"))
- add(d_dependsOn("d_MyProject","new_2625"))
- add(d_dependsOn("d_MyProject","new_2634"))
- add(d_dependsOn("d_MyProject","new_2635"))
- add(d_dependsOn("d_MyProject","d_Lib_PatchC"))
- add(d_dependsOn("d_MyProject","d_Lib_PatchA"))
- add(d_dependsOn("d_MyProject","d_Lib_PatchB"))
-Optimization: 0 -1 700 3
-Answer: 4 (Time: 0.378s)
-actualTarget("d_MyProject",d_ProjectShape)
- add(d_dependsOn("d_MyProject","new_2625"))
- add(d_dependsOn("d_MyProject","new_2634"))
- add(d_dependsOn("d_MyProject","new_2635"))
+ add(d_dependsOn("d_MyProject","new_2577"))
+ add(d_dependsOn("d_MyProject","new_2576"))
+ add(d_dependsOn("d_MyProject","new_2633"))
  add(d_dependsOn("d_MyProject","d_Lib_PatchC"))
  add(d_dependsOn("d_MyProject","d_Lib_PatchA"))
  add(d_dependsOn("d_MyProject","d_Lib_PatchB"))
 Optimization: 0 -1 600 3
-Answer: 5 (Time: 0.378s)
+Answer: 4 (Time: 0.404s)
 actualTarget("d_MyProject",d_ProjectShape)
- add(d_dependsOn("d_MyProject","new_2634"))
- add(d_dependsOn("d_MyProject","new_2635"))
+ add(d_dependsOn("d_MyProject","new_2577"))
+ add(d_dependsOn("d_MyProject","new_2576"))
  add(d_dependsOn("d_MyProject","d_Lib_PatchC"))
  add(d_dependsOn("d_MyProject","d_Lib_PatchA"))
  add(d_dependsOn("d_MyProject","d_Lib_PatchB"))
 Optimization: 0 -1 500 3
-Answer: 6 (Time: 0.384s)
-actualTarget("d_MyProject",d_ProjectShape)
- add(d_dependsOn("d_MyProject","new_2584"))
- add(d_dependsOn("d_MyProject","d_Lib_PatchC"))
- add(d_dependsOn("d_MyProject","d_Lib_PatchA"))
- add(d_dependsOn("d_MyProject","d_Lib_PatchB"))
-Optimization: 0 -1 400 3
-Answer: 7 (Time: 0.385s)
+Answer: 5 (Time: 0.405s)
 actualTarget("d_MyProject",d_ProjectShape)
  add(d_dependsOn("d_MyProject","d_Lib_v2"))
  del(d_dependsOn("d_MyProject","d_Lib_Legacy"))
 Optimization: 0 -1 101 1
 OPTIMUM FOUND
 
-Models       : 7
+Models       : 5
   Optimum    : yes
 Optimization : 0 -1 101 1
 Calls        : 1
-Time         : 0.386s (Solving: 0.01s 1st Model: 0.00s Unsat: 0.00s)
-CPU Time     : 0.383s
+Time         : 0.409s (Solving: 0.01s 1st Model: 0.00s Unsat: 0.00s)
+CPU Time     : 0.409s

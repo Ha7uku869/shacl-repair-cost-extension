@@ -1,0 +1,56 @@
+clingo version 5.8.0
+Reading from ...ment/tradeoff/test_CCV_13/result_p5.pl
+Solving...
+Answer: 1 (Time: 0.394s)
+skipTarget("d_MyProject",d_ProjectShape)
+Optimization: 1 0 0 0
+Answer: 2 (Time: 0.398s)
+actualTarget("d_MyProject",d_ProjectShape)
+ add(d_dependsOn("d_MyProject","new_2572"))
+ add(d_dependsOn("d_MyProject","new_2577"))
+ add(d_dependsOn("d_MyProject","new_2576"))
+ add(d_dependsOn("d_MyProject","new_2586"))
+ add(d_dependsOn("d_MyProject","new_2587"))
+ add(d_dependsOn("d_MyProject","new_2584"))
+ add(d_dependsOn("d_MyProject","new_2621"))
+ add(d_dependsOn("d_MyProject","new_2626"))
+ add(d_dependsOn("d_MyProject","new_2624"))
+ add(d_dependsOn("d_MyProject","new_2625"))
+ add(d_dependsOn("d_MyProject","new_2633"))
+ add(d_dependsOn("d_MyProject","new_2635"))
+ add(d_dependsOn("d_MyProject","new_2636"))
+ add(d_dependsOn("d_MyProject","d_Lib_PatchC"))
+ add(d_dependsOn("d_MyProject","d_Lib_v2"))
+ add(d_dependsOn("d_MyProject","d_Lib_PatchA"))
+ add(d_dependsOn("d_MyProject","d_Lib_PatchB"))
+Optimization: 0 -1 17 4
+Answer: 3 (Time: 0.400s)
+actualTarget("d_MyProject",d_ProjectShape)
+ add(d_dependsOn("d_MyProject","new_2577"))
+ add(d_dependsOn("d_MyProject","new_2576"))
+ add(d_dependsOn("d_MyProject","new_2633"))
+ add(d_dependsOn("d_MyProject","d_Lib_PatchC"))
+ add(d_dependsOn("d_MyProject","d_Lib_PatchA"))
+ add(d_dependsOn("d_MyProject","d_Lib_PatchB"))
+Optimization: 0 -1 6 3
+Answer: 4 (Time: 0.401s)
+actualTarget("d_MyProject",d_ProjectShape)
+ add(d_dependsOn("d_MyProject","new_2577"))
+ add(d_dependsOn("d_MyProject","new_2576"))
+ add(d_dependsOn("d_MyProject","d_Lib_PatchC"))
+ add(d_dependsOn("d_MyProject","d_Lib_PatchA"))
+ add(d_dependsOn("d_MyProject","d_Lib_PatchB"))
+Optimization: 0 -1 5 3
+Answer: 5 (Time: 0.402s)
+actualTarget("d_MyProject",d_ProjectShape)
+ add(d_dependsOn("d_MyProject","d_Lib_v2"))
+ del(d_dependsOn("d_MyProject","d_Lib_Legacy"))
+Optimization: 0 -1 2 1
+OPTIMUM FOUND
+
+Models       : 5
+  Optimum    : yes
+Optimization : 0 -1 2 1
+Calls        : 1
+Time         : 0.407s (Solving: 0.01s 1st Model: 0.00s Unsat: 0.00s)
+CPU Time     : 0.407s

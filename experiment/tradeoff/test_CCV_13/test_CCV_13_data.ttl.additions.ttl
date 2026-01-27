@@ -1,3 +1,0 @@
-
-<http://example.org/project#MyProject> <http://example.org/project#dependsOn> <http://example.org/project#Lib_PatchC>,
-    <http://example.org/project#Lib_PatchA>, <http://example.org/project#Lib_PatchB> .

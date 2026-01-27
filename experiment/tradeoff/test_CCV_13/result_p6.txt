@@ -1,0 +1,28 @@
+clingo version 5.8.0
+Reading from ...ment/tradeoff/test_CCV_13/result_p6.pl
+Solving...
+Answer: 1 (Time: 0.306s)
+skipTarget("d_MyProject",d_ProjectShape)
+Optimization: 1 0 0
+Answer: 2 (Time: 0.307s)
+actualTarget("d_MyProject",d_ProjectShape)
+ add(d_dependsOn("d_MyProject","new_2587"))
+ add(d_dependsOn("d_MyProject","new_2588"))
+ add(d_dependsOn("d_MyProject","new_2628"))
+ add(d_dependsOn("d_MyProject","new_2629"))
+ add(d_dependsOn("d_MyProject","d_Lib_PatchC"))
+ add(d_dependsOn("d_MyProject","d_Lib_PatchA"))
+ add(d_dependsOn("d_MyProject","d_Lib_PatchB"))
+Optimization: 0 7 3
+Answer: 3 (Time: 0.311s)
+actualTarget("d_MyProject",d_ProjectShape)
+ del(d_dependsOn("d_MyProject","d_Lib_Legacy"))
+Optimization: 0 1 0
+OPTIMUM FOUND
+
+Models       : 3
+  Optimum    : yes
+Optimization : 0 1 0
+Calls        : 1
+Time         : 0.312s (Solving: 0.01s 1st Model: 0.00s Unsat: 0.00s)
+CPU Time     : 0.310s

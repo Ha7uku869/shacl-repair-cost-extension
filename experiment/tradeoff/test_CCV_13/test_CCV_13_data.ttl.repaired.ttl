@@ -1,4 +1,3 @@
 @prefix : <http://example.org/project#> .
 
-:MyProject a :Project;
-  :dependsOn :Lib_Legacy, :Lib_PatchC, :Lib_PatchA, :Lib_PatchB .
+:MyProject a :Project .
